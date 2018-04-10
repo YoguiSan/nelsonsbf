@@ -1,5 +1,6 @@
 @import url("menu.css");
 
-body main{
+body{
 	background-color: lightblue;
+	width: 100%;
 }
