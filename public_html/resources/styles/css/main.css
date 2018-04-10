@@ -1,6 +1,31 @@
 @import url("menu.css");
 
+*{
+	box-sizing: border-box;
+}
+
 body{
 	background-color: lightblue;
 	width: 100%;
+}
+
+body main{
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+body main h1{
+	font-family: Impact;
+	color: white;
+	font-size: 2em;
+}
+
+body main section{
+	display: flex;
+}
+
+body main section img{
+	width: 45%;
 }
