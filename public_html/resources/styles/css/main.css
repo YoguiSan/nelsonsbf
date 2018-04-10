@@ -5,7 +5,7 @@
 }
 
 body{
-	background-color: lightblue;
+	/*background-color: lightblue;*/
 	width: 100%;
 }
 
@@ -17,15 +17,38 @@ body main{
 }
 
 body main h1{
-	font-family: Impact;
-	color: white;
+	font-family: Trebuchet MS;
+	font-weight: bold;
+	color: #2d68c6;
 	font-size: 2em;
+	text-align: center;
 }
 
-body main section{
-	display: flex;
+body main article section.job-info{
+	/*background-color: lightblue;*/
+	float: left;
+	max-width: 30%;
+	margin: 1em;
 }
 
-body main section img{
-	width: 45%;
+body main article section.job-info:hover{
+	max-width: 45%;
+	/*position: absolute;*/
+	border-style: solid;
+	border-radius: 0.2em;
+	border-color: #2d68c6;
+	padding: 1em;
+}
+
+body main article section.job-info img{
+	width: 90%;
+}
+
+body main article section.job-info div.job-details{
+	font-family: Palatino;
+}
+
+body main article section.job-info div.job-details h3{
+	color: #2d68c6;
+	font-family: Trebuchet MS;
 }
