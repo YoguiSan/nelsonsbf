@@ -41,7 +41,7 @@ nav.top-menu ul li:hover, nav.top-menu ul li a:hover{
 	background-color: white;
 	font-size: 1.2em;
 	color: #2d68c6;
-	text-shadow: 0 white;
+	text-shadow: 0 0 white;
 	/*width: 130%;*/
 }
 

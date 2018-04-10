@@ -10,7 +10,11 @@
 	</header>
 	<main>
 		<section>
-			
+			<div id="disclaimer-container">
+				<span class="disclaimer">
+					Este site é feito utilizando CSS3, HTML5 e Javascript. Nenhuma framework ou biblioteca além de JQuery foi utilizada
+				</span>
+			</div>
 		</section>
 	</main>
 </body>
