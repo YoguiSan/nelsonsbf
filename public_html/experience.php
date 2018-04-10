@@ -43,7 +43,19 @@
 					<span>Ministrar aulas de inglês, nível básico a avançado. Aplicação e correção de provas e atividades</span>
 				</div>
 			</section>
+
+			<section id="cultura" class="job-info">
+				<img src="resources/img/past-jobs/logo-cultura.png">
+				<div class="job-details">
+					<h3>De: julho/2014</h3>
+					<h3>Até: presente</h3>
+					<h3>Cargo: Assistente de suporte</h3>
+					<h3>Descrição</h3>
+					<span>Instalação, configuração e suporte a aplicações e sistemas Windows, Mac OS e Linux; orientação a usuários, infraestrutura (passagem de cabeamento de rede), manutenção de hardware, usuários do Active Directory, impressoras</span>
+				</div>
+			</section>
 		</article>
 	</main>
+	<script src="/resources/js/objects/Panels.js"></script>
 </body>
 </html>
