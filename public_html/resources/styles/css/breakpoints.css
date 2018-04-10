@@ -1,0 +1,8 @@
+@media all and (max-width: 1600px){
+	body main article section.job-info:hover{
+		/*max-width: 25%;*/
+	}
+	body main article section.job-info:hover{
+		/*max-width: 40%;*/
+	}
+}

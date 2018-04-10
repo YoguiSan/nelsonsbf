@@ -1,4 +1,5 @@
 <?php require $_SERVER['DOCUMENT_ROOT']."/resources/html/init.html"; ?>
+<meta name="viewport" content="width=device-width">
 <html>
 <head>
 	<title>Nelson Salles | Desenvolvedor full stack, músico e airsofter</title>
