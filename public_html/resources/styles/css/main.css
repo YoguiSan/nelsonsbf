@@ -25,7 +25,7 @@ body main h1{
 }
 
 body main article section.job-info{
-	/*background-color: lightblue;*/
+	transition: all 0.3s;
 	float: left;
 	max-width: 30%;
 	margin: 1em;
