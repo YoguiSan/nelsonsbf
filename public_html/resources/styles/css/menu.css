@@ -1,0 +1,22 @@
+.top-menu{
+	
+}
+
+.top-menu ul{
+	display: flex;
+	flex-direction: row;
+	background-color: blue;
+	font-family: Impact;
+	color: white;
+}
+
+.top-menu ul li{
+	margin: 1em;
+	list-style-type: none;
+	text-decoration: none;
+	/*color: white;*/
+}
+
+.top-menu ul li a:link{
+	/*color: white;*/
+}
