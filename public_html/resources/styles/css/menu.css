@@ -45,6 +45,36 @@ nav.top-menu ul li:hover, nav.top-menu ul li a:hover{
 	/*width: 130%;*/
 }
 
+#button-settings{
+	border-style: solid;
+	border-color: white;
+	border-radius: 0.4em;
+	background-color: #2d68c6;
+	/*background: url("/resources/img/icons/gears.png");
+	background-repeat: no-repeat;*/
+	min-width: 2em;
+	min-height: 2em;
+}
+
+#button-settings span{
+	color: white;
+	text-shadow: 0.1em 0.1em #2d68c6;
+	width: 90%;
+}
+
+#button-settings:hover{
+	border-color: white;
+	background-color: white;
+	/*min-width: 2em;
+	min-height: 2em;*/
+}
+
+#button-settings span:hover{
+	font-size: 1.5em;
+	color: #2d68c6;
+	text-shadow: 0 0 white;
+}
+
 /*
 nav.top-menu ul li a:link{
 	color: white;

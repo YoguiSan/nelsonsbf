@@ -25,6 +25,38 @@ body main h1{
 	text-align: center;
 }
 
+body main h2{
+	font-family: Trebuchet MS;
+	font-weight: bold;
+	color: lightblue;
+	font-size: 1.5em;
+	text-align: center;
+}
+
+body main article section span.year{
+	font-family: Trebuchet MS;
+	font-weight: bold;
+	color: #2d68c6;
+}
+
+body main article section span.year{
+
+}
+
+body main article section span.proficiency-level{
+	font-family: Trebuchet MS;
+	font-weight: bold;
+}
+
+body main article section span.proficiency-level.high{
+	color: lightblue;
+	/*text-shadow: 0.1em 0.1em #2d68c6;*/
+}
+
+body main article section span.proficiency-level.medium{
+	color: lightgreen;
+}
+
 body main div#disclaimer-container{
 	border-style: solid;
 	border-color: #2d68c6;
@@ -39,7 +71,6 @@ body main div#disclaimer-container{
 
 body main div#disclaimer-container:hover{
 	border-color: lightblue;
-	/*color: lightgreen;*/
 }
 
 body main div#disclaimer-container span.disclaimer{
@@ -48,7 +79,8 @@ body main div#disclaimer-container span.disclaimer{
 }
 
 body main div#disclaimer-container span.disclaimer:hover{
-
+	color: lightgreen;
+	text-shadow: 0.1em 0.1em #33cc33;
 }
 
 body main article section.job-info{
