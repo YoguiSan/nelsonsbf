@@ -48,12 +48,16 @@
 					<li>Conhecimentos básicos em edição de imagens (utilizando GIMP e Photoshop)</li>
 					<li>Noções de vetorização e criação de logomarcas (utilizando Inkscape e Corel DRAW)</li>
 
+					<h3>Sistemas operacionais e escritório</h3>
+					<li>Linux (em especial Ubuntu e distribuições de manutenção e recovery, como Clonezilla e Systemrescuecd),  Mac OS e Windows, ambientes gráficos e terminais</li>
+					<li>Conhecimentos intermediários em aplicações de escritório (pacote Office e LibreOffice)</li>
+
 					<h3>Música</h3>
-					<li>Vocal limpo, drive, fry e gutural</li>
-					<li>Baixo</li>
+					<li>Vocais (limpo, drive, fry e gutural)</li>
+					<li>Contrabaixo</li>
 					<li>Guitarra base</li>
 					<li>Noções de mixagem e gravação (utilizando REAPER e Audacity)</li>
-					<li>Utilização de sintetizadores, instrumentos VSTi e efeitos VST</li>
+					<li>Composição utilizando DAW's (Caustic 3, Hydrogen)</li>
 				</ul>
 			</section>
 		</article>
