@@ -10,6 +10,14 @@ body{
 	width: 100%;
 }
 
+body button#mobile-menu{
+	display: none;
+	color: white;
+	background-color: #2d68c6;
+	border-style: solid;
+	border-color: white;
+}
+
 body main{
 	width: 100%;
 	display: flex;
