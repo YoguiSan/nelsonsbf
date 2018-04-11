@@ -26,6 +26,36 @@
 					<li>Espanhol - <span class="proficiency-level medium">Intermediário para leitura, escrita e conversação</span> - FISK</li>
 				</ul>
 			</section>
+
+			<section>
+				<h2>Desenvolvimento Web</h2>
+				<ul>
+					<h3>Desenvolvimento full stack utilizando:</h3>
+					<li>HTML5</li>
+					<li>Javascript</li>
+					<li>PHP</li>
+					<li>Banco de dados MySQL</li>
+					<li>Bootstrap (pouco utilizado, pois prefiro estilizar manualmente)</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2>Outros</h2>
+				<ul>
+					<h3>Software e desenvolvimento</h3>
+					<li>Conhecimentos básicos em modelagem 3D (utilizando Blender)</li>
+					<li>Conhecimentos básicos em edição de vídeo (também utilizando Blender)</li>
+					<li>Conhecimentos básicos em edição de imagens (utilizando GIMP e Photoshop)</li>
+					<li>Noções de vetorização e criação de logomarcas (utilizando Inkscape e Corel DRAW)</li>
+
+					<h3>Música</h3>
+					<li>Vocal limpo, drive, fry e gutural</li>
+					<li>Baixo</li>
+					<li>Guitarra base</li>
+					<li>Noções de mixagem e gravação (utilizando REAPER e Audacity)</li>
+					<li>Utilização de sintetizadores, instrumentos VSTi e efeitos VST</li>
+				</ul>
+			</section>
 		</article>
 	</main>
 </body>

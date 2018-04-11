@@ -33,14 +33,18 @@ body main h2{
 	text-align: center;
 }
 
+body main h3{
+	font-family: Trebuchet MS;
+	font-weight: bold;
+	color: #2d68c6;
+	font-size: 1.2em;
+	/*text-align: center;*/
+}
+
 body main article section span.year{
 	font-family: Trebuchet MS;
 	font-weight: bold;
 	color: #2d68c6;
-}
-
-body main article section span.year{
-
 }
 
 body main article section span.proficiency-level{
