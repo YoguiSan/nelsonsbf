@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "nodemon"
   },
   "repository": {
     "type": "git",
@@ -15,9 +15,13 @@
   "license": "ISC",
   "homepage": "https://bitbucket.org/yoguisan/nelsonsbf#readme",
   "devDependencies": {
+    "babel-loader": "^8.0.2",
+    "css-loader": "^1.0.0",
     "nodemon": "^1.18.4",
     "react": "^16.5.2",
     "react-dom": "^16.5.2",
+    "sass-loader": "^7.1.0",
+    "style-loader": "^0.23.0",
     "webpack": "^4.19.1"
   },
   "dependencies": {
