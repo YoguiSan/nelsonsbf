@@ -1,6 +1,6 @@
-import React from "React";
+import React, { Component } from "React";
 
-class MenuButton{
+class MenuButton extends React.Component{
     render(){
         return(
             <li>
