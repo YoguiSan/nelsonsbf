@@ -1,14 +1,25 @@
-import React, { Component } from 'React';
+import React, { Component } from 'react';
+import { Main, Contact, Skills } from '../pages/pages'
 
 class Content extends React.Component{
     constructor(props){
         super(props);
-        this.state = { page: (this.props.page ? this.props.page.replace("#", "") : "index") };
-    }
+        const components = {
+            main: Main,
+            contact: Contact,
+            skills: Skills
+        }
+        //const page = this.props.page ? this.props.page.charAt(1).toUpperCase() + this.props.page.substr(2) : "Index";
+        console.log(components);
+        const page = (this.props.page ? this.props.page.substr(1) : "main");
+        console.log(page);
+        this.state = { page: components[page] }
+        console.log(this.state.page);
+    };
     render(){
         return(
             <main>
-                { this.state.page }
+                { React.createElement(this.state.page, null) }
             </main>
         )
     }

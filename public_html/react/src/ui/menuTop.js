@@ -8,7 +8,7 @@ class MenuTop extends React.Component{
             <header>
                 <nav>
                     <ul>
-                        <Button href="#index" name="Principal" />
+                        <Button href="#main" name="Principal" />
                         <Button href="#experiences" name="Experiências profissionais" />
                         <Button href="#skills" name="Competências e conhecimentos" />
                         <Button href="#contact" name="Contato" />

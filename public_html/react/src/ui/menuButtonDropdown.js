@@ -1,4 +1,4 @@
-import React, { Component } from 'React';
+import React, { Component } from 'react';
 
 class MenuButtonDropdown extends React.Component{
     constructor(props){
