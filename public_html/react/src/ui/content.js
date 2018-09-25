@@ -1,22 +1,31 @@
 import React, { Component } from 'react';
-import { Main, Experiences, Skills, Contact, About } from '../pages/pages'
+import { Main, Experiences, Skills, Contact, About } from '../pages/pages';
+import HashChange from 'react-hashchange';
+
+const components = {
+    main: Main,
+    experiences: Experiences,
+    skills: Skills,
+    contact: Contact,
+    about: About
+}
 
 class Content extends React.Component{
     constructor(props){
-        super(props);
-        const components = {
-            main: Main,
-            experiences: Experiences,
-            skills: Skills,
-            contact: Contact,
-            about: About
-        }
+        super(props);       
         const page = (this.props.page ? this.props.page.substr(1) : "main");
         this.state = { page: components[page] }
+        //this.setState({ page: components[page] });
     };
+    /*
+    componentDidMount(){
+        
+    };
+    */
     render(){
         return(
             <main>
+                <HashChange onChange ={({ hash }) => /*location.reload()*/ this.setState({ page: components[location.hash.substr(1)] }) } />
                 { React.createElement(this.state.page, null) }
             </main>
         )
