@@ -1,8 +1,14 @@
 import React, { Component } from 'react';
+import MainImage from '../img/me.jpeg';
 
 export class Main extends React.Component{
     render(){
-        return <h1>Principal</h1>
+        return(
+            <figure>
+                <img src={ MainImage } />
+                <figcaption>Nelson Salles de Barros Filho</figcaption>
+            </figure>
+        )
     }
 }
 

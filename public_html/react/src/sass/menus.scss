@@ -29,7 +29,18 @@ body{
 
 /* Celular */
 @media all and (max-width: 560px){
-    body header nav ul{
-        flex-direction: column;
+    body header nav{
+        text-align: center;
+        ul{
+            flex-direction: column;
+            li{
+                border-bottom: solid 2px white;
+                padding: 10px;
+                margin: 0;
+                &:last-child{
+                    border: none;
+                }
+            }
+        }
     }
 }

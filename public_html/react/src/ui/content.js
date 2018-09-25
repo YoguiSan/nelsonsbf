@@ -17,11 +17,9 @@ class Content extends React.Component{
         this.state = { page: components[page] }
         //this.setState({ page: components[page] });
     };
-    /*
     componentDidMount(){
         
     };
-    */
     render(){
         return(
             <main>
