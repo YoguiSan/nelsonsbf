@@ -6,7 +6,7 @@ export class Main extends React.Component{
         return(
             <figure>
                 <img src={ MainImage } />
-                <figcaption>Nelson Salles de Barros Filho</figcaption>
+                <figcaption>Este site é feito em React</figcaption>
             </figure>
         )
     }

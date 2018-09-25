@@ -1,11 +1,13 @@
-import React, { Component } from "React";
+import React, { Component } from "react";
 import Button from "./menuButton";
 import ButtonDropdown from "./menuButtonDropdown";
+import MobileMenuButton from "./mobileMenuButton"
 
 class MenuTop extends React.Component{
     render(){
         return(
             <header>
+                <MobileMenuButton />
                 <nav>
                     <ul>
                         <Button href="#main" name="Principal" />
