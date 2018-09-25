@@ -12,9 +12,13 @@ class Content extends React.Component{
         const page = (this.props.page ? this.props.page.substr(1) : "main");
         this.state = { page: components[page] }
     };
+    componentDidMount(){
+        //window.addEventListener('hashchange');
+    }
     render(){
         return(
             <main>
+                
                 { React.createElement(this.state.page, null) }
             </main>
         )
