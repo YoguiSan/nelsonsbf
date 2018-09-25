@@ -1,6 +1,9 @@
 import React, { Component } from "React";
 
 class MenuButton extends React.Component{
+    constructor(props){
+        super(props);
+    }
     render(){
         return(
             <li>
