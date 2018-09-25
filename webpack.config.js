@@ -1,7 +1,7 @@
 //const common = require('./webpack-common.config.js')
 const path = require('path')
 const webpack = require('webpack')
-const ExtractTextPlugin = require('extract-text-webpack-plugin')
+//const ExtractTextPlugin = require('extract-text-webpack-plugin')
 
 console.log(__dirname);
 module.exports = {
@@ -32,8 +32,9 @@ module.exports = {
             }
         },
         {
-                test: /.scss?$/,
-                loader: 'sass-loader'    
+                test: /\.scss$/,
+                loaders: ['style-loader', 'css-loader', 'sass-loader']
+                //include: '/public_html/react/src/sass'
         }]
     }
 }

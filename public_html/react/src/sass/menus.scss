@@ -1,0 +1,27 @@
+/* Estilos gerais */
+
+body{
+    header nav{
+        background-color: lightblue;
+        ul{
+            display: flex;
+            flex-direction: row;
+            li{
+                list-style-type: none;
+                a{
+                    text-decoration: none;
+                    padding: 20px;
+                    font-size: 16px;
+                    font-weight: bold;
+                    color: white;
+                }
+            }
+        }
+    }
+}
+
+@media all and (max-width: 560px){
+    body header nav ul{
+        flex-direction: column;
+    }
+}

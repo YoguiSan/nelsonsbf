@@ -9,12 +9,8 @@ class Content extends React.Component{
             contact: Contact,
             skills: Skills
         }
-        //const page = this.props.page ? this.props.page.charAt(1).toUpperCase() + this.props.page.substr(2) : "Index";
-        console.log(components);
         const page = (this.props.page ? this.props.page.substr(1) : "main");
-        console.log(page);
         this.state = { page: components[page] }
-        console.log(this.state.page);
     };
     render(){
         return(
