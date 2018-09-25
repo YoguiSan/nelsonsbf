@@ -8,7 +8,7 @@ import style from "./sass/menus.scss";
 
 ReactDOM.render(
     <div>
-        <HashChange onChange ={({ hash }) => console.log({ hash })} />
+        <HashChange onChange ={({ hash }) => location.reload() } />
         <MenuTop />
         <Content page={ location.hash } />
     </div>
