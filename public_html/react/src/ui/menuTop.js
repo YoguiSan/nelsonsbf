@@ -11,9 +11,10 @@ class MenuTop extends React.Component{
             screenWidth: document.body.clientWidth
         })
         this.showMenu = this.showMenu.bind(this)
+        this.setWidth = this.setWidth.bind(this)
     }
 
-    comonnentDidMount(){
+    componentDidMount(){
         window.addEventListener("resize", this.setWidth)
     }
 
