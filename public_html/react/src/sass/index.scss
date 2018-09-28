@@ -1,26 +1,73 @@
 /* @import url(menus.scss); */
 
 body{
-    main figure{
-        margin: 20px auto;
-        width: 250px;
-        position: relative;
-        img{
-            border-radius: 250px;
-            width: 100%;
-            margin-bottom: 20px;
+    main
+    {
+        padding: 20px;
+        /* Logos */
+        #logo-tim{
+            background: url("../img/tim_logo.jpg") no-repeat;
         }
-        figcaption{
-            margin: auto;
-            /*position: absolute;*/
-            background-color: black;
-            opacity: 0.8;
-            color: white;
-            max-width: 250px;
-            padding: 10px;
-            text-align: center;
-            width: 100%;
-            box-sizing: border-box;
+        #logo-claro{
+            background: url("../img/Claro_logo.svg") no-repeat;
+        }
+        .logo-small{
+            width: 30px;
+            height: 30px;
+            background-size: 100% !important;
+            float: left;
+        }
+
+        /* Artigos */
+        article{
+            h1{
+                font-size: 20px;
+            }
+            h2{
+                font-size: 16px;
+                border-bottom: solid 1px lightblue;
+                padding-bottom: 10px;
+                width: fit-content; 
+            }
+            section{
+                margin-bottom: 30px;
+            }
+            &#contact{
+                a{
+                    text-decoration: none;
+                }
+                p{
+                    &.phone{
+                        height: 30px;
+                        font-size: 16px;
+                        > span{
+                        margin-right: 10px;
+                        }
+                    }
+                }
+            }
+        }
+        figure{
+            margin: 20px auto;
+            width: 250px;
+            position: relative;
+            img{
+                border-radius: 250px;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            figcaption{
+                margin: auto;
+                /*position: absolute;*/
+                background-color: black;
+                opacity: 0.8;
+                color: white;
+                max-width: 250px;
+                padding: 10px;
+                text-align: center;
+                width: 100%;
+                box-sizing: border-box;
+            }
         }
     }
 }

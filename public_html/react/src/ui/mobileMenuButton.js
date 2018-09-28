@@ -5,6 +5,6 @@ export default class MobileMenuButton extends React.Component{
         super(props);
     }
     render(){
-        return <button onClick={ this.props.onClick } id='mobile-menu'>&#9776;</button>
+        return <a onClick={ this.props.onClick } id='mobile-menu'>&#9776;</a>
     }
 }
