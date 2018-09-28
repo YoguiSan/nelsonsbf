@@ -31,6 +31,7 @@ body{
             }
             section{
                 margin-bottom: 30px;
+                overflow: hidden;
             }
             &#contact{
                 a{
@@ -46,27 +47,34 @@ body{
                     }
                 }
             }
-        }
-        figure{
-            margin: 20px auto;
-            width: 250px;
-            position: relative;
-            img{
-                border-radius: 250px;
-                width: 100%;
-                margin-bottom: 20px;
+            figure{
+                position: relative;
+                float: left;
+                max-width: 300px;
+                img{
+                    width: 100%;
+                    margin-bottom: 20px;
+                }
+                figcaption{
+                    margin: auto;
+                    /*position: absolute;*/
+                    background-color: black;
+                    opacity: 0.8;
+                    color: white;
+                    padding: 10px;
+                    text-align: center;
+                    width: 100%;
+                    box-sizing: border-box;
+                }
             }
-            figcaption{
-                margin: auto;
-                /*position: absolute;*/
-                background-color: black;
-                opacity: 0.8;
-                color: white;
-                max-width: 250px;
-                padding: 10px;
-                text-align: center;
-                width: 100%;
-                box-sizing: border-box;
+        }
+        &#main{
+            figure{
+                margin: 20px auto;
+                width: 250px;
+                img{
+                    border-radius: 250px;
+                }
             }
         }
     }

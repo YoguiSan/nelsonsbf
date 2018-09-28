@@ -1,13 +1,17 @@
 import React, { Component } from 'react';
 import MainImage from '../img/me.jpeg';
+import TVCulturaLogo from '../img/tvcultura.jpg'
+import WizardLogo from "../img/wizard-logo-escola.png"
 
 export class Main extends React.Component{
     render(){
         return(
-            <figure>
-                <img src={ MainImage } />
-                <figcaption>Este site é feito em React</figcaption>
-            </figure>
+            <article id="main">
+                <figure>
+                    <img src={ MainImage } />
+                    <figcaption>Este site é feito em React</figcaption>
+                </figure>
+            </article>
         )
     }
 }
@@ -15,7 +19,34 @@ export class Main extends React.Component{
 export class Experiences extends React.Component{
     render(){
         return(
-            <h1>Experiência profissional</h1>
+            <article id="experiences">
+                <h1>Experiência profissional</h1>
+                <section>
+                    <figure>
+                        <img src={ TVCulturaLogo } />
+                        <figcaption>TV Cultura/Fundação Padre Anchieta</figcaption>
+                    </figure>
+                    <p class="date">Período: agosto/2018 em diante</p>
+                    <p>
+                        Desenvolvimento web front end, utilizando Javascript, JQuery, CSS3, HTML5 e React
+                    </p>
+                    <p class="date">Período: julho/2014 a agosto/2018</p>
+                    <p>
+                        Suporte técnico a usuários e sistemas Windows, Linux e Mac OS; instalação e configuração de softwares e sistemas operacionais, orientaçoões, manutenção de contas e grupos no Active Directory, cabeamento de rede
+                    </p>
+               </section>
+
+               <section>
+                    <figure>
+                        <img src={ WizardLogo } />
+                        <figcaption>Wizard</figcaption>
+                    </figure>
+                    <p class="date">Período: julho/2014 a agosto/2018</p>
+                    <p>
+                        Suporte técnico a usuários e sistemas Windows, Linux e Mac OS; instalação e configuração de softwares e sistemas operacionais, orientaçoões, manutenção de contas e grupos no Active Directory, cabeamento de rede
+                    </p>
+               </section>
+            </article>
         )
     }
 }
