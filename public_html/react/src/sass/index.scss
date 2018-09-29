@@ -32,6 +32,9 @@ body{
             section{
                 margin-bottom: 30px;
                 overflow: hidden;
+                &:nth-child(odd){
+                    background-color: azure;
+                }
             }
             &#contact{
                 a{
@@ -66,6 +69,10 @@ body{
                     width: 100%;
                     box-sizing: border-box;
                 }
+            }
+            .date{
+                font-size: 18px;
+                font-weight: bold;
             }
         }
         &#main{
