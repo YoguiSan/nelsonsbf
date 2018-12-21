@@ -32,6 +32,7 @@ body{
             section{
                 margin-bottom: 30px;
                 overflow: hidden;
+                width: 30%;
                 &:nth-child(odd){
                     background-color: azure;
                 }
@@ -47,6 +48,23 @@ body{
                         > span{
                         margin-right: 10px;
                         }
+                    }
+                }
+            }
+            &#experiences, &#skills{
+                display: flex;
+                flex-wrap: wrap;
+                h1{
+                    clear: both;
+                    width: 100%;
+                    text-align: center;
+                }
+                section{
+                    width: 30%;
+                    padding: 20px;
+                    //margin: auto;
+                    *{
+                        margin: 20px auto;
                     }
                 }
             }
