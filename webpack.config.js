@@ -5,18 +5,13 @@ const webpack = require('webpack')
 
 console.log(__dirname);
 module.exports = {
-    mode: "development",
+    mode: "production",
     entry: './public_html/react/src/index.jsx',
     output: {
         //path: __dirname + '/public',
         path: '/public_html/react/dist',
         filename: './bundle.js',
         publicPath: '/'
-    },
-    devServer: {
-        port: 8080,
-        contentBase: './public_html/react/public',
-        historyApiFallback: true
     },
     resolve: {
         extensions: ['.js', '.jsx']

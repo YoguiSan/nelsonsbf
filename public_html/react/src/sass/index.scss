@@ -50,9 +50,10 @@ body{
                     }
                 }
             }
+
+            /* Imagens */
             figure{
                 position: relative;
-                float: left;
                 max-width: 300px;
                 img{
                     width: 100%;
@@ -74,13 +75,13 @@ body{
                 font-size: 18px;
                 font-weight: bold;
             }
-        }
-        &#main{
-            figure{
-                margin: 20px auto;
-                width: 250px;
-                img{
-                    border-radius: 250px;
+            &#main{
+                figure{
+                    margin: 20px auto;
+                    width: 250px;
+                    img{
+                        border-radius: 250px;
+                    }
                 }
             }
         }
