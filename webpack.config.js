@@ -8,8 +8,8 @@ module.exports = {
     mode: "production",
     entry: './public_html/react/src/index.jsx',
     output: {
-        //path: __dirname + '/public',
-        path: '/public_html/react/dist',
+        path: __dirname + '/public_html/react/public',
+        //path: './public_html/react/public',
         filename: './bundle.js',
         publicPath: '/'
     },
