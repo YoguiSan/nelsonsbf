@@ -1,114 +1,127 @@
 /* @import url(menus.scss); */
 
 body{
-    main
-    {
-        padding: 20px;
-        /* Logos */
-        #logo-tim{
-            background: url("../img/tim_logo.jpg") no-repeat;
+    &.dark{
+        background: black;
+        filter: invert(100%);
+        img{
+            filter: invert(100%);
         }
-        #logo-claro{
-            background: url("../img/Claro_logo.svg") no-repeat;
+        ul li a{
+            color: black;
         }
-        .logo-small{
-            width: 30px;
-            height: 30px;
-            background-size: 100% !important;
-            float: left;
-        }
+    }
+    div#root{
+        //min-height: 100%;
+        main
+        {
+            padding: 20px;
+            /* Logos */
+            #logo-tim{
+                background: url("../img/tim_logo.jpg") no-repeat;
+            }
+            #logo-claro{
+                background: url("../img/Claro_logo.svg") no-repeat;
+            }
+            .logo-small{
+                width: 30px;
+                height: 30px;
+                background-size: 100% !important;
+                float: left;
+            }
 
-        /* Artigos */
-        article{
-            h1{
-                font-size: 20px;
-            }
-            h2{
-                font-size: 16px;
-                border-bottom: solid 1px lightblue;
-                padding-bottom: 10px;
-                width: fit-content; 
-            }
-            section{
-                margin-bottom: 30px;
-                overflow: hidden;
-                width: 30%;
-                &:nth-child(odd){
-                    background-color: azure;
+            /* Artigos */
+            article{
+                h1{
+                    font-size: 20px;
                 }
-            }
-            &#contact{
-                a{
-                    text-decoration: none;
+                h2{
+                    font-size: 16px;
+                    border-bottom: solid 1px lightblue;
+                    padding-bottom: 10px;
+                    width: fit-content; 
                 }
-                p{
-                    &.phone{
-                        height: 30px;
-                        font-size: 16px;
-                        > span{
-                        margin-right: 10px;
+                section{
+                    margin-bottom: 30px;
+                    overflow: hidden;
+                    width: 30%;
+                    &:nth-child(odd){
+                        background-color: azure;
+                    }
+                }
+                &#contact{
+                    a{
+                        text-decoration: none;
+                    }
+                    p{
+                        &.phone{
+                            height: 30px;
+                            font-size: 16px;
+                            > span{
+                            margin-right: 10px;
+                            }
                         }
                     }
                 }
-            }
-            &#experiences, &#skills{
-                display: flex;
-                flex-wrap: wrap;
-                h1{
-                    clear: both;
-                    width: 100%;
-                    text-align: center;
-                }
-                section{
-                    width: 30%;
-                    padding: 20px;
-                    //margin: auto;
-                    *{
-                        margin: 20px auto;
-                    }
-                }
-            }
-
-            /* Imagens */
-            figure{
-                position: relative;
-                max-width: 300px;
-                img{
-                    width: 100%;
-                    margin-bottom: 20px;
-                }
-                figcaption{
-                    margin: auto;
-                    /*position: absolute;*/
-                    background-color: black;
-                    opacity: 0.8;
-                    color: white;
-                    padding: 10px;
-                    text-align: center;
-                    width: 100%;
-                    box-sizing: border-box;
-                }
-            }
-            .date{
-                font-size: 18px;
-                font-weight: bold;
-            }
-            &#main{
-                position: relative;
-                figure{
-                    margin: 20px auto;
-                    width: 250px;
-                    img{
-                        border-radius: 250px;
-                    }
-                }
-                section#social-feeds{
-                    //float: right;
+                &#experiences, &#skills{
                     display: flex;
-                    flex-direction: column;
-                    position: absolute;
-                    right: 0;
-                    top: 0;
+                    flex-wrap: wrap;
+                    h1{
+                        clear: both;
+                        width: 100%;
+                        text-align: center;
+                    }
+                    section{
+                        width: 30%;
+                        padding: 20px;
+                        //margin: auto;
+                        *{
+                            margin: 20px auto;
+                        }
+                    }
+                }
+
+                /* Imagens */
+                figure{
+                    position: relative;
+                    max-width: 300px;
+                    img{
+                        width: 100%;
+                        margin-bottom: 20px;
+                    }
+                    figcaption{
+                        margin: auto;
+                        /*position: absolute;*/
+                        background-color: black;
+                        opacity: 0.8;
+                        color: white;
+                        padding: 10px;
+                        text-align: center;
+                        width: 100%;
+                        box-sizing: border-box;
+                    }
+                }
+                .date{
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+                &#main{
+                    position: relative;
+                    figure{
+                        margin: 20px auto;
+                        width: 250px;
+                        img{
+                            border-radius: 250px;
+                        }
+                    }
+                    section#social-feeds{
+                        //float: right;
+                        display: flex;
+                        flex-direction: column;
+                        position: absolute;
+                        right: 0;
+                        top: 0;
+                    }
                 }
             }
         }

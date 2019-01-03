@@ -8,10 +8,12 @@ class MenuTop extends React.Component{
         super();
         this.state = ({ 
             showMenu: false,
-            screenWidth: document.body.clientWidth
+            screenWidth: document.body.clientWidth,
+            darkMode: false
         })
         this.showMenu = this.showMenu.bind(this)
         this.setWidth = this.setWidth.bind(this)
+        this.toggleDark = this.toggleDark.bind(this)
     }
 
     componentDidMount(){
@@ -19,11 +21,18 @@ class MenuTop extends React.Component{
     }
 
     shouldComponentUpdate(nextProps, nextState){
-        if(nextState.screenWidth !== this.state.screenWidth)
+        if((nextState.screenWidth !== this.state.screenWidth) ||
+        (nextState.showMenu !== this.state.showMenu) ||
+        (nextState.darkMode !== this.state.darkMode))
             return true
+        return false
+    }
 
-        else if (nextState.showMenu !== this.state.showMenu)
-            return true
+    toggleDark(){
+        document.body.classList.toggle("dark")
+        this.setState({
+            darkMode: !this.state.darkMode
+        })
     }
 
     setWidth(){
@@ -31,8 +40,6 @@ class MenuTop extends React.Component{
     }
 
     showMenu(){
-        //e.preventDefault()
-        //console.log(`Lango lango lango lango`)
         this.setState({ showMenu: !this.state.showMenu })
     }
 
@@ -45,7 +52,9 @@ class MenuTop extends React.Component{
                 <Button href="#skills" name="Competências e conhecimentos" />
                 <Button href="#contact" name="Contato" />
                 <ButtonDropdown name="Projetos" />
-                <Button href="#about" name="Sobre" />
+                { /*<Button href="#about" name="Sobre" /> */ }
+                <Button href="#" name="Site em Wordpress" />
+                <button onClick={() => this.toggleDark()}>{ this.state.darkMode ? "Modo claro" : "Modo escuro" }</button>
             </ul>
         </nav>)
         return(
