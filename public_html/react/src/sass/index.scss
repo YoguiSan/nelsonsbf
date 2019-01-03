@@ -94,12 +94,21 @@ body{
                 font-weight: bold;
             }
             &#main{
+                position: relative;
                 figure{
                     margin: 20px auto;
                     width: 250px;
                     img{
                         border-radius: 250px;
                     }
+                }
+                section#social-feeds{
+                    //float: right;
+                    display: flex;
+                    flex-direction: column;
+                    position: absolute;
+                    right: 0;
+                    top: 0;
                 }
             }
         }
