@@ -28,6 +28,7 @@ body{
                 flex-direction: row;
                 margin: 0;
                 padding: 0;
+                position: relative;
                 li{
                     list-style-type: none;
                     margin: 10px 20px;
@@ -43,6 +44,10 @@ body{
                             padding: 10px;
                         }
                     }
+                }
+                > button{
+                    background: lightblue;
+                    border: solid 2px white;
                 }
             }
         }
