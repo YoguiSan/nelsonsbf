@@ -1,4 +1,8 @@
-<?php require $_SERVER['DOCUMENT_ROOT']."/resources/html/init.html"; ?>
+<?php require $_SERVER['DOCUMENT_ROOT']."/resources/html/init.html"; 
+if(!isset($_GET["no-redirect"]) || $_GET["no-redirect"] !== "true"){
+	header("Location: /react/public");
+}
+?>
 <meta name="viewport" content="width=device-width">
 <html>
 <head>
