@@ -10,11 +10,11 @@ export default () => {
     return(
         <Router>
             <Switch>
-                <Route path="/experiences" component={ Experiences } />
-                <Route path="/skills" component={ Skills } />
-                <Route path="/contact" component={ Contact } />
-                <Route path="/about" component={ About } />
-                <Route path="/" component={ Main } />
+                <Route path="/react/public/experiences" component={ Experiences } />
+                <Route path="/react/public/skills" component={ Skills } />
+                <Route path="/react/public/contact" component={ Contact } />
+                <Route path="/react/public/about" component={ About } />
+                <Route path="/react/public/" component={ Main } />
                 <Route component={ About } />
             </Switch>
         </Router>

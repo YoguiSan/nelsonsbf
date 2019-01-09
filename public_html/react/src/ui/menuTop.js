@@ -47,10 +47,10 @@ class MenuTop extends React.Component{
         console.log(`Largura do documento: ${ document.body.clientWidth }px; showMenu: ${ this.state.showMenu }`)
         const menu = (<nav id="menu">
             <ul>
-                <Button href="/main" name="Principal" />
-                <Button href="/experiences" name="Experiências profissionais" />
-                <Button href="/skills" name="Competências e conhecimentos" />
-                <Button href="/contact" name="Contato" />
+                <Button href="main" name="Principal" />
+                <Button href="experiences" name="Experiências profissionais" />
+                <Button href="skills" name="Competências e conhecimentos" />
+                <Button href="contact" name="Contato" />
                 <ButtonDropdown name="Projetos" />
                 { /*<Button href="#about" name="Sobre" /> */ }
                 <Button href="http://nelsonsbf.tk/wordpress" name="Site em Wordpress" />
