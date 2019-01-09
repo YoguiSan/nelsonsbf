@@ -134,7 +134,7 @@ body{
         display: flex;
         flex-direction: column;
         section{
-            position: relative;
+            position: relative !important;
             width: 100% !important;
         }
     }
