@@ -1,1 +1,5 @@
 node_modules/
+.DS_Store
+public_html/.DS_Store
+public_html/react/.DS_Store
+public_html/react/src/.DS_Store
