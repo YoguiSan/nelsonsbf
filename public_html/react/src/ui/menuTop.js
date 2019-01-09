@@ -17,6 +17,7 @@ class MenuTop extends React.Component{
     }
 
     componentDidMount(){
+        this.setWidth()
         window.addEventListener("resize", this.setWidth)
     }
 
@@ -36,7 +37,7 @@ class MenuTop extends React.Component{
     }
 
     setWidth(){
-        this.setState({ screenWidth: document.body.clientWidth })
+        this.setState({ screenWidth: window.outerWidth })
     }
 
     showMenu(){
@@ -44,7 +45,7 @@ class MenuTop extends React.Component{
     }
 
     render(){
-        console.log(`Largura do documento: ${ document.body.clientWidth }px; showMenu: ${ this.state.showMenu }`)
+        console.log(`Largura do documento: ${ this.state.screenWidth }px; showMenu: ${ this.state.showMenu }`)
         const menu = (<nav id="menu">
             <ul>
                 <Button href="main" name="Principal" />
@@ -52,15 +53,15 @@ class MenuTop extends React.Component{
                 <Button href="skills" name="Competências e conhecimentos" />
                 <Button href="contact" name="Contato" />
                 <ButtonDropdown name="Projetos" />
-                { /*<Button href="#about" name="Sobre" /> */ }
+                { /*<Button href="about" name="Sobre" /> */ }
                 <Button href="http://nelsonsbf.tk/wordpress" name="Site em Wordpress" />
                 <button onClick={() => this.toggleDark()}>{ this.state.darkMode ? "Modo claro" : "Modo escuro" }</button>
             </ul>
         </nav>)
         return(
             <header>
-                { document.documentElement.clientWidth < 561 ? <MobileMenuButton onClick={ this.showMenu } /> : null }
-                { (this.state.showMenu === true || document.documentElement.clientWidth > 560 ? menu : null) }
+                { this.state.screenWidth < 561 ? <MobileMenuButton onClick={ this.showMenu } /> : null }
+                { (this.state.showMenu === true || this.state.screenWidth > 560 ? menu : null) }
             </header>
         )
     }
