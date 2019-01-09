@@ -130,12 +130,12 @@ body{
 }
 
 @media all and(max-width: 560px){
-    body div#root > div > main > article#main{
+    body div#root > div > main > article{
         display: flex;
         flex-direction: column;
-        section#social-feeds{
+        section{
             position: relative;
-            width: 100%;
+            width: 100% !important;
         }
     }
 }
