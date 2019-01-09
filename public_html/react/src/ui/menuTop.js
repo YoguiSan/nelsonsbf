@@ -54,6 +54,7 @@ class MenuTop extends React.Component{
                 <Button href="contact" name="Contato" />
                 <ButtonDropdown name="Projetos" />
                 { /*<Button href="about" name="Sobre" /> */ }
+                <Button href="http://nelsonsbf.tk/?no-redirect=true" name="Site antigo (Javascript + JQuery)" />
                 <Button href="http://nelsonsbf.tk/wordpress" name="Site em Wordpress" />
                 <button onClick={() => this.toggleDark()}>{ this.state.darkMode ? "Modo claro" : "Modo escuro" }</button>
             </ul>
