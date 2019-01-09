@@ -3,6 +3,7 @@
 body{
     &.dark{
         background: black;
+
         filter: invert(100%);
         img{
             filter: invert(100%);
@@ -124,6 +125,17 @@ body{
                     }
                 }
             }
+        }
+    }
+}
+
+@media all and(max-width: 560px){
+    body div#root > div > main > article#main{
+        display: flex;
+        flex-direction: column;
+        section#social-feeds{
+            position: relative;
+            width: 100%;
         }
     }
 }
