@@ -1,6 +1,7 @@
 //const common = require('./webpack-common.config.js')
 const path = require('path')
 const webpack = require('webpack')
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 //const ExtractTextPlugin = require('extract-text-webpack-plugin')
 
 console.log(__dirname);
@@ -41,5 +42,6 @@ module.exports = {
                 } 
             }]
         }]
-    }
+    },
+    plugins: [new BundleAnalyzerPlugin()]
 }
