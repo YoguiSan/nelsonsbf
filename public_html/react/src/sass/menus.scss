@@ -20,7 +20,7 @@ body{
     }
     header{
         width: 100%;
-        overflow: hidden;
+        //overflow: hidden;
         nav{
             background-color: lightblue;
             ul{
@@ -39,9 +39,24 @@ body{
                         font-weight: bold;
                         color: white;
                         &:hover,&:active{
-                            color: lightblue;
+                            color: springgreen;
                             background-color: white;
                             padding: 10px;
+                        }
+                    }
+                    //Submenus
+                    ul{
+                        position: absolute;
+                        display: flex;
+                        flex-direction: column;
+                        background: white;
+                        border: lightblue;
+                        z-index: 1;
+                        li{
+                            border-bottom: solid 2px lightblue;
+                            a{
+                                color: lightblue;
+                            }
                         }
                     }
                 }
@@ -78,6 +93,10 @@ body{
                         display: block;
                         box-sizing: border-box;
                         padding: 0;
+                    }
+                    ul{
+                        position: relative;
+                        border-top: solid 2px springgreen;
                     }
                 }
             }

@@ -50,6 +50,10 @@ body{
                         background-color: azure;
                     }
                 }
+                a{
+                    color: green;
+                    text-decoration: none;
+                }
                 &#contact{
                     a{
                         text-decoration: none;
@@ -79,6 +83,11 @@ body{
                         *{
                             margin: 20px auto;
                         }
+                    }
+                }
+                &#web{
+                    a h1{
+                        text-decoration: none;
                     }
                 }
 
