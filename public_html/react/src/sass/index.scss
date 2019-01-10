@@ -122,6 +122,18 @@ body{
                         width: 250px;
                         img{
                             border-radius: 250px;
+                            transition: all 0.4s;
+                            &.background{
+                                position: absolute;
+                                left: 0;
+                                bottom: 20%;
+                                border-radius: 0;
+                                width: 100%;
+                                z-index: -1;
+                            }
+                            &.foreground:hover{
+                                opacity: 0.4;
+                            }
                         }
                     }
                     section#social-feeds{
