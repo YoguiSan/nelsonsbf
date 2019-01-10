@@ -14,6 +14,11 @@ class MenuTop extends React.Component{
         this.showMenu = this.showMenu.bind(this)
         this.setWidth = this.setWidth.bind(this)
         this.toggleDark = this.toggleDark.bind(this)
+        this.projectsLinks = {
+            "Música": "music",
+            "Web": "web",
+            "Outros": "other"
+        }
     }
 
     componentDidMount(){
@@ -52,7 +57,7 @@ class MenuTop extends React.Component{
                 <Button href="experiences" name="Experiências profissionais" />
                 <Button href="skills" name="Competências e conhecimentos" />
                 <Button href="contact" name="Contato" />
-                <ButtonDropdown name="Projetos" />
+                <ButtonDropdown name="Projetos" hrefList={ this.projectsLinks } />
                 { /*<Button href="about" name="Sobre" /> */ }
                 <Button href="http://nelsonsbf.tk/?no-redirect=true" name="Site antigo (Javascript + JQuery)" />
                 <Button href="http://nelsonsbf.tk/wordpress" name="Site em Wordpress" />
