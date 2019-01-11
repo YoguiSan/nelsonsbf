@@ -48,6 +48,8 @@ body{
                     margin-bottom: 30px;
                     overflow: hidden;
                     width: 30%;
+                    padding: 10px;
+                    box-sizing: border-box;
                     &:nth-child(odd){
                         background-color: azure;
                     }
@@ -92,7 +94,39 @@ body{
                         width: 100%;
                     }
                 }
-
+                &#music{
+                    section{
+                        div{
+                            margin-bottom: 10px;
+                            &.player-toggle-container{
+                                display: flex;
+                                flex-wrap: wrap;
+                                //margin: 10px;
+                                justify-content: space-around;
+                                button{
+                                    border: solid 2px lightblue;
+                                    background: black;
+                                    color: lightblue;
+                                    border-radius: 10px;
+                                    max-width: 40%;
+                                    padding: 5px;
+                                }
+                            }
+                            &.social-container{
+                                display: flex;
+                                flex-wrap: wrap;
+                                a{
+                                    overflow: hidden;
+                                    max-width: 50px;
+                                    display: block;
+                                    img{
+                                        width: 100%;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 /* Imagens */
                 figure{
                     position: relative;
