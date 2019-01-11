@@ -42,9 +42,9 @@ export default class Music extends React.Component{
                     </figure>
                     <p>Projeto de música eletrônica experimental, ativo desde 2015 e com dois álbuns e um EP lançados</p>
                     <div className="player-toggle-container">
-                        <button className="player-toggle" onClick={() => this.togglePlayer("Deezer") }>Ouvir no Deezer</button>
+                        <button className="player-toggle" onClick={() => this.togglePlayer("Deezer") }>{ this.state.showDeezerPlayer ? "Fechar" : "Ouvir no Deezer" }</button>
                         { this.state.showDeezerPlayer ? deezerPlayer : null }
-                        <button className="player-toggle" onClick={() => this.togglePlayer("Spotify") }>Ouvir no Spotify</button>
+                        <button className="player-toggle" onClick={() => this.togglePlayer("Spotify") }>{ this.state.showSpotifyPlayer ? "Fechar" : "Ouvir no Spotify" }</button>
                         { this.state.showSpotifyPlayer ? spotifyPlayer : null }
                     </div>
                     <div className="social-container">
