@@ -1,30 +1,54 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 
-export default class MenuButtonDropdown extends React.Component{
-    constructor(props){
-        super(props);
-        this.state = {
-            showDropdown: false
-        }
-        this.toggleDropdown = this.toggleDropdown.bind(this)
-        const keys = Object.keys(this.props.hrefList)
-        this.list = []
-        for(var i = 0; i < keys.length; i++){
-            this.list[i] = <li><a href={this.props.hrefList[keys[i]]}>{ keys[i] }</a></li>
-        }
+class MenuButtonDropdown extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      showDropdown: false,
+    };
+    const {
+      hrefList,
+    } = this.props;
+    this.toggleDropdown = this.toggleDropdown.bind(this);
+    const keys = Object.keys(hrefList);
+    this.list = [];
+    for (let i = 0; i < keys.length; i += 1) {
+      this.list[i] = <li><a href={hrefList[keys[i]]}>{ keys[i] }</a></li>;
     }
+  }
 
-    toggleDropdown(){
-        this.setState({
-            showDropdown: !this.state.showDropdown
-        })
-    }
+  toggleDropdown() {
+    const {
+      showDropdown,
+    } = this.state;
 
-    render(){
-        return(
-            <li><a href="#" onClick={ this.toggleDropdown }>{ this.props.name }</a>
-                { this.state.showDropdown ? <ul>{ this.list }</ul> : null }
-            </li>
-        )
-    }
+    this.setState({
+      showDropdown: !showDropdown,
+    });
+  }
+
+  render() {
+    const {
+      showDropdown,
+    } = this.state;
+
+    const {
+      name,
+    } = this.props;
+
+    return (
+      <li>
+        <a href="#" onClick={ this.toggleDropdown }>{ name }</a>
+        { showDropdown ? <ul>{ this.list }</ul> : null }
+      </li>
+    );
+  }
 }
+
+MenuButtonDropdown.propTypes = {
+  name: PropTypes.string.isRequired,
+  hrefList: PropTypes.arrayOf(PropTypes.string).isRequired,
+};
+
+export default MenuButtonDropdown;

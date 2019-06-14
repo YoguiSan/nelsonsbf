@@ -1,10 +1,17 @@
-import React, { Component } from 'react';
+import React from 'react';
+import PropTypes from 'prop-types';
 
-export default class MobileMenuButton extends React.Component{
-    constructor(props){
-        super(props);
-    }
-    render(){
-        return <a onClick={ this.props.onClick } id='mobile-menu'>&#9776;</a>
-    }
-}
+const MobileMenuButton = (props) => {
+  const {
+    onClick,
+  } = props;
+  return (
+    <a role="button" onClick={onClick} id='mobile-menu'>&#9776;</a>
+  );
+};
+
+MobileMenuButton.propTypes = {
+  onClick: PropTypes.func.isRequired,
+};
+
+export default MobileMenuButton;
