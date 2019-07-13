@@ -1,10 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import './index.css';
-import App from './App.jhsx';
+import './index.scss';
+
+import Routes from './router/router.jsx';
+import TopMenu from './components/top-menu/topMenu.jsx';
+
 import * as serviceWorker from './serviceWorker';
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render (
+  <div>
+    <TopMenu />
+    <Routes />
+  </div>
+, document.getElementById('root'));
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.
