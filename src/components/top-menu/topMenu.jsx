@@ -1,9 +1,15 @@
 import React from 'react';
-import { Menu, Dropdown } from 'semantic-ui-react';
+import { NavLink } from 'react-router-dom';
+import {
+  // Dropdown,
+  Navbar,
+  Nav,
+  NavDropdown,
+} from 'react-bootstrap';
 
 import './top-menu.scss';
 
-class TopMenu extends React.Component  {
+class TopMenu extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -14,39 +20,19 @@ class TopMenu extends React.Component  {
   render() {
     return (
       <header>
-        <Menu>
-          <Menu.Item
-            name="home"
-            href="/"
-          >
-            Home
-          </Menu.Item>
-
-          <Menu.Item
-            name="experiences"
-            href="/experiences"
-          >
-            Experiências profissionais
-          </Menu.Item>
-
-          <Menu.Item
-            name="skills"
-            href="/skills"
-          >
-            Competências profissionais
-          </Menu.Item>
-
-          <Menu.Item
-            name="contact"
-            href="/contact"
-          >
-            Contato
-          </Menu.Item>
-
-          <Menu.Item>
-            <Dropdown />
-          </Menu.Item>
-        </Menu>
+        <Navbar bg="light" expand="lg">
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav" />
+          <Nav className="mr-auto">
+            <Nav.Link href="/">Home</Nav.Link>
+            <NavDropdown
+              title="Projetos"
+            >
+              <NavDropdown.Item href="/projects/web">Web</NavDropdown.Item>
+              <NavDropdown.Item href="/projects/music">Música</NavDropdown.Item>
+            </NavDropdown>
+          </Nav>
+        </Navbar>
       </header>
     );
   }

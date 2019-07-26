@@ -1,26 +1,12 @@
 import React from 'react';
-import {
-  Grid,
-} from 'semantic-ui-react';
 
 import ProfilePic from '../../assets/img/me.jpg';
 
 const Main = () => (
   <main>
-    <Grid>
-      <Grid.Row>
-        <Grid.Column
-          centered
-          computer={10}
-          tablet={16}
-          mobile={16}
-        >
-          <figure>
-            <img alt="Nelson" src={ProfilePic} />
-          </figure>
-        </Grid.Column>
-      </Grid.Row>
-    </Grid>
+    <figure>
+      <img alt="Nelson" src={ProfilePic} />
+    </figure>
   </main>
 );
 

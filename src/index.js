@@ -1,11 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import './index.scss';
 
 import Routes from './router/router.jsx';
 import TopMenu from './components/top-menu/topMenu.jsx';
 
 import * as serviceWorker from './serviceWorker';
+
+import 'bootstrap/dist/css/bootstrap.css';
+import './index.scss';
 
 ReactDOM.render (
   <div>
