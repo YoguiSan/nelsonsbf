@@ -1,11 +1,22 @@
 figure {
   position: relative;
+  overflow: hidden;
 
   img {
     margin: auto;
-    position: absolute;
+    transition: all 1s;
     vertical-align: middle;
     width: 100%;
+
+    &.top-pic,
+    &.background-pic {
+      position: absolute;
+    }
+
+    &:hover {
+      opacity: .6;
+      width: 110%;
+    }
   }
 
   .top-pic {
@@ -14,5 +25,15 @@ figure {
     &:hover {
       opacity: .5;
     }
+  }
+
+  figcaption {
+    background: black;
+    bottom: 0;
+    color: white;
+    opacity: .8;
+    padding: .4rem;
+    position: absolute;
+    width: 100%;
   }
 }

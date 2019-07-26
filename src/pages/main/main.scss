@@ -2,7 +2,7 @@
   border-radius: 10rem;
   display: flex;
   justify-content: center;
-  min-height: 32rem;
+  min-height: 45rem;
   overflow: hidden;
   padding: 1%;
 }
@@ -14,17 +14,42 @@
 
 #profile-pic img.top-pic {
   top: -40%;
+  transition: all 1s;
   vertical-align: middle;
+
+  &:hover {
+    width: 110%;
+    top: -50%;
+  }
 }
 
 @media all and (min-width: 768px) and (max-width: 991px) {
   #profile-pic {
-    min-height: 45rem;
+    min-height: 30rem;
   }
 }
 
 @media all and (max-width: 500px) {
-  #profile-pic img.top-pic {
+  #profile-pic {
+    min-height: 35rem;
+  }
+
+  #profile-pic .top-pic {
     top: -20%;
+    &:hover {
+      top: -30%;
+    }
+  }
+}
+
+@media all and (max-width: 400px) {
+  #profile-pic {
+    min-height: 30rem;
+  }
+}
+
+@media all and (max-width: 320px) {
+  #profile-pic {
+    min-height: 22rem;
   }
 }
