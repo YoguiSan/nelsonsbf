@@ -1,5 +1,4 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
 import {
   // Dropdown,
   Navbar,
@@ -24,9 +23,10 @@ class TopMenu extends React.Component {
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav" />
           <Nav className="mr-auto">
-            <Nav.Link href="/">Home</Nav.Link>
+            <Nav.Link href="/">Página inicial</Nav.Link>
             <NavDropdown
               title="Projetos"
+              id="menu-dropdown-projects"
             >
               <NavDropdown.Item href="/projects/web">Web</NavDropdown.Item>
               <NavDropdown.Item href="/projects/music">Música</NavDropdown.Item>

@@ -1,0 +1,30 @@
+#profile-pic {
+  border-radius: 10rem;
+  display: flex;
+  justify-content: center;
+  min-height: 32rem;
+  overflow: hidden;
+  padding: 1%;
+}
+
+#profile-pic .wrapper {
+  min-height: 100%;
+  width: 100%;
+}
+
+#profile-pic img.top-pic {
+  top: -40%;
+  vertical-align: middle;
+}
+
+@media all and (min-width: 768px) and (max-width: 991px) {
+  #profile-pic {
+    min-height: 45rem;
+  }
+}
+
+@media all and (max-width: 500px) {
+  #profile-pic img.top-pic {
+    top: -20%;
+  }
+}

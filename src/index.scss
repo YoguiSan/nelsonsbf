@@ -1,15 +1,18 @@
-/*
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+figure {
+  position: relative;
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
+  img {
+    margin: auto;
+    position: absolute;
+    vertical-align: middle;
+    width: 100%;
+  }
+
+  .top-pic {
+    z-index: 2;
+
+    &:hover {
+      opacity: .5;
+    }
+  }
 }
-*/
