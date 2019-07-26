@@ -21,17 +21,18 @@ class TopMenu extends React.Component {
       <header>
         <Navbar bg="light" expand="lg">
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
-          <Navbar.Collapse id="basic-navbar-nav" />
-          <Nav className="mr-auto">
-            <Nav.Link href="/">Página inicial</Nav.Link>
-            <NavDropdown
-              title="Projetos"
-              id="menu-dropdown-projects"
-            >
-              <NavDropdown.Item href="/projects/web">Web</NavDropdown.Item>
-              <NavDropdown.Item href="/projects/music">Música</NavDropdown.Item>
-            </NavDropdown>
-          </Nav>
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav className="mr-auto">
+              <Nav.Link href="/">Página inicial</Nav.Link>
+              <NavDropdown
+                title="Projetos"
+                id="menu-dropdown-projects"
+              >
+                <NavDropdown.Item href="/projects/web">Web</NavDropdown.Item>
+                <NavDropdown.Item href="/projects/music">Música</NavDropdown.Item>
+              </NavDropdown>
+            </Nav>
+          </Navbar.Collapse>
         </Navbar>
       </header>
     );
