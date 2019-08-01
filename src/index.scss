@@ -1,6 +1,6 @@
 figure {
-  position: relative;
   overflow: hidden;
+  position: relative;
 
   img {
     margin: auto;
@@ -8,22 +8,9 @@ figure {
     vertical-align: middle;
     width: 100%;
 
-    &.top-pic,
-    &.background-pic {
-      position: absolute;
-    }
-
     &:hover {
       opacity: .6;
       width: 110%;
-    }
-  }
-
-  .top-pic {
-    z-index: 2;
-
-    &:hover {
-      opacity: .5;
     }
   }
 
