@@ -1,0 +1,63 @@
+[
+  {
+    "logoUrl": "stefanini.png",
+    "externalLogo": false,
+    "companyName": "Stefanini",
+    "startDate": "03-2012",
+    "endDate": "03-2013",
+    "jobTitle": {
+      "ptBR": "Analista de Suporte Técnico",
+      "en": "Tech Support Analyst"
+    },
+    "jobDescription": "",
+    "income": 1100.00
+  }, {
+    "logoUrl": "tv-globo.svg",
+    "externalLogo": false,
+    "companyName": "Rede Globo",
+    "startDate": "04-2013",
+    "endDate": "12-2013",
+    "jobTitle": {
+      "ptBR": "Estagiário em Pesquisa e Desenvolvimento",
+      "en": "Trainee in Research & Development"
+    },
+    "jobDescription": "",
+    "income": 1200.00
+  }, {
+    "logoUrl": "wizard.png",
+    "externalLogo": false,
+    "companyName": "Wizard",
+    "startDate": "01-2014",
+    "endDate": "06-2014",
+    "jobTitle": {
+      "ptBR": "Professor de Inglês",
+      "en": "English Teacher"
+    },
+    "jobDescription": "",
+    "income": ""
+  }, {
+    "logoUrl": "tv-cultura.svg",
+    "externalLogo": false,
+    "companyName": "Fundação Padre Anchieta",
+    "startDate": "07-2014",
+    "endDate": "08-2018",
+    "jobTitle": {
+      "ptBR": "Analista de Suporte Técnico",
+      "en": "Tech Support Analyst"
+    },
+    "jobDescription": "",
+    "income": 1500.00
+  }, {
+    "logoUrl": "tv-cultura.svg",
+    "externalLogo": false,
+    "companyName": "Fundação Padre Anchieta",
+    "startDate": "08-2018",
+    "endDate": "03-2019",
+    "jobTitle": {
+      "ptBR": "Desenvolvedor Web Front End",
+      "en": "Front End Web Developer"
+    },
+    "jobDescription": "",
+    "income": 1500.00
+  }
+]

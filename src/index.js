@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import ReactDOM from 'react-dom';
 
 import Routes from './router/router.jsx';
@@ -10,10 +10,10 @@ import 'bootstrap/dist/css/bootstrap.css';
 import './index.scss';
 
 ReactDOM.render (
-  <div>
+  <Fragment>
     <TopMenu />
     <Routes />
-  </div>
+  </Fragment>
 , document.getElementById('root'));
 
 // If you want your app to work offline and load faster, you can change
