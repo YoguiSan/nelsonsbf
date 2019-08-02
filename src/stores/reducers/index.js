@@ -1,7 +1,9 @@
 import { combineReducers } from 'redux';
 
-const Reducers = combineReducers({
+import InterfaceReducers from './interface-reducers';
 
+const Reducers = combineReducers({
+  interface: InterfaceReducers,
 });
 
 export default Reducers;
