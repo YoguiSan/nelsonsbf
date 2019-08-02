@@ -1,0 +1,28 @@
+[
+  {
+    "name": "React.js",
+    "logoUrl": "",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Redux",
+    "logoUrl": "",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Redux Saga",
+    "logoUrl": "",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Bootstrap",
+    "logoUrl": "",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Node.js",
+    "logoUrl": "",
+    "externalLogo": false,
+    "version": null
+  },
+]
