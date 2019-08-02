@@ -2,6 +2,8 @@ import React from 'react';
 import {
   Carousel,
   Container,
+  Col,
+  Row,
 } from 'react-bootstrap';
 
 import './experiences.scss';
@@ -35,7 +37,9 @@ for (let i = 0; i < experiencesList.length; i += 1) {
       >
         <h3>{experiencesList[i].companyName}</h3>
         <p>
-          {`${experiencesList[i].startDate.replace('-', '/')} a ${experiencesList[i].endDate.replace('-', '/')}`}
+          {`${experiencesList[i].startDate.replace('-', '/')} a ${
+            experiencesList[i].endDate ? experiencesList[i].endDate.replace('-', '/') : 'atualmente'}`
+          }
         </p>
       </Carousel.Caption>
     </Carousel.Item>
@@ -45,17 +49,25 @@ for (let i = 0; i < experiencesList.length; i += 1) {
 export default () => (
   <main>
     <Container>
-      {experiences
-        ? (
-          <Carousel
-            keyboard
-            fade
-            pauseOnHover
-            touch
-          >
-            {experiences}
-          </Carousel>
-        ) : null}
+      <Row className="d-flex justify-content-center">
+        <Col
+          sm={12}
+          md={8}
+        >
+          {experiences
+            ? (
+              <Carousel
+                keyboard
+                fade
+                pauseOnHover
+                touch
+              >
+                {experiences}
+              </Carousel>
+            ) : null}
+        </Col>
+      </Row>
+      
     </Container>
   </main>
 );
