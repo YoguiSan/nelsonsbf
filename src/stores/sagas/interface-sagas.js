@@ -3,13 +3,16 @@ import {
   takeLatest,
 } from 'redux-saga/effects';
 
-export function* toggleExperiencesViewmode(action) {
+export function* changeViewmode(action) {
   yield put({
-    type: 'TOGGLE_EXPERIENCES_VIEWMODE_SUCCESS',
-    payload: action.payload,
+    type: 'CHANGE_VIEWMODE_SUCCESS',
+    payload: {
+      target: action.payload.target,
+      value: action.payload.value,
+    },
   });
 }
 
-export default function* InterfaceSagas(action) {
-  yield takeLatest('TOGGLE_EXPERIENCES_VIEWMODE_REQUEST', toggleExperiencesViewmode)
+export default function* InterfaceSagas() {
+  yield takeLatest('CHANGE_VIEWMODE_REQUEST', changeViewmode);
 }

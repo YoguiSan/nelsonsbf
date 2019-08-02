@@ -1,10 +1,8 @@
-const INITIAL_STATE = {
+import { action } from '../index';
 
-};
-
-export default (state = INITIAL_STATE, action) => {
-  switch (action.type) {
-    default:
-      return state;
-  }
-};
+export function changeViewmode(target, value) {
+  action('CHANGE_VIEWMODE_REQUEST', {
+    target,
+    value
+  });
+}
