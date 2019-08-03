@@ -93,6 +93,11 @@ const Experiences = (props) => {
                 selectedDisplay.experiences === 'carousel'
                   || false
               }
+              variant={
+                selectedDisplay.experiences !== 'carousel'
+                  ? 'outline-secondary'
+                  : 'primary'
+              }
               onClick={() => changeViewmode('experiences', 'carousel')}
             >
               Visualização em carrossel
@@ -102,6 +107,11 @@ const Experiences = (props) => {
               active={
                 selectedDisplay.experiences === 'cards'
                   || false
+              }
+              variant={
+                selectedDisplay.experiences !== 'cards'
+                  ? 'outline-secondary'
+                  : 'primary'
               }
               onClick={() => changeViewmode('experiences', 'cards')}
             >
