@@ -1,3 +1,10 @@
+.container > .row:first-child {
+  margin-bottom: 1rem;
+  > .d-flex button {
+    margin: .2rem;
+  }
+}
+
 .carousel-item .carousel-caption {
   background: linear-gradient(transparent, #007bff);
 
@@ -7,5 +14,16 @@
     
   p {
     font-weight: 600;
+  }
+}
+
+.card {
+  box-sizing: border-box;
+  padding: 1rem;
+}
+
+@media all and (max-width: 560px) {
+  .card {
+    margin-bottom: 1rem;
   }
 }

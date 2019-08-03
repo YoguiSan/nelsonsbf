@@ -22,9 +22,7 @@ const Experiences = (props) => {
     },
   } = props;
 
-  let render;
-
-  const experiences = [];
+  let experiences = [];
 
   for (let i = 0; i < experiencesList.length; i += 1) {
     let logo;
@@ -45,7 +43,7 @@ const Experiences = (props) => {
     }`;
     if (selectedDisplay.experiences === 'carousel') {
       experiences[i] = (
-        <Carousel.Item>
+        <Carousel.Item className="w-100">
           <img
             className="d-block w-100"
             alt=""
@@ -63,7 +61,9 @@ const Experiences = (props) => {
       );
     } else if (selectedDisplay.experiences === 'cards') {
       experiences[i] = (
-        <Card>
+        <Card
+          className="col-sm-12 col-md-4"
+        >
           <Card.Img src={logo} />
           <Card.Body>
             <Card.Title>
@@ -81,11 +81,13 @@ const Experiences = (props) => {
     }
   }
 
+  experiences = experiences.reverse();
+
   return (
     <main>
       <Container>
-        <Row className="d-flex justify-content-center">
-          <Col>
+        <Row>
+          <Col className="d-flex justify-content-center">
             <Button
               active={
                 selectedDisplay.experiences === 'carousel'
@@ -111,6 +113,7 @@ const Experiences = (props) => {
           <Col
             sm={12}
             md={8}
+            className="d-flex flex-wrap justify-content-between"
           >
             {selectedDisplay.experiences === 'carousel'
               ? (
@@ -119,6 +122,7 @@ const Experiences = (props) => {
                   fade
                   pauseOnHover
                   touch
+                  className="w-100"
                 >
                   {experiences}
                 </Carousel>
