@@ -1,53 +1,56 @@
 [
   {
     "web": {
-      "frontend": {
-        "react": {
+      "frontend": [
+        {
           "name": "React.js",
           "level": 80
         },
-        "angular": {
+        {
           "name": "Angular.js",
           "level": 65,
           "version": "4"
         },
-        "javascript": {
+        {
           "name": "Javascript",
           "level": 75,
           "version": "ES6"
         },
-        "css": {
+        {
           "name": "CSS",
           "level": 70,
           "version": "3"
         }, 
-        "html": {
+        {
           "name": "HTML",
           "level": 90,
           "version": "5"
         }
-      },
-      "backend": {
-        "node": {
+      ],
+      "backend": [
+        {
           "name": "Node.js",
           "level": 50,
           "version": "10.x"
         },
-        "php": {
+        {
           "name": "PHP",
           "level": 60,
           "version": "7.x"
         },
-        "java": {
+        {
           "name": "Java + Spring",
           "level": "40",
           "version": "Java: 8, Spring: 4.3"
         }
-      }
+      ]
     }
   },{
-    "graphics": {
-      "name": 
-    }
+    "graphics": [
+      "blender",
+      "photoshop",
+      "gimp",
+      "inkscape"
+    ]
   }
 ]
