@@ -50,6 +50,7 @@ const Skills = () => {
 
   for (let i = 0; i < backend.length; i += 1) {
     let variant;
+
     if (backend[i].level < 50) variant = 'danger';
     else if (backend[i].level < 70) variant = 'warning';
     else if (backend[i].level >= 70) variant = 'success';
@@ -80,7 +81,7 @@ const Skills = () => {
             >
               <h3>
                 <span>
-                  <img className="icon" src={ScreenIcon} />
+                  <img alt="" className="icon" src={ScreenIcon} />
                 </span>
                 Frontend
               </h3>
@@ -93,7 +94,7 @@ const Skills = () => {
             >
               <h3>
                 <span>
-                  <img className="icon" src={ServerIcon} />
+                  <img alt="" className="icon" src={ServerIcon} />
                 </span>
                 Backend
               </h3>
