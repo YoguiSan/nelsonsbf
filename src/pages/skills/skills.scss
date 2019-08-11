@@ -1,9 +1,11 @@
 @keyframes progress {
   from {
+    filter: grayscale(100%);
     width: 0;
   }
 
   to {
+    filter: grayscale(0);
     width: 100%;
   }
 }
