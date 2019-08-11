@@ -8,10 +8,34 @@ import {
 
 import ScreenIcon from '../../assets/img/screen.svg';
 import ServerIcon from '../../assets/img/server.svg';
+import GraphicsIcon from '../../assets/img/paintbrush.svg';
 
 import './skills.scss';
 
 const skillsList = require('./skills.json');
+
+function sort(input) {
+  const inputComponent = [];
+  for (let i = 0; i < input.length; i += 1) {
+    let variant;
+    if (input[i].level < 50) variant = 'danger';
+    else if (input[i].level < 70) variant = 'warning';
+    else if (input[i].level >= 70) variant = 'success';
+
+    inputComponent[i] = (
+      <section>
+        <h4>
+          {input[i].name}
+        </h4>
+        <ProgressBar
+          now={input[i].level}
+          variant={variant}
+        />
+      </section>
+    );
+  }
+  return inputComponent;
+}
 
 const Skills = () => {
   const {
@@ -26,47 +50,9 @@ const Skills = () => {
     },
   } = skillsList;
 
-  let frontendComponent = [];
-  let backendComponent = [];
-
-  for (let i = 0; i < frontend.length; i += 1) {
-    let variant;
-    if (frontend[i].level < 50) variant = 'danger';
-    else if (frontend[i].level < 70) variant = 'warning';
-    else if (frontend[i].level >= 70) variant = 'success';
-
-    frontendComponent[i] = (
-      <section>
-        <h4>
-          {frontend[i].name}
-        </h4>
-        <ProgressBar
-          now={frontend[i].level}
-          variant={variant}
-        />
-      </section>
-    );
-  }
-
-  for (let i = 0; i < backend.length; i += 1) {
-    let variant;
-
-    if (backend[i].level < 50) variant = 'danger';
-    else if (backend[i].level < 70) variant = 'warning';
-    else if (backend[i].level >= 70) variant = 'success';
-
-    backendComponent[i] = (
-      <section>
-        <h4>
-          {backend[i].name}
-        </h4>
-        <ProgressBar
-          now={backend[i].level}
-          variant={variant}
-        />
-      </section>
-    );
-  }
+  const frontendComponent = sort(frontend);
+  const backendComponent = sort(backend);
+  const graphicsComponent = sort(graphics);
 
   return (
     <main>
@@ -99,6 +85,22 @@ const Skills = () => {
                 Backend
               </h3>
               {backendComponent}
+            </Col>
+          </Row>
+        </article>
+
+        <article id="graphics-container">
+        <h2>
+          <img alt="" className="icon" src={GraphicsIcon} />
+          Gráficos
+        </h2>
+          <Row>
+            <Col
+              xs={12}
+              sm={12}
+              md={6}
+            >
+              {graphicsComponent}
             </Col>
           </Row>
         </article>

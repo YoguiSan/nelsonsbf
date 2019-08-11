@@ -47,10 +47,19 @@
     }
   },{
     "graphics": [
-      "blender",
-      "photoshop",
-      "gimp",
-      "inkscape"
+      {
+        "name": "Blender",
+        "level": 45
+      },{
+       "name": "Photoshop" ,
+       "level": 50
+      }, {
+        "name": "Gimp",
+        "level": 55
+      }, {
+        "name": "Inkscape",
+        "level": 55
+      }
     ]
   }
 ]
