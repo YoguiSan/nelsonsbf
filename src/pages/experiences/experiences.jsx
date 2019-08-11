@@ -56,6 +56,9 @@ const Experiences = (props) => {
             <p>
               {period}
             </p>
+            <p>
+              {experiencesList[i].jobDescription}
+            </p>
           </Carousel.Caption>
         </Carousel.Item>
       );
@@ -73,7 +76,7 @@ const Experiences = (props) => {
               {period}
             </Card.Subtitle>
             <Card.Text>
-              
+              {experiencesList[i].jobDescription}
             </Card.Text>
           </Card.Body>
         </Card>

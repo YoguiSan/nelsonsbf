@@ -9,7 +9,7 @@
       "ptBR": "Analista de Suporte Técnico",
       "en": "Tech Support Analyst"
     },
-    "jobDescription": "",
+    "jobDescription": "Suporte técnico a diversos sistemas do Carrefour",
     "income": 1100.00
   }, {
     "logoUrl": "tv-globo.svg",
@@ -21,7 +21,7 @@
       "ptBR": "Estagiário em Pesquisa e Desenvolvimento",
       "en": "Trainee in Research & Development"
     },
-    "jobDescription": "",
+    "jobDescription": "Estágio em pesquisa e desenvolvimento de soluções para TV",
     "income": 1200.00
   }, {
     "logoUrl": "wizard.png",
@@ -33,7 +33,7 @@
       "ptBR": "Professor de Inglês",
       "en": "English Teacher"
     },
-    "jobDescription": "",
+    "jobDescription": "Ministrar aulas e avaliações em de inglês, níveis básico a avançado",
     "income": ""
   }, {
     "logoUrl": "tv-cultura.svg",
@@ -45,7 +45,7 @@
       "ptBR": "Analista de Suporte Técnico",
       "en": "Tech Support Analyst"
     },
-    "jobDescription": "",
+    "jobDescription": "Suporte técnico a usuários e sistemas Windows, Linux e macOS; instalação e reinstalação de softwares e sistemas operacionais, atendimento presencial e remoto, manutenção de contas e grupos no Active Directory",
     "income": 1500.00
   }, {
     "logoUrl": "tv-cultura.svg",
@@ -57,7 +57,7 @@
       "ptBR": "Desenvolvedor Web Front End",
       "en": "Front End Web Developer"
     },
-    "jobDescription": "",
+    "jobDescription": "Desenvolvimento web focado em front end, utilizando React.js, Angular.js e tecnologias associadas (Javascript, CSS, HTML5, etc.)",
     "income": 1500.00
   }, {
     "logoUrl": "nova-tendencia.png",
@@ -68,7 +68,7 @@
       "ptBR": "Desenvolvedor Web Front End",
       "en": "Front End Web Developer"
     },
-    "jobDescription": "",
+    "jobDescription": "Desenvolvimento web focado em front end, utilizando React.js e tecnologias associadas (Javascript, CSS, HTML5, etc.)",
     "income": 2700.00
   }
 ]
