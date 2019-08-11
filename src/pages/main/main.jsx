@@ -9,6 +9,7 @@ import {
 // import ProfilePic from '../../assets/img/me.jpg';
 import ProfilePic from '../../assets/img/me-squared.jpg';
 import WorkingMan from '../../assets/img/man-desk-job-DESKJOB0917.jpg';
+import Graphs from '../../assets/img/laptop-graphs.jpg';
 
 import './main.scss';
 
@@ -26,6 +27,7 @@ const Main = () => (
 
           </figure>
         </Col>
+
         <Col xs="12" md="4" lg="4">
           <NavLink
             to="/experiences"
@@ -36,6 +38,18 @@ const Main = () => (
                 src={WorkingMan}
               />
               <figcaption>Experiências profissionais</figcaption>
+            </figure>
+          </NavLink>
+
+          <NavLink
+            to="/skills"
+          >
+            <figure>
+              <img
+                alt="Habilidades e competências"
+                src={Graphs}
+              />
+              <figcaption>Habilidades e competências</figcaption>
             </figure>
           </NavLink>
         </Col>

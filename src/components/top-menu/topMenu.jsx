@@ -24,6 +24,8 @@ class TopMenu extends React.Component {
           <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="mr-auto">
               <Nav.Link href="/">Página inicial</Nav.Link>
+              <Nav.Link href="/experiences">Experiências</Nav.Link>
+              <Nav.Link href="/skills">Habilidades</Nav.Link>
               <NavDropdown
                 title="Projetos"
                 id="menu-dropdown-projects"
