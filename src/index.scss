@@ -1,26 +1,30 @@
-figure {
-  overflow: hidden;
-  position: relative;
+main {
+  margin-top: 4rem;
 
-  img {
-    margin: auto;
-    transition: all 1s;
-    vertical-align: middle;
-    width: 100%;
+  figure {
+    overflow: hidden;
+    position: relative;
 
-    &:hover {
-      opacity: .6;
-      width: 110%;
+    img {
+      margin: auto;
+      transition: all 1s;
+      vertical-align: middle;
+      width: 100%;
+
+      &:hover {
+        opacity: .6;
+        width: 110%;
+      }
     }
-  }
 
-  figcaption {
-    background: black;
-    bottom: 0;
-    color: white;
-    opacity: .8;
-    padding: .4rem;
-    position: absolute;
-    width: 100%;
+    figcaption {
+      background: black;
+      bottom: 0;
+      color: white;
+      opacity: .8;
+      padding: .4rem;
+      position: absolute;
+      width: 100%;
+    }
   }
 }
