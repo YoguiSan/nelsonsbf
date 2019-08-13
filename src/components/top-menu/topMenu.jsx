@@ -19,7 +19,7 @@ class TopMenu extends React.Component {
   render() {
     return (
       <header>
-        <Navbar bg="light" expand="lg">
+        <Navbar expand="lg">
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="mr-auto">
