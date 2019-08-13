@@ -6,6 +6,7 @@ import Store from './stores';
 
 import Routes from './router/router.jsx';
 import TopMenu from './components/top-menu/topMenu.jsx';
+import Footer from './components/footer/footer.jsx';
 
 import * as serviceWorker from './serviceWorker';
 
@@ -16,6 +17,7 @@ ReactDOM.render (
   <Provider store={Store}>
     <TopMenu />
     <Routes />
+    <Footer />
   </Provider>, document.getElementById('root'),
 );
 
