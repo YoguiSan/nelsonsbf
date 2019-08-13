@@ -1,27 +1,27 @@
 [
   {
     "name": "React.js",
-    "logoUrl": "",
+    "logoUrl": "React.js_logo-512.png",
     "externalLogo": false,
     "version": null
   }, {
     "name": "Redux",
-    "logoUrl": "",
+    "logoUrl": "redux-283024.png",
     "externalLogo": false,
     "version": null
   }, {
     "name": "Redux Saga",
-    "logoUrl": "",
+    "logoUrl": "redux-saga.svg",
     "externalLogo": false,
     "version": null
   }, {
     "name": "Bootstrap",
-    "logoUrl": "",
+    "logoUrl": "bootstrap-logo.png",
     "externalLogo": false,
     "version": null
   }, {
     "name": "Node.js",
-    "logoUrl": "",
+    "logoUrl": "node-logo.png",
     "externalLogo": false,
     "version": null
   }
