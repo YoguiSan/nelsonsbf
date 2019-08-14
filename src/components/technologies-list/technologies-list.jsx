@@ -17,7 +17,7 @@ for (let i = 0; i < Object.keys(technologiesList).length; i += 1) {
     >
       <Card>
         <Card.Img
-          alt=""
+          alt={technologiesList[i].name}
           src={
             require(`../../assets/img/${
               technologiesList[i].logoUrl
@@ -27,12 +27,12 @@ for (let i = 0; i < Object.keys(technologiesList).length; i += 1) {
           }
         />
 
+          {/*
         <Card.Body>
           <Card.Title>
             {technologiesList[i].name}
           </Card.Title>
           
-          {/*
           <Card.Text>
             <ul>
               <li>
@@ -44,8 +44,8 @@ for (let i = 0; i < Object.keys(technologiesList).length; i += 1) {
               </li>
             </ul>
           </Card.Text>
-          */}
         </Card.Body>
+          */}
       </Card>
     </Col>
   );

@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Accordion,
   Button,
   Card,
   Carousel,
@@ -56,9 +57,19 @@ const Experiences = (props) => {
             <p>
               {period}
             </p>
-            <p>
-              {experiencesList[i].jobDescription}
-            </p>
+            <Accordion>
+              <Card>
+                <Accordion.Toggle as={Button} variant="link" eventKey="0">
+                  Ver detalhes
+                </Accordion.Toggle>
+                <Accordion.Collapse eventKey="0">
+                  <Card.Body>
+                    {experiencesList[i].jobDescription}
+                  </Card.Body>
+                </Accordion.Collapse>
+
+              </Card>
+            </Accordion>
           </Carousel.Caption>
         </Carousel.Item>
       );

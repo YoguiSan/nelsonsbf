@@ -6,3 +6,10 @@ export function changeViewmode(target, value) {
     value
   });
 }
+
+export function changeTheme(value) {
+  action('CHANGE_VIEWMODE_REQUEST', {
+    target: 'theme',
+    value
+  });
+}

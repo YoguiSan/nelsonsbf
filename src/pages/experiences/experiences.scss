@@ -22,8 +22,20 @@
   padding: 1rem;
 }
 
+.accordion .card {
+  background-color: transparent;
+
+  button {
+    color: white;
+    text-decoration: none;
+  }
+}
+
 @media all and (max-width: 560px) {
   .card {
     margin-bottom: 1rem;
+  }
+  .carousel-fade .carousel-item {
+    min-height: 20rem;
   }
 }

@@ -1,6 +1,7 @@
 const INITIAL_STATE = {
   selectedDisplay: {
     experiences: 'carousel',
+    theme: 'glass',
   },
 };
 
