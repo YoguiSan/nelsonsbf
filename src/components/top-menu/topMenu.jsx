@@ -33,6 +33,7 @@ class TopMenu extends React.Component {
                 <NavDropdown.Item href="/projects/web">Web</NavDropdown.Item>
                 <NavDropdown.Item href="/projects/music">Música</NavDropdown.Item>
               </NavDropdown>
+              <Nav.Link href="/contact">Contato</Nav.Link>
             </Nav>
           </Navbar.Collapse>
         </Navbar>
