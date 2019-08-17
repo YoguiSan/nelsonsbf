@@ -14,6 +14,16 @@ export function* setParameter(action) {
   });
 }
 
+export function* sendEmail(action) {
+
+}
+
+export function* sendTelegram(action) {
+  
+}
+
 export default function* contactSagas(action) {
   yield takeLatest('SET_PARAMETER_REQUEST', setParameter);
+  yield takeLatest('SEND_EMAIL_REQUEST', sendEmail);
+  yield takeLatest('SEND_TELEGRAM_REQUEST', sendTelegram);
 }

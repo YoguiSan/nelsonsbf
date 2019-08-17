@@ -8,9 +8,15 @@ export function setParameter(index, value) {
 }
 
 export function sendMail(email, message) {
-  console.log(`sendMail(${email},${message})`)
+  if (email && message) action('SEND_EMAIL_REQUEST', {
+    email,
+    message,
+  });
 }
 
 export function sendTelegram(phone, message) {
-  console.log(`sendTelegram(${phone},${message})`)
+  if (phone && message) action('SEND_TELEGRAM_REQUEST', {
+    phone,
+    message,
+  });
 }

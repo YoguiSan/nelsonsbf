@@ -40,7 +40,6 @@ class Contact extends React.Component {
 
     if (!target || !message) {
       console.log('Favor informar todos os dados solicitados');
-      return;
     } else {
       if (index === 'email') sendMail(target, message);
       else if (index === 'telegram') sendTelegram(target, message);
