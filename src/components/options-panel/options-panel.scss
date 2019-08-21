@@ -1,0 +1,10 @@
+.dropdown-menu.show[aria-labelledBy=menu-dropdown-options] {
+  left: unset;
+  right: 0;
+}
+
+@media all and (max-width: 560px) {
+  .dropdown-menu.show[aria-labelledBy=menu-dropdown-options] {
+    right: unset;
+  }
+}

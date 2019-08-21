@@ -1,9 +1,16 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import {
+  NavDropdown,
+} from 'react-bootstrap';
 
 import { changeTheme } from '../../stores/actions/interface-actions';
 
-export const OptionsPanel = (props) => {
+import AllPropTypes from '../../utils/propTypes';
+
+import './options-panel.scss';
+
+const OptionsPanel = (props) => {
   const {
     interface: {
       selectedDisplay: {
@@ -13,36 +20,55 @@ export const OptionsPanel = (props) => {
   } = props;
 
   return (
-    <nav id="options-panel">
-      <ul>
-        <li>
-          <button
-            className={`theme-selector ${theme === 'glass'
-              ? 'active'
-              : null 
-            }`}
-            onClick={() => changeTheme('glass')}
-          >
-            Tema padrão (Vidro)
-          </button>
-        </li>
-
-        <li>
-          <button
-            className={`theme-selector ${theme === 'wood'
-              ? 'active'
-              : null 
-            }`}
-            onClick={() => changeTheme('wood')}
-          >
-            Madeira
-          </button>
-        </li>
-      </ul>
-    </nav>
+    <NavDropdown
+      title="&#9881;"
+      id="menu-dropdown-options"
+    >
+      <NavDropdown.Header>Temas</NavDropdown.Header>
+      <NavDropdown.Item>
+        <button
+          type="button"
+          className={`theme-selector ${theme === 'glass'
+            ? 'active'
+            : null
+          }`}
+          onClick={() => changeTheme('glass')}
+        >
+          Tema padrão (Vidro)
+        </button>
+      </NavDropdown.Item>
+      <NavDropdown.Item>
+        <button
+          type="button"
+          className={`theme-selector ${theme === 'wood'
+            ? 'active'
+            : null
+          }`}
+          onClick={() => changeTheme('wood')}
+        >
+          Madeira
+        </button>
+      </NavDropdown.Item>
+      <NavDropdown.Item>
+        <button
+          type="button"
+          className={`theme-selector ${theme === 'marble'
+            ? 'active'
+            : null
+          }`}
+          onClick={() => changeTheme('marble')}
+        >
+          Mármore
+        </button>
+      </NavDropdown.Item>
+    </NavDropdown>
   );
-}
+};
 
+OptionsPanel.propTypes = AllPropTypes;
 
+const mapStateToProps = state => ({
+  interface: state.interfaceState,
+});
 
-export default OptionsPanel;
+export default connect(mapStateToProps)(OptionsPanel);
