@@ -1,3 +1,7 @@
+$wood-dark: #56342A;
+$wood-light: #D7BA89;
+$texture-wood: url('../../assets/img/patterns/wood-pattern.png');
+
 header {
   background: linear-gradient(transparent, rgba(200, 200, 200, .3));
   margin-bottom: 1rem;
@@ -6,6 +10,11 @@ header {
   width: 100%;
   z-index: 100;
   // border-bottom: solid 1px #efefef;
+
+  &.wood {
+    background: $texture-wood $wood-dark;
+    background-blend-mode: overlay;
+  }
 
   &::after {
     content: "";
@@ -19,7 +28,7 @@ header {
 
   .ui.menu a {
     padding: 1rem;
-    text-decoration: none;  
+    text-decoration: none;
   }
 
   .navbar-light .navbar-nav .nav-link {
@@ -45,5 +54,11 @@ header {
         transform: scaleY(-1);
       }
     }
+
+    &.wood .navbar-toggler {
+      background: $texture-wood $wood-light;
+      background-blend-mode: overlay;
+    }
+
   }
 }

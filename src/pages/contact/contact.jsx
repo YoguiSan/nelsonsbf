@@ -11,8 +11,13 @@ import LogoTelegram from '../../assets/img/Telegram_logo.svg';
 import LogoEmail from '../../assets/img/email.svg';
 
 import {
-  setParameter, sendMail, sendTelegram
+  setParameter,
+  sendMail,
+  sendTelegram,
 } from '../../stores/actions/contact-actions';
+
+import PropTypes from 'prop-types';
+import AllPropTypes from '../../utils/propTypes';
 
 import './contact.scss';
 
@@ -34,15 +39,25 @@ class Contact extends React.Component {
 
   send(index) {
     const {
-      [index]: target,
-      message,
-    } = this.props.contact;
+      contact: {
+        [index]: target,
+        message,
+      },
+    } = this.props;
 
     if (!target || !message) {
       console.log('Favor informar todos os dados solicitados');
     } else {
-      if (index === 'email') sendMail(target, message);
-      else if (index === 'telegram') sendTelegram(target, message);
+      switch (index) {
+        case 'email':
+          sendMail(target, message);
+          break;
+        case 'telegram':
+          sendTelegram(target, message);
+          break;
+        default:
+          break;
+      }
     }
   }
 
@@ -82,7 +97,7 @@ class Contact extends React.Component {
         >
           <Modal.Header>
             <Modal.Title>
-
+              Enviar e-mail
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
@@ -94,17 +109,17 @@ class Contact extends React.Component {
                 <input
                   type="email"
                   id="email"
-                  onChange={(event) => setParameter('email', event.target.value)}
+                  onChange={event => setParameter('email', event.target.value)}
                 />
               </label>
 
               <label
-                id="label-message"
-                htmlFor="message">
+                id="label-email-message"
+                htmlFor="email-message">
                 <span>Sua mensagem</span>
                 <textarea
-                  id="message"
-                  onChange={(event) => setParameter('message', event.target.value)}
+                  id="email-message"
+                  onChange={event => setParameter('message', event.target.value)}
                 />
               </label>
 
@@ -120,10 +135,56 @@ class Contact extends React.Component {
           </Modal.Body>
         </Modal>
 
+        <Modal
+          id="modal-telegram"
+          show={showTelegramForm}
+        >
+          <Modal.Header>
+            <Modal.Title>
+              Enviar mensagem via Telegram
+            </Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <form action="#">
+              <label
+                id="label-phone"
+                htmlFor="phone">
+                <span>Seu número</span>
+                <input
+                  type="number"
+                  id="phone"
+                  onChange={event => setParameter('phone', event.target.value)}
+                />
+              </label>
+
+              <label
+                id="label-telegram-message"
+                htmlFor="telegram-message">
+                <span>Sua mensagem</span>
+                <textarea
+                  id="telegram-message"
+                  onChange={event => setParameter('message', event.target.value)}
+                />
+              </label>
+
+              <div className="d-flex justify-content-around">
+                <Button variant="primary" onClick={() => this.send('telegram')}>
+                  Enviar
+                </Button>
+                <Button variant="danger" onClick={() => this.toggle('Telegram')}>
+                  Cancelar
+                </Button>
+              </div>
+            </form>
+          </Modal.Body>
+        </Modal>
+
       </main>
     );
   }
 }
+
+Contact.propTypes = AllPropTypes;
 
 const mapStateToProps = state => ({
   contact: state.contactState,

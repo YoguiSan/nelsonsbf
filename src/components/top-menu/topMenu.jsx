@@ -6,6 +6,7 @@ import {
   NavDropdown,
 } from 'react-bootstrap';
 
+import { connect } from 'react-redux';
 import './top-menu.scss';
 
 class TopMenu extends React.Component {
@@ -17,8 +18,16 @@ class TopMenu extends React.Component {
   }
 
   render() {
+    const {
+      interface: {
+        selectedDisplay: {
+          theme,
+        },
+      },
+    } = this.props;
+
     return (
-      <header>
+      <header className={theme}>
         <Navbar expand="lg">
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
@@ -42,4 +51,8 @@ class TopMenu extends React.Component {
   }
 }
 
-export default TopMenu;
+const mapStateToProps = (state) => ({
+  interface: state.interfaceState,
+});
+
+export default connect(mapStateToProps)(TopMenu);
