@@ -1,8 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { Provider } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react'
 
-import Store from './stores';
+import { Store, persistor } from './stores';
 
 import Routes from './router/router.jsx';
 import TopMenu from './components/top-menu/topMenu.jsx';
@@ -15,9 +16,11 @@ import './index.scss';
 
 ReactDOM.render (
   <Provider store={Store}>
-    <TopMenu />
-    <Routes />
-    <Footer />
+    <PersistGate loading={null} persistor={persistor}>
+      <TopMenu />
+      <Routes />
+      <Footer />
+    </PersistGate>
   </Provider>, document.getElementById('root'),
 );
 
