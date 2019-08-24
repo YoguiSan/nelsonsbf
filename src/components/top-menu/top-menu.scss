@@ -1,6 +1,8 @@
 $wood-dark: #56342A;
 $wood-light: #D7BA89;
+$bricks-red: #CB4154;
 $texture-wood: url('../../assets/img/patterns/wood-pattern.png');
+$texture-bricks: url('../../assets/img/patterns/brick-wall.png');
 
 header {
   background: linear-gradient(transparent, rgba(200, 200, 200, .3));
@@ -16,10 +18,15 @@ header {
     background-blend-mode: overlay;
   }
 
+  &.bricks {
+    background: $texture-bricks $bricks-red;
+    background-blend-mode: screen;
+  }
+
   &::after {
-    content: "";
     background: rgba(200, 200, 200, .4);
     bottom: -5px;
+    content: "";
     filter: blur(.2rem);
     height: 4px;
     position: absolute;
@@ -60,5 +67,10 @@ header {
       background-blend-mode: overlay;
     }
 
+    &.bricks .navbar-toggler {
+      background: $texture-bricks $wood-light;
+      background-blend-mode: difference;
+      color: white;
+    }
   }
 }

@@ -52,13 +52,13 @@ const OptionsPanel = (props) => {
       <NavDropdown.Item>
         <button
           type="button"
-          className={`theme-selector ${theme === 'marble'
+          className={`theme-selector ${theme === 'bricks'
             ? 'active'
             : null
           }`}
-          onClick={() => changeTheme('marble')}
+          onClick={() => changeTheme('bricks')}
         >
-          Mármore
+          Tijolos
         </button>
       </NavDropdown.Item>
     </NavDropdown>
