@@ -13,16 +13,6 @@ header {
   z-index: 100;
   // border-bottom: solid 1px #efefef;
 
-  &.wood {
-    background: $texture-wood $wood-dark;
-    background-blend-mode: overlay;
-  }
-
-  &.bricks {
-    background: $texture-bricks $bricks-red;
-    background-blend-mode: screen;
-  }
-
   &::after {
     background: rgba(200, 200, 200, .4);
     bottom: -5px;

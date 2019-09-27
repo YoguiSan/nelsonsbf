@@ -40,8 +40,12 @@
         },
         {
           "name": "Java + Spring",
-          "level": "40",
+          "level": 25,
           "version": "Java: 8, Spring: 4.3"
+        },{
+          "name": "Python + Flask",
+          "level": 40,
+          "version": "Python: 3.7, Flask: 1.1.1"
         }
       ]
     }
