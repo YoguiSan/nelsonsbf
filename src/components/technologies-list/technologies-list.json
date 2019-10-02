@@ -1,0 +1,28 @@
+[
+  {
+    "name": "React.js",
+    "logoUrl": "React.js_logo-512.png",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Redux",
+    "logoUrl": "redux-283024.png",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Redux Saga",
+    "logoUrl": "redux-saga.svg",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Bootstrap",
+    "logoUrl": "bootstrap-logo.png",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Node.js",
+    "logoUrl": "node-logo.png",
+    "externalLogo": false,
+    "version": null
+  }
+]

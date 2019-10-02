@@ -1,0 +1,69 @@
+[
+  {
+    "web": {
+      "frontend": [
+        {
+          "name": "React.js",
+          "level": 80
+        },
+        {
+          "name": "Angular.js",
+          "level": 65,
+          "version": "4"
+        },
+        {
+          "name": "Javascript",
+          "level": 75,
+          "version": "ES6"
+        },
+        {
+          "name": "CSS",
+          "level": 70,
+          "version": "3"
+        }, 
+        {
+          "name": "HTML",
+          "level": 90,
+          "version": "5"
+        }
+      ],
+      "backend": [
+        {
+          "name": "Node.js",
+          "level": 50,
+          "version": "10.x"
+        },
+        {
+          "name": "PHP",
+          "level": 60,
+          "version": "7.x"
+        },
+        {
+          "name": "Java + Spring",
+          "level": 25,
+          "version": "Java: 8, Spring: 4.3"
+        },{
+          "name": "Python + Flask",
+          "level": 40,
+          "version": "Python: 3.7, Flask: 1.1.1"
+        }
+      ]
+    }
+  },{
+    "graphics": [
+      {
+        "name": "Blender",
+        "level": 45
+      },{
+       "name": "Photoshop" ,
+       "level": 50
+      }, {
+        "name": "Gimp",
+        "level": 55
+      }, {
+        "name": "Inkscape",
+        "level": 55
+      }
+    ]
+  }
+]
