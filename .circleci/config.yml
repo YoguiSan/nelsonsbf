@@ -26,6 +26,8 @@ jobs:
             # fallback to using the latest cache if no exact match is found
             - v1-dependencies-
 
+      # - install/update Create React App
+      - run: npm update -g create-react-app
       # - run: yarn install
       - run: npm install
 
