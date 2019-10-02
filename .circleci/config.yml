@@ -7,7 +7,7 @@ jobs:
   build:
     docker:
       # specify the version you desire here
-      - image: circleci/node:7.10
+      - image: circleci/node:8.9.4
 
       # Specify service dependencies here if necessary
       # CircleCI maintains a library of pre-built images
@@ -34,5 +34,11 @@ jobs:
             - node_modules
           key: v1-dependencies-{{ checksum "package.json" }}
 
-      # run build!
-      - run: npm run build
+      # run deploy!
+      - run: npm run deploy
+      
+    workflows:
+        version: 2
+        build_and_deploy:
+            jobs:
+            - deploy

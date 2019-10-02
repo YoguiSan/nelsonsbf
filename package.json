@@ -14,11 +14,13 @@
     "react-scripts": "3.0.1",
     "redux": "^4.0.4",
     "redux-persist": "^5.10.0",
-    "redux-saga": "^1.0.5"
+    "redux-saga": "^1.0.5",
+    "surge": "^0.21.3"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "deploy": "react-scripts build && cp build/index.html build/200.html && surge build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
