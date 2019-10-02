@@ -20,7 +20,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "deploy": "react-scripts build && cp build/index.html build/200.html && surge build",
+    "deploy": "react-scripts build && cp build/index.html build/200.html && surge build --domain nelsonsbf.tk",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
