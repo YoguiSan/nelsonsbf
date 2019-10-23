@@ -16,7 +16,6 @@ import {
   sendTelegram,
 } from '../../stores/actions/contact-actions';
 
-import PropTypes from 'prop-types';
 import AllPropTypes from '../../utils/propTypes';
 
 import './contact.scss';
