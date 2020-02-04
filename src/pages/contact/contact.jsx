@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Button,
   Card,
@@ -20,6 +20,13 @@ import AllPropTypes from '../../utils/propTypes';
 
 import './contact.scss';
 
+const Contact = (props) => {
+  const [showTelegramForm, showEmailForm] = useState(false);
+
+  
+}
+
+/*
 class Contact extends React.Component {
   constructor(props) {
     super(props);
@@ -182,6 +189,8 @@ class Contact extends React.Component {
     );
   }
 }
+
+*/
 
 Contact.propTypes = AllPropTypes;
 

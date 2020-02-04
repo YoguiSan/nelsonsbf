@@ -1,15 +1,25 @@
+import { createReducer, createActions } from 'reduxsauce';
+
+export const { Types, Creators } = createActions({
+  sendMail: null,
+  setParameter: null,
+  setParameterSuccess: null,
+});
+
 const INITIAL_STATE = {
 
 };
 
-export default (state = INITIAL_STATE, action) => {
-  switch(action.type) {
-    case 'SET_PARAMETER_SUCCESS':
-      return {
-        ...state,
-        [action.payload.index]: action.payload.value,
-      };
-    default:
-      return state;
-  }
-}
+export const sendMail = (state = INITIAL_STATE) => ({ ...state });
+
+export const setParameter = (state = INITIAL_STATE) => ({ ...state });
+export const setParameterSuccess = (state = INITIAL_STATE, { parameter, value }) => ({
+  ...state,
+  [parameter]: value,
+});
+
+const contactReducer = createReducer(INITIAL_STATE, {
+  [Types.SEND_MAIL]: sendMail,
+});
+
+export default contactReducer;

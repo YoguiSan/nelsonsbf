@@ -17,6 +17,7 @@
     "redux": "^4.0.4",
     "redux-persist": "^5.10.0",
     "redux-saga": "^1.0.5",
+    "reduxsauce": "^1.1.2",
     "surge": "^0.21.3"
   },
   "scripts": {
