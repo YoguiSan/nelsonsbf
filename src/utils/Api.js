@@ -16,7 +16,7 @@ const URLS = [
 ];
 
 URLS.map((endpoint) => {
-  Api.append(axios.create(...endpoint));
+  Api.push(axios.create({ ...endpoint }));
   return endpoint;
 });
 

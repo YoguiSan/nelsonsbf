@@ -1,21 +1,32 @@
-const INITIAL_STATE = {
-  selectedDisplay: {
-    experiences: 'carousel',
-    theme: 'glass',
+import { createReducer, createActions } from 'reduxsauce';
+
+export const { Types, Creators } = createActions({
+  sendMail: null,
+  setParameter: null,
+  setParameterSuccess: {
+    payload: {
+      parameter: null,
+      value: null,
+    },
   },
+});
+
+const INITIAL_STATE = {
+
 };
 
-export default (state = INITIAL_STATE, action) => {
-  switch (action.type) {
-    case 'CHANGE_VIEWMODE_SUCCESS':
-      return {
-        ...state,
-        selectedDisplay: {
-          ...state.selectedDisplay,
-          [action.payload.target]: action.payload.value,
-        },
-      };
-    default:
-      return state;
-  }
+export const sendMail = (state = INITIAL_STATE) => ({ ...state });
+
+export const setParameter = (state = INITIAL_STATE) => ({ ...state });
+export const setParameterSuccess = (state = INITIAL_STATE, { parameter, value }) => {
+  return ({
+    ...state,
+    [parameter]: value,
+  });
 };
+
+const contactReducer = createReducer(INITIAL_STATE, {
+  [Types.SEND_MAIL]: sendMail,
+});
+
+export default contactReducer;

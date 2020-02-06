@@ -3,27 +3,47 @@ import {
   takeLatest,
 } from 'redux-saga/effects';
 
-export function* setParameter(action) {
+import {
+  Types,
+  Creators,
+} from '../reducers/contact-reducers';
+
+function* setParameter(action) {
   const {
-    payload,
+    setParameterSuccess,
+  } = Creators;
+
+  const {
+    payload: {
+      parameter,
+      value,
+    },
   } = action;
 
+  /*
   yield put({
     type: 'SET_PARAMETER_SUCCESS',
     payload,
   });
+  */
+  yield put(setParameterSuccess, { parameter, value });
 }
 
-export function* sendEmail(action) {
+function* sendEmail(action) {
 
 }
 
-export function* sendTelegram(action) {
+function* sendTelegram(action) {
   
 }
 
-export default function* contactSagas(action) {
-  yield takeLatest('SET_PARAMETER_REQUEST', setParameter);
+export default function* contactSagas() {
+  const {
+    SET_PARAMETER_REQUEST,
+  } = Types;
+  yield takeLatest(SET_PARAMETER_REQUEST, setParameter);
+  /*
   yield takeLatest('SEND_EMAIL_REQUEST', sendEmail);
   yield takeLatest('SEND_TELEGRAM_REQUEST', sendTelegram);
+  */
 }

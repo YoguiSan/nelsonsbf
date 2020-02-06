@@ -21,10 +21,169 @@ import AllPropTypes from '../../utils/propTypes';
 import './contact.scss';
 
 const Contact = (props) => {
-  const [showTelegramForm, showEmailForm] = useState(false);
+  const [
+    showTelegramForm,
+    setShowTelegramForm,
+  ] = useState(false);
 
-  
-}
+  const [
+    showEmailForm,
+    setShowEmailForm,
+  ] = useState(false);
+
+  // useEffect(() => {
+  function toggle(form) {
+    switch (form) {
+      case 'Email':
+        return setShowEmailForm(!showEmailForm);
+      case 'Telegram':
+        return setShowTelegramForm(!showTelegramForm);
+      default:
+        break;
+    }
+  }
+  // });
+
+  const send = (index) => {
+    const {
+      contact: {
+        [index]: target,
+        message,
+      },
+    } = props;
+
+    if (!target || !message) {
+      console.log('Favor informar todos os dados solicitados');
+    } else {
+      switch (index) {
+        case 'email':
+          sendMail(target, message);
+          break;
+        case 'telegram':
+          sendTelegram(target, message);
+          break;
+        default:
+          break;
+      }
+    }
+  };
+
+  return (
+    <main>
+      <Container className="d-flex flex-wrap justify-content-around">
+        <Card
+          className="col-sm-12 col-md-4"
+          onClick={() => toggle('Telegram')}
+        >
+          <Card.Img src={LogoTelegram} />
+          <Card.Title>
+            (11) 97752-7574
+          </Card.Title>
+        </Card>
+
+        <Card
+          className="col-sm-12 col-md-4"
+          onClick={() => toggle('Email')}
+        >
+          <Card.Img src={LogoEmail} />
+          <Card.Title>
+            nelsonsbf@protonmail.com
+          </Card.Title>
+        </Card>
+      </Container>
+
+      <Modal
+        id="modal-email"
+        show={showEmailForm}
+      >
+        <Modal.Header>
+          <Modal.Title>
+            Enviar e-mail
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <form action="#">
+            <label
+              id="label-email"
+              htmlFor="email">
+              <span>Seu e-mail</span>
+              <input
+                type="email"
+                id="email"
+                onChange={event => setParameter('email', event.target.value)}
+              />
+            </label>
+
+            <label
+              id="label-email-message"
+              htmlFor="email-message">
+              <span>Sua mensagem</span>
+              <textarea
+                id="email-message"
+                onChange={event => setParameter('message', event.target.value)}
+              />
+            </label>
+
+            <div className="d-flex justify-content-around">
+              <Button variant="primary" onClick={() => send('email')}>
+                Enviar
+              </Button>
+              <Button variant="danger" onClick={() => toggle('Email')}>
+                Cancelar
+              </Button>
+            </div>
+          </form>
+        </Modal.Body>
+      </Modal>
+
+      <Modal
+        id="modal-telegram"
+        show={showTelegramForm}
+      >
+        <Modal.Header>
+          <Modal.Title>
+            Enviar mensagem via Telegram
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <form action="#">
+            <label
+              id="label-phone"
+              htmlFor="phone"
+            >
+              <span>Seu número</span>
+              <input
+                type="number"
+                id="phone"
+                onChange={event => setParameter('phone', event.target.value)}
+              />
+            </label>
+
+            <label
+              id="label-telegram-message"
+              htmlFor="telegram-message">
+              <span>Sua mensagem</span>
+              <textarea
+                id="telegram-message"
+                onChange={event => setParameter('message', event.target.value)}
+              />
+            </label>
+
+            <div className="d-flex justify-content-around">
+              <Button variant="primary" onClick={() => send('telegram')}>
+                Enviar
+              </Button>
+              <Button variant="danger" onClick={() => toggle('Telegram')}>
+                Cancelar
+              </Button>
+            </div>
+          </form>
+        </Modal.Body>
+      </Modal>
+
+    </main>
+  );
+};
 
 /*
 class Contact extends React.Component {
