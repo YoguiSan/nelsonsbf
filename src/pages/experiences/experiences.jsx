@@ -9,8 +9,13 @@ import {
   Row,
 } from 'react-bootstrap';
 import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import PropTypes from 'prop-types';
 
-import { changeViewmode } from '../../stores/actions/interface-actions';
+import { Creators as interfaceActions } from '../../stores/reducers/interface-reducers';
+
+// import { changeViewmode } from '../../stores/actions/interface-actions';
+// import { changeViewmode } from '../../stores/reducers/interface-reducers';
 
 import './experiences.scss';
 
@@ -21,6 +26,7 @@ const Experiences = (props) => {
     interface: {
       selectedDisplay,
     },
+    changeViewmode,
   } = props;
 
   let experiences = [];
@@ -112,7 +118,8 @@ const Experiences = (props) => {
                   ? 'outline-secondary'
                   : 'primary'
               }
-              onClick={() => changeViewmode('experiences', 'carousel')}
+              // onClick={() => changeViewmode('experiences', 'carousel')}
+              onClick={() => changeViewmode({ target: 'experiences', value: 'carousel' })}
             >
               Visualização em carrossel
             </Button>
@@ -127,7 +134,7 @@ const Experiences = (props) => {
                   ? 'outline-secondary'
                   : 'primary'
               }
-              onClick={() => changeViewmode('experiences', 'cards')}
+              onClick={() => changeViewmode({ target: 'experiences', value: 'cards' })}
             >
               Visualização em cards
             </Button>
@@ -160,8 +167,18 @@ const Experiences = (props) => {
   );
 };
 
+Experiences.propTypes = {
+  interface: PropTypes.shape({
+    selectedDisplay: PropTypes.string.isRequired,
+  }).isRequired,
+};
+
 const mapStateToProps = state => ({
   interface: state.interfaceState,
 });
 
-export default connect(mapStateToProps)(Experiences);
+const mapDispatchToProps = dispatch => bindActionCreators({
+  ...interfaceActions,
+}, dispatch);
+
+export default connect(mapStateToProps, mapDispatchToProps)(Experiences);

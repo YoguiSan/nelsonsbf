@@ -4,9 +4,22 @@ import {
   takeLatest,
 } from 'redux-saga/effects';
 
+import { Types, Creators } from '../reducers/interface-reducers';
+
 import Api from '../../utils/Api';
 
 export function* changeViewmode(action) {
+  const {
+    changeViewmodeSuccess,
+  } = Creators;
+
+  const {
+    target,
+    value,
+  } = action.payload;
+
+  yield put(changeViewmodeSuccess({ target, value }));
+  /*
   yield put({
     type: 'CHANGE_VIEWMODE_SUCCESS',
     payload: {
@@ -14,6 +27,7 @@ export function* changeViewmode(action) {
       value: action.payload.value,
     },
   });
+  */
 }
 
 export function* saveAccess(action) {
@@ -48,6 +62,9 @@ export function* saveAccess(action) {
 }
 
 export default function* InterfaceSagas() {
-  yield takeLatest('CHANGE_VIEWMODE_REQUEST', changeViewmode);
+  const {
+    CHANGE_VIEWMODE,
+  } = Types;
+  yield takeLatest(CHANGE_VIEWMODE, changeViewmode);
   yield takeLatest('SAVE_ACCESS_REQUEST', saveAccess);
 }

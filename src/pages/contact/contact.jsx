@@ -6,15 +6,20 @@ import {
   Modal,
 } from 'react-bootstrap';
 import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
 
 import LogoTelegram from '../../assets/img/Telegram_logo.svg';
 import LogoEmail from '../../assets/img/email.svg';
 
+/*
 import {
   setParameter,
   sendMail,
   sendTelegram,
 } from '../../stores/actions/contact-actions';
+*/
+
+import { Creators as interfaceActions } from '../../stores/reducers/interface-reducers';
 
 import AllPropTypes from '../../utils/propTypes';
 
@@ -31,16 +36,26 @@ const Contact = (props) => {
     setShowEmailForm,
   ] = useState(false);
 
+  const {
+    setParameter,
+    sendMail,
+    sendTelegram,
+  } = props;
+
   // useEffect(() => {
   function toggle(form) {
+    let result;
     switch (form) {
       case 'Email':
-        return setShowEmailForm(!showEmailForm);
+        result = setShowEmailForm(!showEmailForm);
+        break;
       case 'Telegram':
-        return setShowTelegramForm(!showTelegramForm);
+        result = setShowTelegramForm(!showTelegramForm);
+        break;
       default:
         break;
     }
+    return result;
   }
   // });
 
@@ -357,4 +372,8 @@ const mapStateToProps = state => ({
   contact: state.contactState,
 });
 
-export default connect(mapStateToProps)(Contact);
+const mapDispatchToProps = dispatch => bindActionCreators({
+  ...interfaceActions,
+}, dispatch);
+
+export default connect(mapStateToProps, mapDispatchToProps)(Contact);
