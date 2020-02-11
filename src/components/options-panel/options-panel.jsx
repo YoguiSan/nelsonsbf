@@ -3,8 +3,11 @@ import { connect } from 'react-redux';
 import {
   NavDropdown,
 } from 'react-bootstrap';
+import { bindActionCreators } from 'redux';
 
-import { changeTheme } from '../../stores/actions/interface-actions';
+// import { changeTheme } from '../../stores/actions/interface-actions';
+
+import { Creators as interfaceActions } from '../../stores/ducks/interface';
 
 import AllPropTypes from '../../utils/propTypes';
 
@@ -17,6 +20,7 @@ const OptionsPanel = (props) => {
         theme,
       },
     },
+    changeTheme,
   } = props;
 
   return (
@@ -71,4 +75,8 @@ const mapStateToProps = state => ({
   interface: state.interfaceState,
 });
 
-export default connect(mapStateToProps)(OptionsPanel);
+const mapDispatchToProps = dispatch => bindActionCreators({
+  ...interfaceActions,
+}, dispatch);
+
+export default connect(mapStateToProps, mapDispatchToProps)(OptionsPanel);

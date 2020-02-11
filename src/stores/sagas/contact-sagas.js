@@ -6,7 +6,7 @@ import {
 import {
   Types,
   Creators,
-} from '../reducers/contact-reducers';
+} from '../ducks/contact';
 
 function* setParameter(action) {
   const {
@@ -39,9 +39,10 @@ function* sendTelegram(action) {
 
 export default function* contactSagas() {
   const {
-    SET_PARAMETER_REQUEST,
+    SET_PARAMETER,
   } = Types;
-  yield takeLatest(SET_PARAMETER_REQUEST, setParameter);
+
+  yield takeLatest(SET_PARAMETER, setParameter);
   /*
   yield takeLatest('SEND_EMAIL_REQUEST', sendEmail);
   yield takeLatest('SEND_TELEGRAM_REQUEST', sendTelegram);

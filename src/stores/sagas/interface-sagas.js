@@ -4,7 +4,7 @@ import {
   takeLatest,
 } from 'redux-saga/effects';
 
-import { Types, Creators } from '../reducers/interface-reducers';
+import { Types, Creators } from '../ducks/interface';
 
 import Api from '../../utils/Api';
 
@@ -32,6 +32,11 @@ export function* changeViewmode(action) {
 
 export function* saveAccess(action) {
   const {
+    saveAccessSuccess,
+    saveAccessFail,
+  } = Creators;
+
+  const {
     url,
   } = action.payload;
 
@@ -43,20 +48,16 @@ export function* saveAccess(action) {
 
       const request = yield call(Api[i].post, data);
 
-      if (request.status === 200) {
-        yield put({
-          type: 'SAVE_ACCESS_SUCCESS',
-        });
+      if (
+        request.status === 200
+        || request.status === 201
+      ) {
+        yield put(saveAccessSuccess());
         return;
       }
     } catch (e) {
       console.log(e);
-      yield put({
-        type: 'SAVE_ACCESS_FAILED',
-        payload: {
-          message: e,
-        },
-      });
+      yield put(saveAccessFail({ e }));
     }
   }
 }
@@ -64,7 +65,8 @@ export function* saveAccess(action) {
 export default function* InterfaceSagas() {
   const {
     CHANGE_VIEWMODE,
+    SAVE_ACCESS,
   } = Types;
   yield takeLatest(CHANGE_VIEWMODE, changeViewmode);
-  yield takeLatest('SAVE_ACCESS_REQUEST', saveAccess);
+  yield takeLatest(SAVE_ACCESS, saveAccess);
 }

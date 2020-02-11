@@ -5,7 +5,7 @@ import { PersistGate } from 'redux-persist/integration/react';
 
 import { Store, persistor } from './stores';
 
-import { saveAccess } from './stores/actions/interface-actions';
+// import { saveAccess } from './stores/actions/interface-actions';
 
 import Routes from './router/router';
 import TopMenu from './components/top-menu/topMenu';
@@ -16,7 +16,7 @@ import * as serviceWorker from './serviceWorker';
 import 'bootstrap/dist/css/bootstrap.css';
 import './index.scss';
 
-saveAccess(window.location);
+// saveAccess(window.location);
 
 ReactDOM.render(
   <Provider store={Store}>

@@ -19,7 +19,7 @@ import {
 } from '../../stores/actions/contact-actions';
 */
 
-import { Creators as interfaceActions } from '../../stores/reducers/interface-reducers';
+import { Creators as interfaceActions } from '../../stores/ducks/interface';
 
 import AllPropTypes from '../../utils/propTypes';
 

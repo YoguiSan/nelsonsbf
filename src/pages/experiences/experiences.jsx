@@ -12,10 +12,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import PropTypes from 'prop-types';
 
-import { Creators as interfaceActions } from '../../stores/reducers/interface-reducers';
-
-// import { changeViewmode } from '../../stores/actions/interface-actions';
-// import { changeViewmode } from '../../stores/reducers/interface-reducers';
+import { Creators as interfaceActions } from '../../stores/ducks/interface';
 
 import './experiences.scss';
 
@@ -171,6 +168,7 @@ Experiences.propTypes = {
   interface: PropTypes.shape({
     selectedDisplay: PropTypes.string.isRequired,
   }).isRequired,
+  changeViewmode: PropTypes.func.isRequired,
 };
 
 const mapStateToProps = state => ({
