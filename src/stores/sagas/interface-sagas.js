@@ -19,15 +19,6 @@ function* changeViewmode(action) {
   } = action.payload;
 
   yield put(changeViewmodeSuccess({ target, value }));
-  /*
-  yield put({
-    type: 'CHANGE_VIEWMODE_SUCCESS',
-    payload: {
-      target: action.payload.target,
-      value: action.payload.value,
-    },
-  });
-  */
 }
 
 function* saveAccess(action) {
