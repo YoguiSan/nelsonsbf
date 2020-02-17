@@ -5,8 +5,6 @@ import {
 } from 'react-bootstrap';
 import { bindActionCreators } from 'redux';
 
-// import { changeTheme } from '../../stores/actions/interface-actions';
-
 import { Creators as interfaceActions } from '../../stores/ducks/interface';
 
 import AllPropTypes from '../../utils/propTypes';

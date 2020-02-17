@@ -8,7 +8,7 @@ import { Types, Creators } from '../ducks/interface';
 
 import Api from '../../utils/Api';
 
-export function* changeViewmode(action) {
+function* changeViewmode(action) {
   const {
     changeViewmodeSuccess,
   } = Creators;
@@ -30,7 +30,7 @@ export function* changeViewmode(action) {
   */
 }
 
-export function* saveAccess(action) {
+function* saveAccess(action) {
   const {
     saveAccessSuccess,
     saveAccessFail,
@@ -62,11 +62,27 @@ export function* saveAccess(action) {
   }
 }
 
+function* changeTheme(action) {
+  const {
+    changeThemeSuccess,
+  } = Creators;
+
+  const {
+    payload: theme,
+  } = action;
+
+  if (theme) {
+    yield put(changeThemeSuccess({ theme }));
+  }
+}
+
 export default function* InterfaceSagas() {
   const {
     CHANGE_VIEWMODE,
+    CHANGE_THEME,
     SAVE_ACCESS,
   } = Types;
   yield takeLatest(CHANGE_VIEWMODE, changeViewmode);
+  yield takeLatest(CHANGE_THEME, changeTheme);
   yield takeLatest(SAVE_ACCESS, saveAccess);
 }
