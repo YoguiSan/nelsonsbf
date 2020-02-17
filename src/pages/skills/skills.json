@@ -35,16 +35,16 @@
         },
         {
           "name": "PHP",
-          "level": 60,
+          "level": 55,
           "version": "7.x"
         },
         {
           "name": "Java + Spring",
-          "level": 25,
+          "level": 50,
           "version": "Java: 8, Spring: 4.3"
         },{
           "name": "Python + Flask",
-          "level": 40,
+          "level": 60,
           "version": "Python: 3.7, Flask: 1.1.1"
         }
       ]

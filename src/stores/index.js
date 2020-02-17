@@ -18,7 +18,10 @@ const persistConfig = {
 };
 
 const persistedReducer = persistReducer(persistConfig, Reducers);
-export const Store = createStore(persistedReducer, composeEnhancers(applyMiddleware(sagaMiddleware)));
+export const Store = createStore(
+  persistedReducer,
+  composeEnhancers(applyMiddleware(sagaMiddleware)),
+);
 
 export const persistor = persistStore(Store);
 
