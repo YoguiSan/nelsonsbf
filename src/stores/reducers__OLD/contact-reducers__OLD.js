@@ -3,7 +3,7 @@ const INITIAL_STATE = {
 };
 
 export default (state = INITIAL_STATE, action) => {
-  switch(action.type) {
+  switch (action.type) {
     case 'SET_PARAMETER_SUCCESS':
       return {
         ...state,
@@ -12,4 +12,4 @@ export default (state = INITIAL_STATE, action) => {
     default:
       return state;
   }
-}
+};

@@ -20,12 +20,10 @@ export const sendMail = (state = INITIAL_STATE) => ({ ...state });
 export const sendTelegram = (state = INITIAL_STATE) => ({ ...state });
 
 export const setParameter = (state = INITIAL_STATE) => ({ ...state });
-export const setParameterSuccess = (state = INITIAL_STATE, { parameter, value }) => {
-  return ({
-    ...state,
-    [parameter]: value,
-  });
-};
+export const setParameterSuccess = (state = INITIAL_STATE, { parameter, value }) => ({
+  ...state,
+  [parameter]: value,
+});
 
 const contactReducer = createReducer(INITIAL_STATE, {
   [Types.SEND_MAIL]: sendMail,
