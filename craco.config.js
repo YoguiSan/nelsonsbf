@@ -1,8 +1,8 @@
-const jest = require('./jest.config');
+const jestConfig = require('./jest.config');
 
 module.exports = {
   resolve: {
     extensions: ['.js', '.jsx'],
-    jest,
   },
+  jest: { jestConfig },
 };

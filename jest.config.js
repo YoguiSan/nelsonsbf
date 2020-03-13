@@ -7,7 +7,7 @@ module.exports = {
     '!**/build/**',
     '!**/vendor/**',
   ],
-  coverageDirectory: './coverage',
+  coverageDirectory: './coverage/',
   coverageThreshold: {
     global: {
       branches: 70,
@@ -16,4 +16,8 @@ module.exports = {
       statements: 10,
     },
   },
+  setupFilesAfterEnv: [
+    './setup-jest.js',
+  ],
+  verbose: true,
 };

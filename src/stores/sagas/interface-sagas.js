@@ -21,7 +21,7 @@ function* changeViewmode(action) {
   yield put(changeViewmodeSuccess({ target, value }));
 }
 
-function* saveAccess(action) {
+export function* saveAccess(action) {
   const {
     saveAccessSuccess,
     saveAccessFail,
@@ -43,8 +43,7 @@ function* saveAccess(action) {
         request.status === 200
         || request.status === 201
       ) {
-        yield put(saveAccessSuccess());
-        return;
+        return yield put(saveAccessSuccess());
       }
     } catch (e) {
       console.log(e);
