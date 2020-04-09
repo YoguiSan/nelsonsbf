@@ -5,8 +5,8 @@ import {
 } from 'redux-saga/effects';
 
 import {
-  Types,
-  Creators,
+  Types as ContactTypes,
+  Creators as ContactCreators,
 } from '../ducks/contact';
 import ContactService from '../../services/contact';
 
@@ -32,7 +32,19 @@ function* sendEmail(action) {
     payload,
   } = action;
 
-  const request = yield call(api.sendMail, null);
+  const { sendEmailSuccess, sendEmailError } = ContactCreators;
+
+  try {
+    const request = yield call(api.send, 'email', null);
+
+    if (request.status === 201) {
+      yield put(sendEmailSuccess());
+    } else {
+      yield put(sendEmailError());
+    }
+  } catch (error) {
+    yield put(sendEmailError(error));
+  }
 }
 
 function* sendTelegram(action) {
@@ -40,7 +52,7 @@ function* sendTelegram(action) {
     payload,
   } = action;
 
-  const request = yield call(api.sendTelegram, null);
+  const request = yield call(api.send, 'telegram', null);
 }
 
 export default function* contactSagas() {
@@ -48,7 +60,7 @@ export default function* contactSagas() {
     SET_PARAMETER,
     SEND_EMAIL,
     SEND_TELEGRAM,
-  } = Types;
+  } = ContactTypes;
 
   yield takeLatest(SET_PARAMETER, setParameter);
   yield takeLatest(SEND_EMAIL, sendEmail);

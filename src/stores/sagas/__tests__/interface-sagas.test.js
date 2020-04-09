@@ -7,14 +7,16 @@ import { URLS } from '../../../utils/Api';
 describe('testes dos SAGAS de interface', () => {
   test('deve gravar um novo acesso', () => {
     URLS.map((endpoint) => {
+      console.log(endpoint)
       const scope = nock(endpoint.baseURL)
+        .log(console.log)
         .post('/')
         .reply(201);
       return scope;
     });
 
     const initialAction = {
-      url: 'url/um',
+      payload: { url: 'url/um' },
     };
 
     expectSaga(saveAccess, initialAction)

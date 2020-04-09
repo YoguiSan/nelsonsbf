@@ -31,23 +31,30 @@ export function* saveAccess(action) {
     url,
   } = action.payload;
 
+  let success = false;
+
   for (let i = 0; i < Api.length; i += 1) {
-    try {
-      const data = {
-        url,
-      };
+    if (!success) {
+      try {
+        const data = {
+          url,
+        };
 
-      const request = yield call(Api[i].post, data);
+        const request = yield call(Api[i].post, data);
 
-      if (
-        request.status === 200
-        || request.status === 201
-      ) {
-        return yield put(saveAccessSuccess());
+        if (
+          request.status === 200
+          || request.status === 201
+        ) {
+          success = true;
+          return yield put(saveAccessSuccess());
+        }
+      } catch (e) {
+        console.log(e);
+        return yield put(saveAccessFail({ e }));
       }
-    } catch (e) {
-      console.log(e);
-      yield put(saveAccessFail({ e }));
+    } else {
+      return yield put(saveAccessSuccess());
     }
   }
 }
