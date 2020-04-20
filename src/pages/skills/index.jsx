@@ -10,7 +10,7 @@ import ScreenIcon from '../../assets/img/screen.svg';
 import ServerIcon from '../../assets/img/server.svg';
 import GraphicsIcon from '../../assets/img/paintbrush.svg';
 
-import './skills.scss';
+import './index.scss';
 
 const skillsList = require('./skills.json');
 

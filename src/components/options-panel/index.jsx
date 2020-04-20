@@ -9,7 +9,7 @@ import { Creators as interfaceActions } from '../../stores/ducks/interface';
 
 import AllPropTypes from '../../utils/propTypes';
 
-import './options-panel.scss';
+import './index.scss';
 
 const OptionsPanel = (props) => {
   const {

@@ -1,6 +1,7 @@
 import {
   call,
   put,
+  select,
   takeLatest,
 } from 'redux-saga/effects';
 
@@ -15,7 +16,7 @@ const api = new ContactService();
 function* setParameter(action) {
   const {
     setParameterSuccess,
-  } = Creators;
+  } = ContactCreators;
 
   const {
     payload: {
@@ -24,45 +25,67 @@ function* setParameter(action) {
     },
   } = action;
 
-  yield put(setParameterSuccess, { parameter, value });
+  yield put(setParameterSuccess({ parameter, value }));
 }
 
-function* sendEmail(action) {
-  const {
-    payload,
-  } = action;
+function* send(action) {
+  const { payload: target } = action;
 
-  const { sendEmailSuccess, sendEmailError } = ContactCreators;
+  const { sendSuccess, sendError } = ContactCreators;
+
+  const state = yield select();
+
+  let sendData;
+
+  if (target === 'telegram') {
+    const {
+      phone,
+      message,
+    } = state;
+
+    if (!phone || !message) {
+      yield put({
+        type: 'SHOW_MESSAGE',
+        payload: {
+          text: 'Favor informar o telefone e a mensagem para que possamos entrar em contato',
+        },
+      });
+      return;
+    }
+
+    sendData = { phone, message };
+  } else {
+    const {
+      mail: from,
+      subject,
+      message: body,
+    } = state;
+    sendData = { from, subject, body };
+  }
 
   try {
-    const request = yield call(api.send, 'email', null);
+    const { status, data } = yield call(api.send, target, sendData);
 
-    if (request.status === 201) {
-      yield put(sendEmailSuccess());
+    if (
+      status === 200
+      || status === 201
+      || status === 204
+    ) {
+      yield put(sendSuccess({ data }));
     } else {
-      yield put(sendEmailError());
+      yield put(sendError({ status, data }));
     }
-  } catch (error) {
-    yield put(sendEmailError(error));
+  } catch (e) {
+    yield put(sendError({ status: e, data: e.message }));
   }
-}
-
-function* sendTelegram(action) {
-  const {
-    payload,
-  } = action;
-
-  const request = yield call(api.send, 'telegram', null);
 }
 
 export default function* contactSagas() {
   const {
     SET_PARAMETER,
-    SEND_EMAIL,
-    SEND_TELEGRAM,
+    SEND,
   } = ContactTypes;
 
   yield takeLatest(SET_PARAMETER, setParameter);
-  yield takeLatest(SEND_EMAIL, sendEmail);
-  yield takeLatest(SEND_TELEGRAM, sendTelegram);
+  yield takeLatest(SEND, send);
 }

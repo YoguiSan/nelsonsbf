@@ -13,6 +13,9 @@ export const { Types, Creators } = createActions({
   saveAccess: ['payload'],
   saveAccessSuccess: null,
   saveAccessFail: null,
+  showMessage: ['payload'],
+  showMessageSuccess: ['payload'],
+  clearMessage: null,
 });
 
 const INITIAL_STATE = {
@@ -37,6 +40,24 @@ export const changeViewmodeSuccess = (state = INITIAL_STATE, { target, value }) 
   },
 });
 
+export const showMessage = (state = INITIAL_STATE) => ({ ...state });
+export const showMessageSuccess = (state = INITIAL_STATE, { payload }) => {
+  const { text, type, timeout } = payload;
+  return ({
+    ...state,
+    text,
+    type,
+    timeout,
+  });
+};
+
+export const clearMessage = (state = INITIAL_STATE) => ({
+  ...state,
+  text: undefined,
+  type: undefined,
+  timeout: undefined,
+});
+
 export const saveAccess = (state = INITIAL_STATE) => ({ ...state });
 export const saveAccessSuccess = (state = INITIAL_STATE) => ({ ...state });
 export const saveAccessFail = (state = INITIAL_STATE) => ({ ...state });
@@ -49,6 +70,9 @@ const contactReducer = createReducer(INITIAL_STATE, {
   [Types.SAVE_ACCESS]: saveAccess,
   [Types.SAVE_ACCESS_SUCCESS]: saveAccessSuccess,
   [Types.SAVE_ACCESS_FAIL]: saveAccessFail,
+  [Types.SHOW_MESSAGE]: showMessage,
+  [Types.SHOW_MESSAGE_SUCCESS]: showMessageSuccess,
+  [Types.CLEAR_MESSAGE]: clearMessage,
 });
 
 export default contactReducer;

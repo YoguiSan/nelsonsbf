@@ -7,16 +7,14 @@ import { Store, persistor } from './stores';
 
 // import { saveAccess } from './stores/actions/interface-actions';
 
-import Routes from './router/router';
-import TopMenu from './components/top-menu/topMenu';
-import Footer from './components/footer/footer';
+import Routes from './router';
+import TopMenu from './components/top-menu';
+import Footer from './components/footer';
 
 import * as serviceWorker from './serviceWorker';
 
 import 'bootstrap/dist/css/bootstrap.css';
 import './index.scss';
-
-// saveAccess(window.location);
 
 ReactDOM.render(
   <Provider store={Store}>

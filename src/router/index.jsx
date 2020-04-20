@@ -10,20 +10,21 @@ import PropTypes from 'prop-types';
 
 import { Creators as interfaceActions } from '../stores/ducks/interface';
 
-import Main from '../pages/main/main.jsx';
-import Experiences from '../pages/experiences/experiences.jsx';
-import ProjectsRoutes from '../pages/projects/routes/routes';
-import Skills from '../pages/skills/skills.jsx';
-import Contact from '../pages/contact/contact.jsx';
-// import { saveAccess } from '../stores/sagas/interface-sagas';
-
+import Main from '../pages/main';
+import Experiences from '../pages/experiences';
+import ProjectsRoutes from '../pages/projects/routes';
+import Skills from '../pages/skills';
+import Contact from '../pages/contact';
 
 const Routes = (props) => {
   const {
     saveAccess,
+    interface: {
+
+    },
   } = props;
 
-  saveAccess({ url: window.location });
+  // saveAccess({ url: window.location });
 
   return (
     <Router>
@@ -42,8 +43,12 @@ Routes.propTypes = {
   saveAccess: PropTypes.func.isRequired,
 };
 
+const mapStateToProps = state => ({
+  interface: state.interfaceState,
+});
+
 const mapDispatchToProps = dispatch => bindActionCreators({
   ...interfaceActions,
 }, dispatch);
 
-export default connect(null, mapDispatchToProps)(Routes);
+export default connect(mapStateToProps, mapDispatchToProps)(Routes);

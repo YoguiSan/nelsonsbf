@@ -1,12 +1,15 @@
 import {
   call,
+  delay,
   put,
   takeLatest,
 } from 'redux-saga/effects';
 
 import { Types, Creators } from '../ducks/interface';
 
-import Api from '../../utils/Api';
+import AccessService from '../../services/access';
+
+const api = new AccessService();
 
 function* changeViewmode(action) {
   const {
@@ -31,35 +34,47 @@ export function* saveAccess(action) {
     url,
   } = action.payload;
 
-  let success = false;
-
-  for (let i = 0; i < Api.length; i += 1) {
-    if (!success) {
-      try {
-        const data = {
-          url,
-        };
-
-        const request = yield call(Api[i].post, data);
-
-        if (
-          request.status === 200
-          || request.status === 201
-        ) {
-          success = true;
-          return yield put(saveAccessSuccess());
-        }
-      } catch (e) {
-        console.log(e);
-        return yield put(saveAccessFail({ e }));
-      }
+  try {
+    const accessData = {
+      url,
+    };
+    const { status, data } = yield call(api.save, accessData);
+    if (
+      status === 200
+      || status === 201
+      || status === 204
+    ) {
+      yield put(saveAccessSuccess());
     } else {
-      return yield put(saveAccessSuccess());
+      yield put(saveAccessFail({ status, data }));
     }
+  } catch (e) {
+    console.log(e);
+    yield put(saveAccessFail({ status: e, data: e.message }));
   }
 }
 
-function* changeTheme(action) {
+export function* getAccesses() {
+  const { getAccessesSuccess, getAccessesFail } = Creators;
+  try {
+    const { status, data } = yield call(api.get);
+
+    if (
+      status === 200
+      || status === 201
+      || status === 204
+    ) {
+      yield put(getAccessesSuccess({ status, data }));
+    } else {
+      yield put(getAccessesFail({ status, data }));
+    }
+  } catch (e) {
+    console.log(e);
+    yield put(getAccessesFail({ status: e, data: e.message }));
+  }
+}
+
+export function* changeTheme(action) {
   const {
     changeThemeSuccess,
   } = Creators;
@@ -73,13 +88,32 @@ function* changeTheme(action) {
   }
 }
 
+export function* showMessage(action) {
+  const { showMessageSuccess, clearMessage } = Creators;
+  const {
+    payload: {
+      text,
+      type = 'warning',
+      timeout = '5000',
+    },
+  } = action;
+
+  if (text && type && timeout) {
+    yield put(showMessageSuccess({ text, type, timeout }));
+  }
+  yield delay(timeout);
+  yield put(clearMessage());
+}
+
 export default function* InterfaceSagas() {
   const {
     CHANGE_VIEWMODE,
     CHANGE_THEME,
     SAVE_ACCESS,
+    SHOW_MESSAGE,
   } = Types;
   yield takeLatest(CHANGE_VIEWMODE, changeViewmode);
   yield takeLatest(CHANGE_THEME, changeTheme);
   yield takeLatest(SAVE_ACCESS, saveAccess);
+  yield takeLatest(SHOW_MESSAGE, showMessage);
 }

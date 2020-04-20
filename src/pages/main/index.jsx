@@ -11,7 +11,7 @@ import ProfilePic from '../../assets/img/me-squared.jpg';
 import WorkingMan from '../../assets/img/man-desk-job-DESKJOB0917.jpg';
 import Graphs from '../../assets/img/laptop-graphs.jpg';
 
-import './main.scss';
+import './index.scss';
 
 const Main = () => (
   <main>

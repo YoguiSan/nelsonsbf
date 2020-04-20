@@ -14,7 +14,7 @@ import PropTypes from 'prop-types';
 
 import { Creators as interfaceActions } from '../../stores/ducks/interface';
 
-import './experiences.scss';
+import './index.scss';
 
 const experiencesList = require('./experiences.json');
 

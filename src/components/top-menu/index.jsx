@@ -7,11 +7,11 @@ import {
 } from 'react-bootstrap';
 import { connect } from 'react-redux';
 
-import OptionsPanel from '../options-panel/options-panel.jsx';
+import OptionsPanel from '../options-panel';
 
 import AllPropTypes from '../../utils/propTypes';
 
-import './top-menu.scss';
+import './index.scss';
 
 const TopMenu = (props) => {
   const {
