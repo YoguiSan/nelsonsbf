@@ -39,8 +39,10 @@ function* send(action) {
 
   if (target === 'telegram') {
     const {
-      phone,
-      message,
+      contactState: {
+        phone,
+        message,
+      },
     } = state;
 
     if (!phone || !message) {
