@@ -18,7 +18,7 @@ export const { Types, Creators } = createActions({
   clearMessage: null,
 });
 
-const INITIAL_STATE = {
+export const INITIAL_STATE = {
   selectedDisplay: {
     experiences: 'carousel',
     theme: 'glass',

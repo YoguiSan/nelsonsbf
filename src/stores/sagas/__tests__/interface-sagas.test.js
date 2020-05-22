@@ -4,6 +4,8 @@ import nock from 'nock';
 import { saveAccess } from '../interface-sagas';
 import { URLS } from '../../../utils/Api';
 
+import TestConfig from '../../../__tests__/configure';
+
 describe('testes dos SAGAS de interface', () => {
   test('deve gravar um novo acesso', () => {
     URLS.map((endpoint) => {

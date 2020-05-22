@@ -11,7 +11,7 @@ export const { Types, Creators } = createActions({
   },
 });
 
-const INITIAL_STATE = {};
+export const INITIAL_STATE = {};
 
 export const send = (state = INITIAL_STATE) => ({ ...state });
 export const sendSuccess = (state = INITIAL_STATE) => ({ ...state });

@@ -1,7 +1,7 @@
 module.exports = {
   collectCoverage: true,
   collectCoverageFrom: [
-    '**/*.{js,jsx}',
+    '**/__tests__/**.{js,jsx}',
     '!**/node_modules/**',
     '!**/.circleci/**',
     '!**/build/**',
