@@ -1,11 +1,16 @@
 import { combineReducers } from 'redux';
-// import 'regenerator-runtime/runtime';
+
+import { URLS } from '../utils/Api';
 
 import rootSaga from '../stores/sagas';
 import { sagaMiddleware } from '../stores';
 
 import contactReducer, { INITIAL_STATE as contactState } from '../stores/ducks/contact';
 import interfaceReducer, { INITIAL_STATE as interfaceState } from '../stores/ducks/interface';
+
+// axios.defaults.adapter = require('axios/lib/adapters/http');
+
+// import 'axios/lib/adapters/http';
 
 const initialState = {
   contactState,
@@ -43,7 +48,7 @@ const serviceMocks = [
   accessServiceMock,
 ];
 
-// const baseURL = `${apiGateway}/api/emissao`;
+const defaultReplyHeaders = ({ 'access-control-allow-origin': '*' });
 
 describe('configuração de reducer e estado inicial para uso em outros testes', () => {
   test('reducer foi configurado com sucesso', () => {
@@ -69,9 +74,9 @@ const TestConfigurations = {
   initialReducer,
   serviceMocks,
   optionsPermissions,
-  // baseURL,
+  URLS,
   errorMessages,
-  // regeneratorRuntime,
+  defaultReplyHeaders,
 };
 
 export default TestConfigurations;

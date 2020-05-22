@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testExecutions version="1">
+  <file path="G:\Git\Pessoal\nelsonsbf\src\__tests__\configure.js">
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="6"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="1"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes root saga importada e executada" duration="1"/>
+  </file>
+  <file path="G:\Git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\contact-sagas.test.js">
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="6"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="1"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes root saga importada e executada" duration="1"/>
+    <testCase name="testes de contato deve enviar um e-mail" duration="0"/>
+  </file>
+  <file path="G:\Git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\interface-sagas.test.js">
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="4"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="0"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes root saga importada e executada" duration="1"/>
+    <testCase name="testes dos SAGAS de interface deve gravar um novo acesso" duration="333"/>
+  </file>
+</testExecutions>
