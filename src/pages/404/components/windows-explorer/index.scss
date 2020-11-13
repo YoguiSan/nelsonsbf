@@ -1,0 +1,13 @@
+$windows-blue: #1265D3;
+
+#windows-404 {
+  margin: auto;
+  position: absolute;
+  width: 90%;
+
+  #windows-404-header {
+    background: linear-gradient(windows-blue, white);
+    width: 100%;
+
+  }
+}
