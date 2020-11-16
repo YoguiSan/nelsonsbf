@@ -50,7 +50,7 @@ const Contact = (props) => {
   }
 
   return (
-    <main>
+    <main id="contact">
       <Container className="d-flex flex-wrap justify-content-around">
         <Card
           className="col-sm-12 col-md-4"

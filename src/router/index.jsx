@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   BrowserRouter as Router,
   Switch,
@@ -17,7 +17,7 @@ import Skills from '../pages/skills';
 import Contact from '../pages/contact';
 import NotFound from '../pages/404';
 
-const Routes = () => {
+const Routes = (props) => {
   const reduxState = useSelector(state => state);
 
   const dispatch = useDispatch();
@@ -25,6 +25,16 @@ const Routes = () => {
   const {
     saveAccess,
   } = InterfaceCreators;
+
+  const { history = {} } = props;
+
+  const { location = {} } = history;
+
+  const { pathname } = location;
+
+  useEffect(() => {
+    console.log(`Navegando para ${pathname}`);
+  }, [pathname]);
 
   return (
     <Router>
@@ -34,10 +44,7 @@ const Routes = () => {
         <Route exact path="/projects" component={ProjectsRoutes} />
         <Route exact path="/skills" component={Skills} />
         <Route exact path="/contact" component={Contact} />
-        <Route exact path="/404" component={NotFound} />
-        <Route exact path="/">
-          <Redirect to="/404" />
-        </Route>
+        <Route path="/" component={NotFound} />
       </Switch>
     </Router>
   );
@@ -46,17 +53,5 @@ const Routes = () => {
 Routes.propTypes = {
   saveAccess: PropTypes.func.isRequired,
 };
-
-/*
-const mapStateToProps = state => ({
-  interface: state.interfaceState,
-});
-
-const mapDispatchToProps = dispatch => bindActionCreators({
-  ...interfaceCreators,
-}, dispatch);
-
-export default connect(mapStateToProps, mapDispatchToProps)(Routes);
-*/
 
 export default Routes;

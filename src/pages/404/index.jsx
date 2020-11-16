@@ -7,10 +7,10 @@ import './index.scss';
 
 export default () => {
   return (
-    <Container>
-      <article id="404">
-        {Windows404}
-      </article>
-    </Container>
+    <main id="404">
+      <Container>
+        <Windows404 />
+      </Container>
+    </main>
   );
 }

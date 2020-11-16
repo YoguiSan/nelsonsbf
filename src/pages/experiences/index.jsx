@@ -101,7 +101,7 @@ const Experiences = (props) => {
   experiences = experiences.reverse();
 
   return (
-    <main>
+    <main id="experiences">
       <Container>
         <Row>
           <Col className="d-flex justify-content-center">

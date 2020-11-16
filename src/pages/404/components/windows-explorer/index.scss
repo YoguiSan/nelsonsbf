@@ -1,13 +1,41 @@
 $windows-blue: #1265D3;
+$windows-blue-lighter: #5C82BE;
+
+$close-red: #EB0100;
+$close-red-lighter: #F7AAA9;
 
 #windows-404 {
   margin: auto;
-  position: absolute;
+  // position: absolute;
   width: 90%;
 
   #windows-404-header {
-    background: linear-gradient(windows-blue, white);
+    background: $windows-blue;
+    border-radius: 7px 7px 0 0;
+    float: left;
+    padding: .3rem;
+    padding-left: 1rem;
     width: 100%;
 
+    > p#windows-404-header-title {
+      color: white;
+      display: block;
+      float: left;  
+      font-family: Tahoma;
+      margin: auto;
+    }
+
+    > button#windows-404-header-close {
+      background: $close-red;
+      border: solid 2px white;
+      border-radius: 5px;
+      color: white;
+      float: right;
+      font-family: 'Segoe MDL2 Assets', sans-serif;
+      font-size: 1rem;
+      font-weight: bold;
+      height: 2rem;
+      width: 2rem;
+    }
   }
 }

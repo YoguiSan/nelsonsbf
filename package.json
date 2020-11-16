@@ -30,7 +30,8 @@
     "eject": "craco eject",
     "lint": "node node_modules\\eslint\\bin\\eslint.js .\\src\\",
     "lint-fix": "node node_modules\\eslint\\bin\\eslint.js .\\src\\ --fix",
-    "commit": "git pull && git add . && git commit && git push"
+    "commit": "git pull && git add . && git commit && git push",
+    "push": "npm run commit"
   },
   "eslintConfig": {
     "extends": "react-app"

@@ -19,12 +19,10 @@ const Main = () => (
       <Row>
         <Col xs="12" md="8" lg="8">
           <figure id="profile-pic">
-
             <img
               alt="Nelson Salles de Barros Filho"
               src={ProfilePic}
             />
-
           </figure>
         </Col>
 
