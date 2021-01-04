@@ -61,7 +61,7 @@ export function* saveAccess({ url }) {
     console.log(e);
     yield put(saveAccessFail({ status: e, data: e.message }));
   } finally {
-    yield put(toggleLoadingCreator({ loading: false }))
+    yield put(toggleLoadingCreator({ loading: false }));
   }
 }
 
@@ -95,34 +95,15 @@ export function* changeTheme({ theme }) {
   }
 }
 
-export function* showMessage(action) {
-  const { showMessageSuccess, clearMessage } = Creators;
-  const {
-    payload: {
-      text,
-      type = 'warning',
-      timeout = '5000',
-    },
-  } = action;
-
-  if (text && type && timeout) {
-    yield put(showMessageSuccess({ text, type, timeout }));
-  }
-  yield delay(timeout);
-  yield put(clearMessage());
-}
-
 export default function* InterfaceSagas() {
   const {
     CHANGE_VIEWMODE,
     CHANGE_THEME,
     SAVE_ACCESS,
-    SHOW_MESSAGE,
     TOGGLE_LOADING,
   } = Types;
   yield takeLatest(CHANGE_VIEWMODE, changeViewmode);
   yield takeLatest(CHANGE_THEME, changeTheme);
   yield takeLatest(SAVE_ACCESS, saveAccess);
-  yield takeLatest(SHOW_MESSAGE, showMessage);
   yield takeLatest(TOGGLE_LOADING, toggleLoading);
 }

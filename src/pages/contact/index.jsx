@@ -5,7 +5,7 @@ import {
   Container,
   Modal,
 } from 'react-bootstrap';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
 import LogoTelegram from '../../assets/img/Telegram_logo.svg';
 import LogoEmail from '../../assets/img/email.svg';
@@ -28,7 +28,7 @@ const Contact = () => {
     setShowEmailForm,
   ] = useState(false);
 
-  const { send, setParameter } = ContactCreators;
+  const { send, setParameter, clearAllParameters } = ContactCreators;
 
   // const { contactState: contact } = useSelector(state => state);
 
@@ -76,6 +76,8 @@ const Contact = () => {
       <Modal
         id="modal-email"
         show={showEmailForm}
+        onExit={() => dispatch(clearAllParameters())}
+        onHide={() => dispatch(clearAllParameters())}
       >
         <Modal.Header>
           <Modal.Title>
@@ -91,7 +93,10 @@ const Contact = () => {
               <input
                 type="email"
                 id="email"
-                onChange={event => dispatch(setParameter('email', event.target.value))}
+                onChange={event => dispatch(setParameter({
+                  parameter: 'email',
+                  value: event.target.value,
+                }))}
               />
             </label>
 
@@ -101,12 +106,15 @@ const Contact = () => {
               <span>Sua mensagem</span>
               <textarea
                 id="email-message"
-                onChange={event => dispatch(setParameter('message', event.target.value))}
+                onChange={event => dispatch(setParameter({
+                  parameter: 'message',
+                  value: event.target.value,
+                }))}
               />
             </label>
 
             <div className="d-flex justify-content-around">
-              <Button variant="primary" onClick={() => dispatch(send('email'))}>
+              <Button variant="primary" onClick={() => dispatch(send({ target: 'email' }))}>
                 Enviar
               </Button>
               <Button variant="danger" onClick={() => toggle('Email')}>
@@ -120,6 +128,8 @@ const Contact = () => {
       <Modal
         id="modal-telegram"
         show={showTelegramForm}
+        onExit={() => dispatch(clearAllParameters({}))}
+        onHide={() => dispatch(clearAllParameters({}))}
       >
         <Modal.Header>
           <Modal.Title>
@@ -151,7 +161,7 @@ const Contact = () => {
             </label>
 
             <div className="d-flex justify-content-around">
-              <Button variant="primary" onClick={() => dispatch(send('telegram'))}>
+              <Button variant="primary" onClick={() => dispatch(send({ target: 'telegram' }))}>
                 Enviar
               </Button>
               <Button variant="danger" onClick={() => toggle('Telegram')}>

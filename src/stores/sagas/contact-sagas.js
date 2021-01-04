@@ -11,83 +11,68 @@ import {
 } from '../ducks/contact';
 
 import {
-  Creators as InterfaceCreators
+  Creators as InterfaceCreators,
 } from '../ducks/interface';
 
 import ContactService from '../../services/contact';
 
 const api = new ContactService();
 
-const { toggleLoading } = InterfaceCreators;
+const { toggleLoading, showMessage } = InterfaceCreators;
 
-function* setParameter(action) {
-  const {
-    setParameterSuccess,
-  } = ContactCreators;
-
-  const {
-    payload: {
-      parameter,
-      value,
-    },
-  } = action;
-
-  yield put(setParameterSuccess({ parameter, value }));
-}
-
-function* send(action) {
-  const { payload: target } = action;
-
+function* send({ target }) {
   const { sendSuccess, sendError } = ContactCreators;
 
-  const state = yield select();
+  const { contactState } = yield select();
 
   let sendData;
 
   if (target === 'telegram') {
     const {
-      contactState: {
-        phone,
-        message,
-      },
-    } = state;
+      phone,
+      message,
+    } = contactState;
 
     if (!phone || !message) {
-      yield put({
-        type: 'SHOW_MESSAGE',
-        payload: {
-          text: 'Favor informar o telefone e a mensagem para que possamos entrar em contato',
-        },
-      });
-      return;
+      yield put(showMessage({ text: 'Favor informar o telefone e a mensagem para que possamos entrar em contato' }));
+    } else {
+      sendData = { phone, message };
     }
-
-    sendData = { phone, message };
   } else {
     const {
-      mail: from,
+      email: from,
       subject,
       message: body,
-    } = state;
-    sendData = { from, subject, body };
+    } = contactState;
+    if (!from || !body) {
+      yield put(showMessage({ text: 'Favor informar o e-mail e a mensagem para que possamos entrar em contato' }));
+    } else {
+      sendData = { from, subject, body };
+    }
   }
 
   yield put(toggleLoading({ loading: true }));
 
   try {
-    const { status, data } = yield call(api.send, target, sendData);
-
-    if (
-      status === 200
-      || status === 201
-      || status === 204
-    ) {
-      yield put(sendSuccess({ data }));
-    } else {
-      yield put(sendError({ status, data }));
+    if (sendData) {
+      const { status, data } = yield call(api.send, target, sendData);
+      switch (status) {
+        case 200:
+        case 201:
+        case 204:
+          yield put(sendSuccess({ data }));
+          break;
+        default:
+          yield put(sendError({ status, data }));
+          break;
+      }
     }
   } catch (e) {
     yield put(sendError({ status: e, data: e.message }));
+    yield put(showMessage({
+      messageType: 'error',
+      text: 'Ocorreu um erro ao enviar sua mensagem',
+    }));
   } finally {
     yield put(toggleLoading({ loading: false }));
   }
@@ -95,10 +80,8 @@ function* send(action) {
 
 export default function* contactSagas() {
   const {
-    SET_PARAMETER,
     SEND,
   } = ContactTypes;
 
-  yield takeLatest(SET_PARAMETER, setParameter);
   yield takeLatest(SEND, send);
 }

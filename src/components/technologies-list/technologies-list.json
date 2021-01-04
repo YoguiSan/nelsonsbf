@@ -24,5 +24,15 @@
     "logoUrl": "node-logo.png",
     "externalLogo": false,
     "version": null
+  }, {
+    "name": "Spring",
+    "logoUrl": "spring-logo.png",
+    "externalLogo": false,
+    "version": null
+  }, {
+    "name": "Python",
+    "logoUrl": "python-logo.png",
+    "externalLogo": false,
+    "version": null
   }
 ]

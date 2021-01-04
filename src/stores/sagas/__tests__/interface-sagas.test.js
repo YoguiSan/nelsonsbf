@@ -13,16 +13,13 @@ const {
 
 describe('testes dos SAGAS de interface', () => {
   test('deve gravar um novo acesso', () => {
-    URLS.map((endpoint) => {
-      const scope = nock(endpoint.baseURL)
-        .log(console.log)
-        .defaultReplyHeaders(defaultReplyHeaders)
-        .options('/access')
-        .reply(200, null, optionsPermissions)
-        .post('/access')
-        .reply(201);
-      return scope;
-    });
+    URLS.map(endpoint => nock(endpoint.baseURL)
+      .log(console.log)
+      .defaultReplyHeaders(defaultReplyHeaders)
+      .options('/access')
+      .reply(200, null, optionsPermissions)
+      .post('/access')
+      .reply(201));
 
     const initialAction = {
       payload: { url: 'url/um' },

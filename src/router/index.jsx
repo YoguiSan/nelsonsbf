@@ -7,6 +7,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 // import PropTypes from 'prop-types';
 import { Spinner, Modal, Toast } from 'react-bootstrap';
+import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 
 import { Creators as InterfaceCreators } from '../stores/ducks/interface';
 
@@ -79,9 +80,30 @@ const Routes = (props) => {
       >
         <Toast.Header>
           {
-            (type === 'success' && 'Sucesso')
-            || (type === 'warning' && 'Alerta')
-            || (type === 'error' && 'Erro')
+            (type === 'success' && (
+              <>
+                <Icon
+                  icon="check"
+                />
+                Sucesso
+              </>
+            ))
+            || (type === 'warning' && (
+              <>
+                <Icon
+                  icon="exclamation"
+                />
+                Alerta
+              </>
+            ))
+            || (type === 'error' && (
+              <>
+                <Icon
+                  icon="times"
+                />
+                Erro
+              </>
+            ))
           }
         </Toast.Header>
         <Toast.Body>

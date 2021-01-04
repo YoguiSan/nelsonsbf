@@ -19,16 +19,16 @@ export const { Types, Creators } = createActions({
   saveAccessFail: null,
   showMessage: {
     text: null,
-    messageType: null,
-    timeout: null,
+    messageType: 'warning',
+    timeout: 5000,
   },
   clearMessage: null,
   toggleLoading: {
     element: null,
-    loading: null,
+    loading: false,
   },
   toggleLoadingSuccess: {
-    loading: null,
+    loading: false,
   },
   toggleLoadingElementSuccess: {
     element: null,
@@ -62,7 +62,7 @@ export const showMessage = (state = INITIAL_STATE, { text, messageType, timeout 
   ...state,
   message: {
     text,
-    type: messageType,
+    messageType,
     timeout,
   },
 });
