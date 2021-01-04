@@ -17,8 +17,11 @@ export const { Types, Creators } = createActions({
   },
   saveAccessSuccess: null,
   saveAccessFail: null,
-  showMessage: ['payload'],
-  showMessageSuccess: ['payload'],
+  showMessage: {
+    text: null,
+    messageType: null,
+    timeout: null,
+  },
   clearMessage: null,
   toggleLoading: {
     element: null,
@@ -55,22 +58,18 @@ export const changeViewmodeSuccess = (state = INITIAL_STATE, { target, value }) 
   },
 });
 
-export const showMessage = (state = INITIAL_STATE) => ({ ...state });
-export const showMessageSuccess = (state = INITIAL_STATE, { payload }) => {
-  const { text, type, timeout } = payload;
-  return ({
-    ...state,
+export const showMessage = (state = INITIAL_STATE, { text, messageType, timeout }) => ({
+  ...state,
+  message: {
     text,
-    type,
+    type: messageType,
     timeout,
-  });
-};
+  },
+});
 
 export const clearMessage = (state = INITIAL_STATE) => ({
   ...state,
-  text: undefined,
-  type: undefined,
-  timeout: undefined,
+  message: undefined,
 });
 
 export const saveAccess = (state = INITIAL_STATE) => ({ ...state });
@@ -96,7 +95,6 @@ const contactReducer = createReducer(INITIAL_STATE, {
   [Types.SAVE_ACCESS_SUCCESS]: saveAccessSuccess,
   [Types.SAVE_ACCESS_FAIL]: saveAccessFail,
   [Types.SHOW_MESSAGE]: showMessage,
-  [Types.SHOW_MESSAGE_SUCCESS]: showMessageSuccess,
   [Types.CLEAR_MESSAGE]: clearMessage,
   [Types.TOGGLE_LOADING]: toggleLoading,
   [Types.TOGGLE_LOADING_SUCCESS]: toggleLoadingSuccess,

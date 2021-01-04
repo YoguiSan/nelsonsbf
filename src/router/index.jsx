@@ -3,11 +3,10 @@ import {
   BrowserRouter as Router,
   Switch,
   Route,
-  Redirect,
 } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import PropTypes from 'prop-types';
-import { Spinner, Modal } from 'react-bootstrap';
+// import PropTypes from 'prop-types';
+import { Spinner, Modal, Toast } from 'react-bootstrap';
 
 import { Creators as InterfaceCreators } from '../stores/ducks/interface';
 
@@ -24,6 +23,7 @@ const Routes = (props) => {
   const {
     interfaceState: {
       loading,
+      message = {},
     },
   } = useSelector(state => state);
 
@@ -32,6 +32,7 @@ const Routes = (props) => {
   const {
     saveAccess,
     toggleLoading,
+    clearMessage,
   } = InterfaceCreators;
 
   const { history = {} } = props;
@@ -44,12 +45,17 @@ const Routes = (props) => {
     if (loading) {
       dispatch(toggleLoading({ loading: false }));
     }
-    dispatch(saveAccess({ url: pathname }));
-  },[]);
+  }, []);
 
   useEffect(() => {
-    console.log(`Navegando para ${pathname}`);
+    dispatch(saveAccess({ url: pathname }));
   }, [pathname]);
+
+  const randomLoader = Math.random();
+
+  const { text, type = 'warning', timeout } = message;
+
+  const showToast = text && timeout;
 
   return (
     <Router>
@@ -61,9 +67,28 @@ const Routes = (props) => {
         show={loading}
       >
         <Modal.Body>
-          <Spinner animation="border" role="status" />
+          <Spinner animation={randomLoader > 0.5 ? 'border' : 'grow'} role="status" />
         </Modal.Body>
       </Modal>
+      <Toast
+        id="toast-messages"
+        show={showToast || false}
+        delay={timeout}
+        onClose={() => dispatch(clearMessage())}
+        autohide
+      >
+        <Toast.Header>
+          {
+            (type === 'success' && 'Sucesso')
+            || (type === 'warning' && 'Alerta')
+            || (type === 'error' && 'Erro')
+          }
+        </Toast.Header>
+        <Toast.Body>
+          {text}
+        </Toast.Body>
+      </Toast>
+      )
       <Switch>
         <Route exact path="/" component={Main} />
         <Route exact path="/experiences" component={Experiences} />
@@ -77,7 +102,7 @@ const Routes = (props) => {
 };
 
 Routes.propTypes = {
-  saveAccess: PropTypes.func.isRequired,
+
 };
 
 export default Routes;

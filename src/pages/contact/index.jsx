@@ -1,24 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Button,
   Card,
   Container,
   Modal,
 } from 'react-bootstrap';
-import { connect } from 'react-redux';
-import { bindActionCreators } from 'redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import LogoTelegram from '../../assets/img/Telegram_logo.svg';
 import LogoEmail from '../../assets/img/email.svg';
 
-import { Creators as InterfaceActions } from '../../stores/ducks/interface';
-import { Creators as ContactActions } from '../../stores/ducks/contact';
+// import { Creators as InterfaceCreators } from '../../stores/ducks/interface';
+import { Creators as ContactCreators } from '../../stores/ducks/contact';
 
 import AllPropTypes from '../../utils/propTypes';
 
 import './index.scss';
 
-const Contact = (props) => {
+const Contact = () => {
   const [
     showTelegramForm,
     setShowTelegramForm,
@@ -29,10 +28,11 @@ const Contact = (props) => {
     setShowEmailForm,
   ] = useState(false);
 
-  const {
-    setParameter,
-    send,
-  } = props;
+  const { send, setParameter } = ContactCreators;
+
+  // const { contactState: contact } = useSelector(state => state);
+
+  const dispatch = useDispatch();
 
   function toggle(form) {
     let result;
@@ -91,7 +91,7 @@ const Contact = (props) => {
               <input
                 type="email"
                 id="email"
-                onChange={event => setParameter('email', event.target.value)}
+                onChange={event => dispatch(setParameter('email', event.target.value))}
               />
             </label>
 
@@ -101,12 +101,12 @@ const Contact = (props) => {
               <span>Sua mensagem</span>
               <textarea
                 id="email-message"
-                onChange={event => setParameter('message', event.target.value)}
+                onChange={event => dispatch(setParameter('message', event.target.value))}
               />
             </label>
 
             <div className="d-flex justify-content-around">
-              <Button variant="primary" onClick={() => send('email')}>
+              <Button variant="primary" onClick={() => dispatch(send('email'))}>
                 Enviar
               </Button>
               <Button variant="danger" onClick={() => toggle('Email')}>
@@ -136,7 +136,7 @@ const Contact = (props) => {
               <input
                 type="number"
                 id="phone"
-                onChange={event => setParameter({ parameter: 'phone', value: event.target.value })}
+                onChange={event => dispatch(setParameter({ parameter: 'phone', value: event.target.value }))}
               />
             </label>
 
@@ -146,12 +146,12 @@ const Contact = (props) => {
               <span>Sua mensagem</span>
               <textarea
                 id="telegram-message"
-                onChange={event => setParameter({ parameter: 'message', value: event.target.value })}
+                onChange={event => dispatch(setParameter({ parameter: 'message', value: event.target.value }))}
               />
             </label>
 
             <div className="d-flex justify-content-around">
-              <Button variant="primary" onClick={() => send('telegram')}>
+              <Button variant="primary" onClick={() => dispatch(send('telegram'))}>
                 Enviar
               </Button>
               <Button variant="danger" onClick={() => toggle('Telegram')}>
@@ -161,20 +161,10 @@ const Contact = (props) => {
           </form>
         </Modal.Body>
       </Modal>
-
     </main>
   );
 };
 
 Contact.propTypes = AllPropTypes;
 
-const mapStateToProps = state => ({
-  contact: state.contactState,
-});
-
-const mapDispatchToProps = dispatch => bindActionCreators({
-  ...InterfaceActions,
-  ...ContactActions,
-}, dispatch);
-
-export default connect(mapStateToProps, mapDispatchToProps)(Contact);
+export default Contact;

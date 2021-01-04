@@ -1,9 +1,17 @@
-$spinner-selector: ".modal-content > .modal-body > .spinner-border";
+$spinner-selector: '.modal-content > .modal-body > .spinner-border';
 
 #modal-loading {
   width: fit-content;
+
   #{$spinner-selector} {
-    margin: auto;
     display: block;
+    margin: auto;
   }
+}
+
+#toast-messages {
+  background: white;
+  position: absolute;
+  right: 0;
+  top: 4rem;
 }
