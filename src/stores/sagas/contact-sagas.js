@@ -9,9 +9,16 @@ import {
   Types as ContactTypes,
   Creators as ContactCreators,
 } from '../ducks/contact';
+
+import {
+  Creators as InterfaceCreators
+} from '../ducks/interface';
+
 import ContactService from '../../services/contact';
 
 const api = new ContactService();
+
+const { toggleLoading } = InterfaceCreators;
 
 function* setParameter(action) {
   const {
@@ -65,6 +72,8 @@ function* send(action) {
     sendData = { from, subject, body };
   }
 
+  yield put(toggleLoading({ loading: true }));
+
   try {
     const { status, data } = yield call(api.send, target, sendData);
 
@@ -79,6 +88,8 @@ function* send(action) {
     }
   } catch (e) {
     yield put(sendError({ status: e, data: e.message }));
+  } finally {
+    yield put(toggleLoading({ loading: false }));
   }
 }
 

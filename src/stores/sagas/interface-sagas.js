@@ -11,6 +11,8 @@ import AccessService from '../../services/access';
 
 const api = new AccessService();
 
+const { toggleLoading: toggleLoadingCreator } = Creators;
+
 function* changeViewmode(action) {
   const {
     changeViewmodeSuccess,
@@ -24,15 +26,22 @@ function* changeViewmode(action) {
   yield put(changeViewmodeSuccess({ target, value }));
 }
 
-export function* saveAccess(action) {
+export function* toggleLoading({ element, loading }) {
+  const { toggleLoadingSuccess, toggleLoadingElementSuccess } = Creators;
+  if (element) {
+    yield put(toggleLoadingElementSuccess({ element, loading }));
+  } else {
+    yield put(toggleLoadingSuccess({ loading }));
+  }
+}
+
+export function* saveAccess({ url }) {
   const {
     saveAccessSuccess,
     saveAccessFail,
   } = Creators;
 
-  const {
-    url,
-  } = action.payload;
+  yield put(toggleLoadingCreator({ loading: true }));
 
   try {
     const accessData = {
@@ -51,6 +60,8 @@ export function* saveAccess(action) {
   } catch (e) {
     console.log(e);
     yield put(saveAccessFail({ status: e, data: e.message }));
+  } finally {
+    yield put(toggleLoadingCreator({ loading: false }))
   }
 }
 
@@ -74,14 +85,10 @@ export function* getAccesses() {
   }
 }
 
-export function* changeTheme(action) {
+export function* changeTheme({ theme }) {
   const {
     changeThemeSuccess,
   } = Creators;
-
-  const {
-    payload: theme,
-  } = action;
 
   if (theme) {
     yield put(changeThemeSuccess({ theme }));
@@ -111,9 +118,11 @@ export default function* InterfaceSagas() {
     CHANGE_THEME,
     SAVE_ACCESS,
     SHOW_MESSAGE,
+    TOGGLE_LOADING,
   } = Types;
   yield takeLatest(CHANGE_VIEWMODE, changeViewmode);
   yield takeLatest(CHANGE_THEME, changeTheme);
   yield takeLatest(SAVE_ACCESS, saveAccess);
   yield takeLatest(SHOW_MESSAGE, showMessage);
+  yield takeLatest(TOGGLE_LOADING, toggleLoading);
 }

@@ -7,6 +7,7 @@ import {
 } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
+import { Spinner, Modal } from 'react-bootstrap';
 
 import { Creators as InterfaceCreators } from '../stores/ducks/interface';
 
@@ -17,13 +18,20 @@ import Skills from '../pages/skills';
 import Contact from '../pages/contact';
 import NotFound from '../pages/404';
 
+import './index.scss';
+
 const Routes = (props) => {
-  const reduxState = useSelector(state => state);
+  const {
+    interfaceState: {
+      loading,
+    },
+  } = useSelector(state => state);
 
   const dispatch = useDispatch();
 
   const {
     saveAccess,
+    toggleLoading,
   } = InterfaceCreators;
 
   const { history = {} } = props;
@@ -33,11 +41,29 @@ const Routes = (props) => {
   const { pathname } = location;
 
   useEffect(() => {
+    if (loading) {
+      dispatch(toggleLoading({ loading: false }));
+    }
+    dispatch(saveAccess({ url: pathname }));
+  },[]);
+
+  useEffect(() => {
     console.log(`Navegando para ${pathname}`);
   }, [pathname]);
 
   return (
     <Router>
+      <Modal
+        id="modal-loading"
+        size="lg"
+        aria-labelledby="contained-modal-title-vcenter"
+        centered
+        show={loading}
+      >
+        <Modal.Body>
+          <Spinner animation="border" role="status" />
+        </Modal.Body>
+      </Modal>
       <Switch>
         <Route exact path="/" component={Main} />
         <Route exact path="/experiences" component={Experiences} />

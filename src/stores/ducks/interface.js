@@ -6,16 +6,31 @@ export const { Types, Creators } = createActions({
     target: null,
     value: null,
   },
-  changeTheme: ['payload'],
+  changeTheme: {
+    theme: null,
+  },
   changeThemeSuccess: {
     theme: null,
   },
-  saveAccess: ['payload'],
+  saveAccess: {
+    url: null,
+  },
   saveAccessSuccess: null,
   saveAccessFail: null,
   showMessage: ['payload'],
   showMessageSuccess: ['payload'],
   clearMessage: null,
+  toggleLoading: {
+    element: null,
+    loading: null,
+  },
+  toggleLoadingSuccess: {
+    loading: null,
+  },
+  toggleLoadingElementSuccess: {
+    element: null,
+    loading: null,
+  },
 });
 
 export const INITIAL_STATE = {
@@ -62,6 +77,16 @@ export const saveAccess = (state = INITIAL_STATE) => ({ ...state });
 export const saveAccessSuccess = (state = INITIAL_STATE) => ({ ...state });
 export const saveAccessFail = (state = INITIAL_STATE) => ({ ...state });
 
+export const toggleLoading = (state = INITIAL_STATE) => ({ ...state });
+export const toggleLoadingSuccess = (state = INITIAL_STATE, { loading }) => ({
+  ...state,
+  loading,
+});
+export const toggleLoadingElementSuccess = (state = INITIAL_STATE, { element, loading }) => ({
+  ...state,
+  [element]: loading,
+});
+
 const contactReducer = createReducer(INITIAL_STATE, {
   [Types.CHANGE_VIEWMODE]: changeViewmode,
   [Types.CHANGE_VIEWMODE_SUCCESS]: changeViewmodeSuccess,
@@ -73,6 +98,9 @@ const contactReducer = createReducer(INITIAL_STATE, {
   [Types.SHOW_MESSAGE]: showMessage,
   [Types.SHOW_MESSAGE_SUCCESS]: showMessageSuccess,
   [Types.CLEAR_MESSAGE]: clearMessage,
+  [Types.TOGGLE_LOADING]: toggleLoading,
+  [Types.TOGGLE_LOADING_SUCCESS]: toggleLoadingSuccess,
+  [Types.TOGGLE_LOADING_ELEMENT_SUCCESS]: toggleLoadingElementSuccess,
 });
 
 export default contactReducer;

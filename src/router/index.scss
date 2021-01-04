@@ -1,0 +1,9 @@
+$spinner-selector: ".modal-content > .modal-body > .spinner-border";
+
+#modal-loading {
+  width: fit-content;
+  #{$spinner-selector} {
+    margin: auto;
+    display: block;
+  }
+}

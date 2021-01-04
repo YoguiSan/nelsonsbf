@@ -31,7 +31,9 @@
     "lint": "node node_modules\\eslint\\bin\\eslint.js .\\src\\",
     "lint-fix": "node node_modules\\eslint\\bin\\eslint.js .\\src\\ --fix",
     "commit": "git pull && git add . && git commit && git push",
-    "push": "npm run commit"
+    "push": "npm run commit",
+    "update-browserslist": "npx browserslist@latest --update-db",
+    "update-caniuse": "npm run update-browserslist"
   },
   "eslintConfig": {
     "extends": "react-app"
