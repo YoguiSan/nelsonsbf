@@ -1,18 +1,44 @@
-$spinner-selector: '.modal-content > .modal-body > .spinner-border';
+$loadingspinner-selector: '.modal-content > .modal-body > .spinner-border';
+$toast-icon-selector: '.svg-inline--fa';
+$toast-button-close-selector: '.close';
 
 #modal-loading {
   width: fit-content;
 
-  #{$spinner-selector} {
+  #{$loadingspinner-selector} {
     display: block;
     margin: auto;
   }
 }
 
 #toast-messages {
+  background: black;
+
+  .toast-header {
+    background: #111;
+    color: white;
+    font-size: 1.2rem;
+    padding-right: 2.5rem;
+
+    #{$toast-button-close-selector} {
+      position: absolute;
+      right: .3rem;
+    }
+  }
+
   background: white;
+  // min-width: 10rem;
   position: absolute;
   right: 0;
   top: 4rem;
   z-index: 10000;
+
+  #{$toast-icon-selector} {
+    // font-size: 2rem;
+    margin-right: 1rem;
+  }
+
+  #{$toast-button-close-selector} {
+    color: red;
+  }
 }

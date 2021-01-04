@@ -9,6 +9,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Spinner, Modal, Toast } from 'react-bootstrap';
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 
+import {
+  faCheck,
+  faTimes,
+  faExclamation,
+} from '@fortawesome/free-solid-svg-icons';
+
 import { Creators as InterfaceCreators } from '../stores/ducks/interface';
 
 import Main from '../pages/main';
@@ -54,7 +60,7 @@ const Routes = (props) => {
 
   const randomLoader = Math.random();
 
-  const { text, type = 'warning', timeout } = message;
+  const { text, messageType = 'warning', timeout } = message;
 
   const showToast = text && timeout;
 
@@ -78,28 +84,34 @@ const Routes = (props) => {
         onClose={() => dispatch(clearMessage())}
         autohide
       >
-        <Toast.Header>
+        <Toast.Header className="">
           {
-            (type === 'success' && (
+            (messageType === 'success' && (
               <>
                 <Icon
-                  icon="check"
+                  icon={faCheck}
+                  size="lg"
+                  color="green"
                 />
                 Sucesso
               </>
             ))
-            || (type === 'warning' && (
+            || (messageType === 'warning' && (
               <>
                 <Icon
-                  icon="exclamation"
+                  icon={faExclamation}
+                  size="lg"
+                  color="orange"
                 />
                 Alerta
               </>
             ))
-            || (type === 'error' && (
+            || (messageType === 'error' && (
               <>
                 <Icon
-                  icon="times"
+                  icon={faTimes}
+                  size="lg"
+                  color="red"
                 />
                 Erro
               </>

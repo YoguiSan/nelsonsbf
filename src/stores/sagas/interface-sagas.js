@@ -11,7 +11,7 @@ import AccessService from '../../services/access';
 
 const api = new AccessService();
 
-const { toggleLoading: toggleLoadingCreator } = Creators;
+const { toggleLoading: toggleLoadingCreator, showMessage } = Creators;
 
 function* changeViewmode(action) {
   const {
@@ -60,6 +60,10 @@ export function* saveAccess({ url }) {
   } catch (e) {
     console.log(e);
     yield put(saveAccessFail({ status: e, data: e.message }));
+    yield put(showMessage({
+      messageType: 'error',
+      text: 'Falha ao salvar dados de acesso',
+    }));
   } finally {
     yield put(toggleLoadingCreator({ loading: false }));
   }
