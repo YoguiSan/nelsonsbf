@@ -3,10 +3,6 @@
 # Check https://circleci.com/docs/2.0/language-javascript/ for more details
 #
 version: 2
-parameters:
-  ci:
-    type: boolean
-    default: false
 jobs:
   build:
     branches:
@@ -25,7 +21,6 @@ jobs:
 
     steps:
       - checkout
-
       # Download and cache dependencies
       - restore_cache:
           keys:
@@ -44,7 +39,10 @@ jobs:
           key: v1-dependencies-{{ checksum "package.json" }}
 
       # run deploy!
-      - run: npm run deploy
+      - run:
+        environment:
+          CI=false
+        command: npm run deploy
       
     workflows:
         version: 2
