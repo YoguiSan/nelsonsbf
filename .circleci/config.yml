@@ -40,9 +40,9 @@ jobs:
 
       # run deploy!
       - run:
-        environment:
-          CI=false
-        command: npm run deploy
+          environment:
+            CI=false
+          command: npm run deploy
       
     workflows:
         version: 2
