@@ -39,10 +39,7 @@ jobs:
           key: v1-dependencies-{{ checksum "package.json" }}
 
       # run deploy!
-      - run:
-          environment:
-            CI=false
-          command: npm run deploy
+      - run: CI=false npm run deploy
       
     workflows:
         version: 2
