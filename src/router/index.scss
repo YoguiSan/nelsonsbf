@@ -12,7 +12,11 @@ $toast-button-close-selector: '.close';
 }
 
 #toast-messages {
-  background: black;
+  background: white;
+  position: absolute;
+  right: 0;
+  top: 4rem;
+  z-index: 10000;
 
   .toast-header {
     background: #111;
@@ -26,12 +30,7 @@ $toast-button-close-selector: '.close';
     }
   }
 
-  background: white;
   // min-width: 10rem;
-  position: absolute;
-  right: 0;
-  top: 4rem;
-  z-index: 10000;
 
   #{$toast-icon-selector} {
     // font-size: 2rem;
@@ -40,5 +39,11 @@ $toast-button-close-selector: '.close';
 
   #{$toast-button-close-selector} {
     color: red;
+  }
+}
+
+@media all and(max-width: 560px) {
+  #modal-loading {
+    margin: auto;
   }
 }

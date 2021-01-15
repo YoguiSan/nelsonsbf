@@ -25,5 +25,6 @@
         "sonarjs"
     ],
     "rules": {
+        "linebreak-style": 0
     }
 }

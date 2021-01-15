@@ -1,16 +1,22 @@
-$windows-blue: #1265D3;
-$windows-blue-lighter: #5C82BE;
+$body-background: #e9e7d8;
+$close-red: #eb0100;
+$close-red-lighter: #f7aaa9;
+$windows-blue: #1265d3;
+$windows-blue-lighter: #5c82be;
+$shadow: #9c9694;
 
-$close-red: #EB0100;
-$close-red-lighter: #F7AAA9;
+$body-icon-selector: '.svg-inline--fa.fa-times-circle.fa-w-16.fa-lg';
 
 #windows-404 {
+  left: 0;
   margin: auto;
-  // position: absolute;
+  max-width: 50rem;
+  position: absolute;
+  right: 0;
   width: 90%;
 
   #windows-404-header {
-    background: $windows-blue;
+    background: linear-gradient($windows-blue, $windows-blue-lighter);
     border-radius: 7px 7px 0 0;
     float: left;
     padding: .3rem;
@@ -20,9 +26,10 @@ $close-red-lighter: #F7AAA9;
     > p#windows-404-header-title {
       color: white;
       display: block;
-      float: left;  
+      float: left;
       font-family: Tahoma;
       margin: auto;
+      text-shadow: 2px 2px black;
     }
 
     > button#windows-404-header-close {
@@ -37,5 +44,41 @@ $close-red-lighter: #F7AAA9;
       height: 2rem;
       width: 2rem;
     }
+  }
+
+  #windows-404-body {
+    background: $body-background;
+    display: flex;
+    float: left;
+    justify-content: center;
+    min-height: 10rem;
+    vertical-align: middle;
+    width: 100%;
+
+    > .windows-404-text-container {
+      display: flex;
+      margin: auto;
+
+      #{$body-icon-selector} {
+        border-radius: 50rem;
+        box-shadow: 5px 5px 0 0 $shadow;
+        height: 3rem;
+        margin-right: 1rem;
+        width: 3rem;
+      }
+
+      .windows-404-text {
+        font-family: Tahoma;
+        font-size: 2rem;
+        height: fit-content;
+        margin: auto;
+      }
+    }
+  }
+}
+
+@media all and (max-width: 560px) {
+  #windows-404 #windows-404-body > .windows-404-text-container .windows-404-text {
+    font-size: 1rem;
   }
 }

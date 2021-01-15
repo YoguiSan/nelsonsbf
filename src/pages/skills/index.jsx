@@ -14,26 +14,29 @@ import './index.scss';
 
 const skillsList = require('./skills.json');
 
-function sort(input) {
+function sort(inputs) {
   const inputComponent = [];
-  for (let i = 0; i < input.length; i += 1) {
-    let variant;
-    if (input[i].level < 50) variant = 'danger';
-    else if (input[i].level < 70) variant = 'warning';
-    else if (input[i].level >= 70) variant = 'success';
 
-    inputComponent[i] = (
+  inputs.map((input) => {
+    let variant;
+    if (input.level < 50) variant = 'danger';
+    else if (input.level < 70) variant = 'warning';
+    else if (input.level >= 70) variant = 'success';
+
+    inputComponent.push(
       <section>
         <h4>
-          {input[i].name}
+          {input.name}
         </h4>
         <ProgressBar
-          now={input[i].level}
+          now={input.level}
           variant={variant}
         />
-      </section>
+      </section>,
     );
-  }
+    return input;
+  });
+
   return inputComponent;
 }
 
