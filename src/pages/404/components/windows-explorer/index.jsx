@@ -1,11 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { faTimesCircle } from '@fortawesome/free-solid-svg-icons';
+
+import { getRandomElement } from '../../../../utils/arrays';
+import Quotes404 from '../../utils/quotes404.json';
 
 import './index.scss';
 
 export default (props) => {
+  const [randomQuote, setRandomQuote] = useState();
   const { history } = props;
+
+  useState(() => (setRandomQuote(getRandomElement(Quotes404))), []);
+
   return (
     <article id="windows-404">
       <section id="windows-404-header">
@@ -26,10 +33,10 @@ export default (props) => {
             color="red"
           />
           <span className="windows-404-text">
-            Página não encontrada
+            {randomQuote}
           </span>
         </div>
       </section>
     </article>
-  )
+  );
 };

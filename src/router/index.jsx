@@ -122,7 +122,6 @@ const Routes = (props) => {
           {text}
         </Toast.Body>
       </Toast>
-      )
       <Switch>
         <Route exact path="/" component={Main} />
         <Route exact path="/experiences" component={Experiences} />

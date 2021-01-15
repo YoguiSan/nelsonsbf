@@ -80,5 +80,6 @@ $body-icon-selector: '.svg-inline--fa.fa-times-circle.fa-w-16.fa-lg';
 @media all and (max-width: 560px) {
   #windows-404 #windows-404-body > .windows-404-text-container .windows-404-text {
     font-size: 1rem;
+    max-width: 15rem;
   }
 }
