@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { withRouter } from 'react-router-dom';
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 
@@ -7,7 +8,7 @@ import Quotes404 from '../../utils/quotes404.json';
 
 import './index.scss';
 
-export default (props) => {
+const Mac404 = (props) => {
   const [randomQuote, setRandomQuote] = useState();
   const { history } = props;
 
@@ -46,3 +47,5 @@ export default (props) => {
     </article>
   );
 };
+
+export default withRouter(Mac404);

@@ -5,12 +5,10 @@ import Random404Component from './components';
 
 import './index.scss';
 
-export default () => {
-  return (
-    <main id="404">
-      <Container>
-        <Random404Component />
-      </Container>
-    </main>
-  );
-};
+export default () => (
+  <main id="404">
+    <Container>
+      <Random404Component />
+    </Container>
+  </main>
+);

@@ -58,6 +58,7 @@ $body-icon-selector: '.svg-inline--fa.fa-times-circle.fa-w-16.fa-lg';
     > .windows-404-text-container {
       display: flex;
       margin: auto;
+      max-width: 90%;
 
       #{$body-icon-selector} {
         border-radius: 50rem;
