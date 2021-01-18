@@ -22,11 +22,12 @@ import Experiences from '../pages/experiences';
 import ProjectsRoutes from '../pages/projects/routes';
 import Skills from '../pages/skills';
 import Contact from '../pages/contact';
+import DependenciesList from '../pages/dependencies-list';
 import NotFound from '../pages/404';
 
 import './index.scss';
 
-const Routes = (props) => {
+const Routes = () => {
   const {
     interfaceState: {
       loading,
@@ -42,11 +43,9 @@ const Routes = (props) => {
     clearMessage,
   } = InterfaceCreators;
 
-  const { history = {} } = props;
+  const { location = {} } = window;
 
-  const { location = {} } = history;
-
-  const { pathname } = location;
+  const { pathname: url } = location;
 
   useEffect(() => {
     if (loading) {
@@ -55,8 +54,8 @@ const Routes = (props) => {
   }, []);
 
   useEffect(() => {
-    dispatch(saveAccess({ url: pathname }));
-  }, [pathname]);
+    dispatch(saveAccess({ url }));
+  }, [url]);
 
   const randomLoader = Math.random();
 
@@ -128,6 +127,7 @@ const Routes = (props) => {
         <Route exact path="/projects" component={ProjectsRoutes} />
         <Route exact path="/skills" component={Skills} />
         <Route exact path="/contact" component={Contact} />
+        <Route exact path="/dependencies-list" component={DependenciesList} />
         <Route path="/" component={NotFound} />
       </Switch>
     </Router>

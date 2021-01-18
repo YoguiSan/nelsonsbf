@@ -41,32 +41,35 @@ export function* saveAccess({ url }) {
     saveAccessFail,
   } = Creators;
 
-  yield put(toggleLoadingCreator({ loading: true }));
+  if (url) {
+    yield put(toggleLoadingCreator({ loading: true }));
+    try {
+      const accessData = {
+        url,
+      };
 
-  try {
-    const accessData = {
-      url,
-    };
-    const { status, data } = yield call(api.save, accessData);
-    if (
-      status === 200
-      || status === 201
-      || status === 204
-    ) {
-      yield put(saveAccessSuccess());
-    } else {
-      yield put(saveAccessFail({ status, data }));
+      const { status, data } = yield call(api.save, accessData);
+      if (
+        status === 200
+        || status === 201
+        || status === 204
+      ) {
+        yield put(saveAccessSuccess());
+      } else {
+        yield put(saveAccessFail({ status, data }));
+      }
+    } catch (e) {
+      console.log(e);
+      yield put(saveAccessFail({ status: e, data: e.message }));
+      yield put(showMessage({
+        messageType: 'error',
+        text: 'Falha ao salvar dados de acesso',
+      }));
+    } finally {
+      yield put(toggleLoadingCreator({ loading: false }));
     }
-  } catch (e) {
-    console.log(e);
-    yield put(saveAccessFail({ status: e, data: e.message }));
-    yield put(showMessage({
-      messageType: 'error',
-      text: 'Falha ao salvar dados de acesso',
-    }));
-  } finally {
-    yield put(toggleLoadingCreator({ loading: false }));
   }
+
 }
 
 export function* getAccesses() {

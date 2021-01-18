@@ -39,6 +39,7 @@ const TopMenu = (props) => {
               <NavDropdown.Item href="/projects/music">Música</NavDropdown.Item>
             </NavDropdown>
             <Nav.Link href="/contact">Contato</Nav.Link>
+            <Nav.Link href="/dependencies-list">Dependências utilizadas</Nav.Link>
           </Nav>
           <OptionsPanel />
         </Navbar.Collapse>
