@@ -42,25 +42,10 @@ const OptionsPanel = (props) => {
       <NavDropdown.Item>
         <button
           type="button"
-          className={`theme-selector ${theme === 'wood'
-            ? 'active'
-            : null
-          }`}
-          onClick={() => changeTheme('wood')}
+          disabled
+          onClick={() => null}
         >
-          Madeira
-        </button>
-      </NavDropdown.Item>
-      <NavDropdown.Item>
-        <button
-          type="button"
-          className={`theme-selector ${theme === 'bricks'
-            ? 'active'
-            : null
-          }`}
-          onClick={() => changeTheme('bricks')}
-        >
-          Tijolos
+          Por enquanto é só isso
         </button>
       </NavDropdown.Item>
     </NavDropdown>

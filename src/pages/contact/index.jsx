@@ -30,11 +30,9 @@ const Contact = () => {
 
   const { send, setParameter, clearAllParameters } = ContactCreators;
 
-  // const { contactState: contact } = useSelector(state => state);
-
   const dispatch = useDispatch();
 
-  function toggle(form) {
+  const toggle = (form) => {
     let result;
     switch (form) {
       case 'Email':
@@ -47,7 +45,7 @@ const Contact = () => {
         break;
     }
     return result;
-  }
+  };
 
   return (
     <main id="contact">
@@ -58,7 +56,7 @@ const Contact = () => {
         >
           <Card.Img src={LogoTelegram} />
           <Card.Title>
-            (11) 97752-7574
+            Enviar mensagem
           </Card.Title>
         </Card>
 
@@ -88,7 +86,8 @@ const Contact = () => {
           <form action="#">
             <label
               id="label-email"
-              htmlFor="email">
+              htmlFor="email"
+            >
               <span>Seu e-mail</span>
               <input
                 type="email"
@@ -102,7 +101,8 @@ const Contact = () => {
 
             <label
               id="label-email-message"
-              htmlFor="email-message">
+              htmlFor="email-message"
+            >
               <span>Sua mensagem</span>
               <textarea
                 id="email-message"
@@ -152,7 +152,8 @@ const Contact = () => {
 
             <label
               id="label-telegram-message"
-              htmlFor="telegram-message">
+              htmlFor="telegram-message"
+            >
               <span>Sua mensagem</span>
               <textarea
                 id="telegram-message"

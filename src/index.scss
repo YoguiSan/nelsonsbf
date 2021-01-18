@@ -1,9 +1,3 @@
-$wood-dark: #56342A;
-$wood-light: #D7BA89;
-$bricks-red: #CB4154;
-$texture-wood: url('./assets/img/patterns/wood-pattern.png');
-$texture-bricks: url('./assets/img/patterns/brick-wall.png');
-
 main {
   margin-bottom: 4rem;
   margin-top: 4rem;
@@ -35,14 +29,4 @@ main {
     }
   }
 
-}
-
-.wood {
-  background: $texture-wood $wood-dark;
-  background-blend-mode: overlay;
-}
-
-.bricks {
-  background: $texture-bricks $bricks-red;
-  background-blend-mode: screen;
 }

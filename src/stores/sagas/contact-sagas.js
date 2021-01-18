@@ -61,6 +61,10 @@ function* send({ target }) {
         case 201:
         case 204:
           yield put(sendSuccess({ data }));
+          yield put(showMessage({
+            messageType: 'success',
+            text: 'Mensagem enviada',
+          }));
           break;
         default:
           yield put(sendError({ status, data }));
