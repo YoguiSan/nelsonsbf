@@ -8,53 +8,57 @@ import {
 
 const technologiesList = require('./technologies-list.json');
 
-const technologies = [];
+export default () => {
+  const technologies = [];
 
-for (let i = 0; i < Object.keys(technologiesList).length; i += 1) {
-  technologies[i] = (
-    <Col
-      md={Math.floor(12 / (Object.keys(technologiesList).length))}
-    >
-      <Card>
-        <Card.Img
-          alt={technologiesList[i].name}
-          src={
-            require(`../../assets/img/${
-              technologiesList[i].logoUrl
-                ? `${technologiesList[i].logoUrl}`
-                : 'no-image.ashx'
-            }`)
+technologiesList.map(tech => technologies.push(
+  <Col
+    md={Math.floor(12 / (Object.keys(technologiesList).length))}
+  >
+    <Card>
+      <Card.Img
+        alt={tech.name}
+        src={
+          require(`../../assets/img/${
+            tech.logoUrl
+              ? `${tech.logoUrl}`
+              : 'no-image.ashx'
+          }`)
+        }
+        onClick={() => {
+          if (tech.url) {
+            window.location = tech.url;
           }
-        />
+        }}
+      />
+        {/*
+      <Card.Body>
+        <Card.Title>
+          {technologiesList[i].name}
+        </Card.Title>
+        
+        <Card.Text>
+          <ul>
+            <li>
+              <b>
+                Versão
+              </b>
+              {': '}
+              {technologiesList[i].version || 'Não informada'}
+            </li>
+          </ul>
+        </Card.Text>
+      </Card.Body>
+        */}
+    </Card>
+  </Col>,
+));
 
-          {/*
-        <Card.Body>
-          <Card.Title>
-            {technologiesList[i].name}
-          </Card.Title>
-          
-          <Card.Text>
-            <ul>
-              <li>
-                <b>
-                  Versão
-                </b>
-                {': '}
-                {technologiesList[i].version || 'Não informada'}
-              </li>
-            </ul>
-          </Card.Text>
-        </Card.Body>
-          */}
-      </Card>
-    </Col>
+  return (
+    <Container>
+      <Row className="justify-content-between">
+        {technologies}
+      </Row>
+    </Container>
   );
-}
-
-export default () => (
-  <Container>
-    <Row className="justify-content-between">
-      {technologies}
-    </Row>
-  </Container>
-);
+};

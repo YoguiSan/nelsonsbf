@@ -3,36 +3,43 @@
     "name": "React.js",
     "logoUrl": "React.js_logo-512.png",
     "externalLogo": false,
-    "version": null
+    "version": null,
+    "url": "https://reactjs.org/"
   }, {
     "name": "Redux",
     "logoUrl": "redux-283024.png",
     "externalLogo": false,
-    "version": null
+    "version": null,
+    "url": "https://redux.js.org/"
   }, {
     "name": "Redux Saga",
     "logoUrl": "redux-saga.svg",
     "externalLogo": false,
-    "version": null
+    "version": null,
+    "url": "https://redux-saga.js.org/"
   }, {
     "name": "Bootstrap",
     "logoUrl": "bootstrap-logo.png",
     "externalLogo": false,
-    "version": null
+    "version": null,
+    "url": "https://react-bootstrap.github.io/"
   }, {
     "name": "Node.js",
     "logoUrl": "node-logo.png",
     "externalLogo": false,
-    "version": null
+    "version": null,
+    "url": "https://nodejs.org/en/"
   }, {
     "name": "Spring",
     "logoUrl": "spring-logo.png",
     "externalLogo": false,
-    "version": null
+    "version": null,
+    "url": "https://spring.io/"
   }, {
     "name": "Python",
     "logoUrl": "python-logo.png",
     "externalLogo": false,
-    "version": null
+    "version": null,
+    "url": "https://flask.palletsprojects.com/en/1.1.x/"
   }
 ]
