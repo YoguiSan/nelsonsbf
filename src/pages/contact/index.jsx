@@ -6,6 +6,7 @@ import {
   Modal,
 } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
+import { useForm } from 'react-hook-form';
 
 import LogoTelegram from '../../assets/img/Telegram_logo.svg';
 import LogoEmail from '../../assets/img/email.svg';
@@ -18,6 +19,7 @@ import AllPropTypes from '../../utils/propTypes';
 import './index.scss';
 
 const Contact = () => {
+  const { register, errors, handleSubmit } = useForm();
   const [
     showTelegramForm,
     setShowTelegramForm,
@@ -46,6 +48,9 @@ const Contact = () => {
     }
     return result;
   };
+
+  const onSubmitEmail = () => dispatch(send({ target: 'email' }));
+  const onSubmitTelegram = () => dispatch(send({ target: 'telegram' }));
 
   return (
     <main id="contact">
@@ -83,20 +88,30 @@ const Contact = () => {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <form action="#">
+          <form action="#" onSubmit={handleSubmit(onSubmitEmail)}>
             <label
               id="label-email"
               htmlFor="email"
             >
-              <span>Seu e-mail</span>
+              <span>
+                Seu e-mail
+              </span>
               <input
+                ref={register({
+                  required: true,
+                  minLength: 5,
+                  maxLength: 256,
+                })}
+                className={errors?.email && 'error'}
                 type="email"
+                name="email"
                 id="email"
                 onChange={event => dispatch(setParameter({
                   parameter: 'email',
                   value: event.target.value,
                 }))}
               />
+              {errors?.email && <p className="error-message">Este campo é obrigatório</p>}
             </label>
 
             <label
@@ -105,16 +120,24 @@ const Contact = () => {
             >
               <span>Sua mensagem</span>
               <textarea
+                ref={register({
+                  required: true,
+                  minLength: 3,
+                  maxLength: 256,
+                })}
+                className={errors?.emailMessage && 'error'}
+                name="emailMessage"
                 id="email-message"
                 onChange={event => dispatch(setParameter({
                   parameter: 'message',
                   value: event.target.value,
                 }))}
               />
+              {errors?.emailMessage && <p className="error-message">Este campo é obrigatório</p>}
             </label>
 
             <div className="d-flex justify-content-around">
-              <Button variant="primary" onClick={() => dispatch(send({ target: 'email' }))}>
+              <Button variant="primary" type="submit">
                 Enviar
               </Button>
               <Button variant="danger" onClick={() => toggle('Email')}>
@@ -137,17 +160,25 @@ const Contact = () => {
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <form action="#">
+          <form action="#" onSubmit={handleSubmit(onSubmitTelegram)}>
             <label
               id="label-phone"
               htmlFor="phone"
             >
               <span>Seu número</span>
               <input
+                ref={register({
+                  required: true,
+                  minLength: 11,
+                  maxLength: 11,
+                })}
+                className={errors?.phone && 'error'}
                 type="number"
+                name="phone"
                 id="phone"
                 onChange={event => dispatch(setParameter({ parameter: 'phone', value: event.target.value }))}
               />
+              {errors?.phone && <p className="error-message">Este campo é obrigatório</p>}
             </label>
 
             <label
@@ -156,13 +187,21 @@ const Contact = () => {
             >
               <span>Sua mensagem</span>
               <textarea
+                ref={register({
+                  required: true,
+                  minLength: 3,
+                  maxLength: 256,
+                })}
+                className={errors?.telegramMessage && 'error'}
+                name="telegramMessage"
                 id="telegram-message"
                 onChange={event => dispatch(setParameter({ parameter: 'message', value: event.target.value }))}
               />
+              {errors?.telegramMessage && <p className="error-message">Este campo é obrigatório</p>}
             </label>
 
             <div className="d-flex justify-content-around">
-              <Button variant="primary" onClick={() => dispatch(send({ target: 'telegram' }))}>
+              <Button variant="primary" type="submit">
                 Enviar
               </Button>
               <Button variant="danger" onClick={() => toggle('Telegram')}>
