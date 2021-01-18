@@ -3,6 +3,8 @@ $gray-header: #d3d3d3;
 $gray-header-light: #f6f3f6;
 $gray-body: #ececec;
 $red-button-close: #fc635c;
+$blue-button: #1270ff;
+$blue-button-lighter: #6ba4fc;
 
 $body-icon-selector: '.svg-inline--fa.fa-exclamation-triangle.fa-w-18.fa-lg';
 
@@ -67,6 +69,22 @@ $body-icon-selector: '.svg-inline--fa.fa-exclamation-triangle.fa-w-18.fa-lg';
         font-weight: bold;
         font-size: 1rem;
         height: fit-content;
+      }
+
+      #mac-404-ok-button {
+        background: linear-gradient($blue-button-lighter, $blue-button);
+        border: none;
+        border-radius: .3rem;
+        bottom: 2rem;
+        color: white;
+        display: block;
+        position: absolute;
+        right: 2rem;
+        width: 7rem;
+
+        &.wide {
+          width: 10rem;
+        }
       }
     }
   }

@@ -5,14 +5,17 @@ import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 
 import { getRandomElement } from '../../../../utils/arrays';
 import Quotes404 from '../../utils/quotes404.json';
+import Quotes404Button from '../../utils/quotes404Button.json';
 
 import './index.scss';
 
 const Mac404 = (props) => {
   const [randomQuote, setRandomQuote] = useState();
+  const [randomButtonQuote, setRandomButtonQuote] = useState();
   const { history } = props;
 
   useState(() => (setRandomQuote(getRandomElement(Quotes404))), []);
+  useState(() => (setRandomButtonQuote(getRandomElement(Quotes404Button))), []);
 
   return (
     <article id="mac-404">
@@ -30,7 +33,13 @@ const Mac404 = (props) => {
           type="button"
           className="mac-404-header-button-deactivated"
         />
-        <p id="mac-404-header-title">Página não encontrada</p>
+        <p id="mac-404-header-title">
+          {
+            randomQuote === 'Ok.'
+              ? randomQuote
+              : 'Página não encontrada'
+          }
+        </p>
       </section>
       <section id="mac-404-body">
         <div className="mac-404-text-container">
@@ -42,6 +51,16 @@ const Mac404 = (props) => {
           <span className="mac-404-text">
             {randomQuote}
           </span>
+          <button
+            type="button"
+            id="mac-404-ok-button"
+            onClick={() => history.push('/')}
+            className={randomButtonQuote?.length > 10 && 'wide'}
+          >
+            {
+              randomQuote === 'Ok.' ? 'Ok' : randomButtonQuote
+            }
+          </button>
         </div>
       </section>
     </article>

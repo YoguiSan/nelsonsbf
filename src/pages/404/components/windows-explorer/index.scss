@@ -55,8 +55,19 @@ $body-icon-selector: '.svg-inline--fa.fa-times-circle.fa-w-16.fa-lg';
     vertical-align: middle;
     width: 100%;
 
+    &.tall {
+      min-height: fit-content;
+      padding-bottom: 1rem;
+      padding-top: 1rem;
+
+      > .windows-404-text-container > .windows-404-text {
+        font-size: 1.3rem;
+      }
+    }
+
     > .windows-404-text-container {
       display: flex;
+      flex-wrap: wrap;
       margin: auto;
       max-width: 90%;
 
@@ -73,6 +84,18 @@ $body-icon-selector: '.svg-inline--fa.fa-times-circle.fa-w-16.fa-lg';
         font-size: 2rem;
         height: fit-content;
         margin: auto;
+      }
+
+      #windows-404-ok-button {
+        background: $body-background;
+        margin: auto;
+        margin-top: 2rem;
+        max-width: 7rem;
+        width: 100%;
+
+        &.wide {
+          min-width: fit-content;
+        }
       }
     }
   }
