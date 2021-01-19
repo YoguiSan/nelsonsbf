@@ -69,7 +69,6 @@ export function* saveAccess({ url }) {
       yield put(toggleLoadingCreator({ loading: false }));
     }
   }
-
 }
 
 export function* getAccesses() {

@@ -51,7 +51,7 @@ const Routes = () => {
     if (loading) {
       dispatch(toggleLoading({ loading: false }));
     }
-  }, []);
+  }, [loading]);
 
   useEffect(() => {
     dispatch(saveAccess({ url }));
