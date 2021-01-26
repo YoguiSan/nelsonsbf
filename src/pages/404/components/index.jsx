@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { obterElementoAleatorioArray as getRandomElement } from 'formatadores';
 
 import Windows404 from './windows-explorer';
 import Mac404 from './mac';
 import Detour404 from './detour';
 
-import { getRandomElement } from '../../../utils/arrays';
 
 const All404Components = [
   <Windows404 />,

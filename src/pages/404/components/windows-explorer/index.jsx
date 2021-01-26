@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { withRouter } from 'react-router-dom';
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { faTimesCircle } from '@fortawesome/free-solid-svg-icons';
+import { obterElementoAleatorioArray as getRandomElement } from 'formatadores';
 
-import { getRandomElement } from '../../../../utils/arrays';
 import Quotes404 from '../../utils/quotes404.json';
 import Quotes404Button from '../../utils/quotes404Button.json';
 

@@ -9,6 +9,7 @@
     "@fortawesome/react-fontawesome": "^0.1.14",
     "axios": "^0.21.1",
     "bootstrap": "^4.5.0",
+    "formatadores": "0.0.3",
     "mutationobserver-shim": "^0.3.5",
     "node-sass": "^4.14.1",
     "prop-types": "^15.7.2",
@@ -36,6 +37,8 @@
     "lint-fix": "node node_modules\\eslint\\bin\\eslint.js .\\src\\ --fix",
     "commit": "git pull && git add . && git commit && git push",
     "push": "npm run commit",
+    "merge-master": "git checkout master && git pull && git merge develop && git push && git checkout develop",
+    "push-merge-master": "npm run push && npm run merge-master",
     "update-browserslist": "npx browserslist@latest --update-db",
     "update-caniuse": "npm run update-browserslist"
   },
