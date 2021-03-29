@@ -17,6 +17,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Creators } from '../../stores/ducks/interface';
 
+import './index.scss';
+
 const CarouselCardDisplay = ({
   list,
   target,
@@ -32,6 +34,7 @@ const CarouselCardDisplay = ({
     name,
     description,
     period,
+    url,
   }) => {
     if (!logo) {
       logo = require('../../assets/img/no-image.ashx');
@@ -41,13 +44,20 @@ const CarouselCardDisplay = ({
         <Carousel.Item className="w-100">
           <img
             className="d-block w-100"
-            alt=""
+            alt={name}
             src={logo}
           />
           <Carousel.Caption
             className="text-light"
           >
-            <h3>{name}</h3>
+            <h3>
+              {url
+                ? (
+                  <a href={url}>{name}</a>
+                )
+                : name
+            }
+            </h3>
             {period && (
               <p>
                 {period}
@@ -76,7 +86,12 @@ const CarouselCardDisplay = ({
           <Card.Img src={logo} />
           <Card.Body>
             <Card.Title>
-              {name}
+              {url
+                ? (
+                  <a href={url}>{name}</a>
+                )
+                : name
+              }
             </Card.Title>
             <Card.Subtitle>
               {period}
@@ -92,7 +107,7 @@ const CarouselCardDisplay = ({
   });
 
   return (
-    <Container>
+    <Container className="carousel-card-container">
       <Row>
         <Col className="d-flex justify-content-center">
           <Button
