@@ -124,7 +124,7 @@ const Routes = () => {
       <Switch>
         <Route exact path="/" component={Main} />
         <Route exact path="/experiences" component={Experiences} />
-        <Route exact path="/projects" component={ProjectsRoutes} />
+        <Route path="/projects" component={ProjectsRoutes} />
         <Route exact path="/skills" component={Skills} />
         <Route exact path="/contact" component={Contact} />
         <Route exact path="/dependencies-list" component={DependenciesList} />

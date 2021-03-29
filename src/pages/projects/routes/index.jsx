@@ -4,13 +4,13 @@ import {
   Route,
 } from 'react-router-dom';
 
-import Web from '../web/web.jsx';
+import Web from '../web';
+import NotFound from '../../404';
 
 const Routes = () => (
   <Switch>
-    <Route path="/projects" component={null} />
     <Route exact path="/projects/web" component={Web} />
-    <Route exact path="/projects/music" component={null} />
+    <Route path="/" component={NotFound} />
   </Switch>
 );
 
