@@ -11,32 +11,32 @@ const technologiesList = require('./technologies-list.json');
 export default () => {
   const technologies = [];
 
-technologiesList.map(tech => technologies.push(
-  <Col
-    md={Math.floor(12 / (Object.keys(technologiesList).length))}
-  >
-    <Card>
-      <Card.Img
-        alt={tech.name}
-        src={
-          require(`../../assets/img/${
-            tech.logoUrl
-              ? `${tech.logoUrl}`
-              : 'no-image.ashx'
-          }`)
-        }
-        onClick={() => {
-          if (tech.url) {
-            window.location = tech.url;
+  technologiesList.map(tech => technologies.push(
+    <Col
+      md={Math.floor(12 / (Object.keys(technologiesList).length))}
+    >
+      <Card>
+        <Card.Img
+          alt={tech.name}
+          src={
+            require(`../../assets/img/${
+              tech.logoUrl
+                ? `${tech.logoUrl}`
+                : 'no-image.jpg'
+            }`)
           }
-        }}
-      />
+          onClick={() => {
+            if (tech.url) {
+              window.location = tech.url;
+            }
+          }}
+        />
         {/*
       <Card.Body>
         <Card.Title>
           {technologiesList[i].name}
         </Card.Title>
-        
+
         <Card.Text>
           <ul>
             <li>
@@ -50,9 +50,9 @@ technologiesList.map(tech => technologies.push(
         </Card.Text>
       </Card.Body>
         */}
-    </Card>
-  </Col>,
-));
+      </Card>
+    </Col>,
+  ));
 
   return (
     <Container>

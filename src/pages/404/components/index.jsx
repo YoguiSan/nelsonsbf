@@ -12,10 +12,12 @@ const All404Components = [
   <Detour404 />,
 ];
 
-export default () => {
+const Random404 = () => {
   const [RenderedComponent, setRenderedComponent] = useState(null);
 
   useEffect(() => setRenderedComponent(getRandomElement(All404Components)), []);
 
   return RenderedComponent;
 };
+
+export default Random404;

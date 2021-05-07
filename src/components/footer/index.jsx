@@ -1,29 +1,30 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 
-import TechnologiesList from '../technologies-list/technologies-list.jsx';
+import Container from './Container';
 
-import './index.scss';
+import TechnologiesList from '../technologies-list/technologies-list';
 
-import { connect } from 'react-redux';
+// import './index.scss';
 
-const Footer = (props) => {
+const Footer = () => {
   const {
-    interface: {
-      selectedDisplay: {
-        theme,
-      },
+    interface: interfaceState = {
+      selectedDisplay: {},
     },
-  } = props;
-  
+  } = useSelector(state => state);
+
+  const {
+    selectedDisplay: {
+      theme,
+    },
+  } = interfaceState;
+
   return (
-    <footer className={theme}>
+    <Container className={theme}>
       <TechnologiesList />
-    </footer>
+    </Container>
   );
-}
+};
 
-const mapStateToProps = state => ({
-  interface: state.interfaceState,
-});
-
-export default connect(mapStateToProps)(Footer);
+export default Footer;

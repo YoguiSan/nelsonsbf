@@ -88,9 +88,14 @@ $body-icon-selector: '.svg-inline--fa.fa-times-circle.fa-w-16.fa-lg';
 
       #windows-404-ok-button {
         background: $body-background;
+        border: solid 1px black;
+        border-radius: .2rem;
+        color: black;
         margin: auto;
         margin-top: 2rem;
         max-width: 7rem;
+        padding: .2rem .5rem;
+        text-align: center;
         width: 100%;
 
         &.wide {

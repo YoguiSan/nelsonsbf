@@ -1,5 +1,6 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+// import { NavLink } from 'react-router-dom';
+import { Link } from '@reach/router';
 import {
   Container,
   Col,
@@ -27,7 +28,7 @@ const Main = () => (
         </Col>
 
         <Col xs="12" md="4" lg="4">
-          <NavLink
+          <Link
             to="/experiences"
           >
             <figure>
@@ -37,9 +38,9 @@ const Main = () => (
               />
               <figcaption>Experiências profissionais</figcaption>
             </figure>
-          </NavLink>
+          </Link>
 
-          <NavLink
+          <Link
             to="/skills"
           >
             <figure>
@@ -49,7 +50,7 @@ const Main = () => (
               />
               <figcaption>Habilidades e competências</figcaption>
             </figure>
-          </NavLink>
+          </Link>
         </Col>
       </Row>
     </Container>

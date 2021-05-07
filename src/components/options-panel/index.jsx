@@ -1,25 +1,26 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import {
   NavDropdown,
 } from 'react-bootstrap';
-import { bindActionCreators } from 'redux';
-
-import { Creators as interfaceActions } from '../../stores/ducks/interface';
+import { useSelector } from 'react-redux';
 
 import AllPropTypes from '../../utils/propTypes';
 
 import './index.scss';
 
-const OptionsPanel = (props) => {
+const OptionsPanel = () => {
   const {
-    interface: {
-      selectedDisplay: {
-        theme,
-      },
+    interface: interfaceState = {
+      selectedDisplay: {},
     },
     changeTheme,
-  } = props;
+  } = useSelector(state => state);
+
+  const {
+    selectedDisplay: {
+      theme,
+    },
+  } = interfaceState;
 
   return (
     <NavDropdown
@@ -54,12 +55,4 @@ const OptionsPanel = (props) => {
 
 OptionsPanel.propTypes = AllPropTypes;
 
-const mapStateToProps = state => ({
-  interface: state.interfaceState,
-});
-
-const mapDispatchToProps = dispatch => bindActionCreators({
-  ...interfaceActions,
-}, dispatch);
-
-export default connect(mapStateToProps, mapDispatchToProps)(OptionsPanel);
+export default OptionsPanel;

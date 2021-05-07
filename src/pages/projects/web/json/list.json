@@ -7,5 +7,9 @@
     "name": "Me dê um desafio",
     "description": "",
     "url": "https://me-de-um-desafio.surge.sh"
+  }, {
+    "name": "Formatadores",
+    "description": "",
+    "url": "https://www.npmjs.com/package/formatadores"
   }
 ]

@@ -6,8 +6,6 @@ import { ErrorBoundary } from 'react-error-boundary';
 
 import Store, { persistor } from './stores';
 
-// import { saveAccess } from './stores/actions/interface-actions';
-
 import Routes from './router';
 import TopMenu from './components/top-menu';
 import Footer from './components/footer';

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { withRouter } from 'react-router-dom';
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { faTimesCircle } from '@fortawesome/free-solid-svg-icons';
 import { obterElementoAleatorioArray as getRandomElement } from 'formatadores';
@@ -27,13 +26,12 @@ const Windows404 = (props) => {
               : 'Página não encontrada'
           }
         </p>
-        <button
-          type="button"
+        <a
           id="windows-404-header-close"
-          onClick={() => history.push('/')}
+          href="/"
         >
           X
-        </button>
+        </a>
       </section>
       <section
         id="windows-404-body"
@@ -48,11 +46,10 @@ const Windows404 = (props) => {
           <span className="windows-404-text">
             {randomQuote}
           </span>
-          <button
-            type="button"
+          <a
             id="windows-404-ok-button"
             className={randomButtonQuote?.length > 10 && 'wide'}
-            onClick={() => history.push('/')}
+            href="/"
           >
             {
               randomQuote === 'Ok.'
@@ -61,11 +58,11 @@ const Windows404 = (props) => {
                 )
                 : randomButtonQuote
             }
-          </button>
+          </a>
         </div>
       </section>
     </article>
   );
 };
 
-export default withRouter(Windows404);
+export default Windows404;

@@ -37,7 +37,7 @@ const CarouselCardDisplay = ({
     url,
   }) => {
     if (!logo) {
-      logo = require('../../assets/img/no-image.ashx');
+      logo = require('../../assets/img/no-image.jpg');
     }
     if (selectedDisplay[target] === 'carousel') {
       display.push(

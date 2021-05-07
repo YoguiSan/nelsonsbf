@@ -24,6 +24,10 @@
         "react",
         "sonarjs"
     ],
+    "ignorePatterns": [
+        "**/*OLD.js",
+        "**/*OLD/**"
+    ],
     "rules": {
         "linebreak-style": 0
     }

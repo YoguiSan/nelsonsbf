@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { withRouter } from 'react-router-dom';
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import { obterElementoAleatorioArray as getRandomElement } from 'formatadores';
 
 import Quotes404 from '../../utils/quotes404.json';
 import Quotes404Button from '../../utils/quotes404Button.json';
+import Container from './Container';
 
-import './index.scss';
+// import './index.scss';
 
 const Mac404 = (props) => {
   const [randomQuote, setRandomQuote] = useState();
@@ -18,7 +18,7 @@ const Mac404 = (props) => {
   useState(() => (setRandomButtonQuote(getRandomElement(Quotes404Button))), []);
 
   return (
-    <article id="mac-404">
+    <Container id="mac-404">
       <section id="mac-404-header">
         <button
           type="button"
@@ -51,20 +51,21 @@ const Mac404 = (props) => {
           <span className="mac-404-text">
             {randomQuote}
           </span>
-          <button
-            type="button"
+          <a
+            // type="button"
             id="mac-404-ok-button"
-            onClick={() => history.push('/')}
+            href="/"
+            // onClick={() => history.push('/')}
             className={randomButtonQuote?.length > 10 && 'wide'}
           >
             {
               randomQuote === 'Ok.' ? 'Ok' : randomButtonQuote
             }
-          </button>
+          </a>
         </div>
       </section>
-    </article>
+    </Container>
   );
 };
 
-export default withRouter(Mac404);
+export default Mac404;

@@ -17,8 +17,8 @@ const Experiences = () => {
     } else {
       logo = require(`../../assets/img/${
         experiencesList[i].logoUrl
-        ? `company-logos/${experiencesList[i].logoUrl}`
-        : 'no-image.ashx'
+          ? `company-logos/${experiencesList[i].logoUrl}`
+          : 'no-image.jpg'
       }`);
     }
     const period = `${

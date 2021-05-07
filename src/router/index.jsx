@@ -1,9 +1,5 @@
 import React, { useEffect } from 'react';
-import {
-  BrowserRouter as Router,
-  Switch,
-  Route,
-} from 'react-router-dom';
+import { Router } from '@reach/router';
 import { useDispatch, useSelector } from 'react-redux';
 // import PropTypes from 'prop-types';
 import { Spinner, Modal, Toast } from 'react-bootstrap';
@@ -19,11 +15,11 @@ import { Creators as InterfaceCreators } from '../stores/ducks/interface';
 
 import Main from '../pages/main';
 import Experiences from '../pages/experiences';
-import ProjectsRoutes from '../pages/projects/routes';
+// import ProjectsRoutes from '../pages/projects/routes';
 import Skills from '../pages/skills';
 import Contact from '../pages/contact';
 import DependenciesList from '../pages/dependencies-list';
-import NotFound from '../pages/404';
+// import NotFound from '../pages/404';
 
 import './index.scss';
 
@@ -64,7 +60,7 @@ const Routes = () => {
   const showToast = text && timeout;
 
   return (
-    <Router>
+    <>
       <Modal
         id="modal-loading"
         size="lg"
@@ -121,16 +117,16 @@ const Routes = () => {
           {text}
         </Toast.Body>
       </Toast>
-      <Switch>
-        <Route exact path="/" component={Main} />
-        <Route exact path="/experiences" component={Experiences} />
-        <Route path="/projects" component={ProjectsRoutes} />
-        <Route exact path="/skills" component={Skills} />
-        <Route exact path="/contact" component={Contact} />
-        <Route exact path="/dependencies-list" component={DependenciesList} />
-        <Route path="/" component={NotFound} />
-      </Switch>
-    </Router>
+      <Router basepath="/">
+        <Main path="/" />
+        <Skills path="/skills" />
+        <Experiences path="/experiences" />
+        {/* <ProjectsRoutes path="/projects" /> */}
+        <Contact path="/contact" />
+        <DependenciesList path="/dependencies-list" />
+        {/* <NotFound /> */}
+      </Router>
+    </>
   );
 };
 
