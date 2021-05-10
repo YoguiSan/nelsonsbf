@@ -2,7 +2,10 @@ import { element as reactElement } from 'prop-types';
 import React from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
+
 import createStore, { runPersistor } from './src/stores';
+
+import GlobalStyle from './GlobalStyles';
 
 const Wrapper = ({ element }) => {
   const isBrowser = typeof window !== 'undefined';
@@ -17,6 +20,7 @@ const Wrapper = ({ element }) => {
 
   return (
     <>
+      <GlobalStyle />
       {
         Store && Persistor
           ? (

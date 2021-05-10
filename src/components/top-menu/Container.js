@@ -18,6 +18,9 @@ z-index: 100;
     text-shadow: 1px 0 0 white, -1px 0 0 white, 0 1px 0 white, 0 -1px 0 white, 1px 1px white, -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white;
     transition: all .2s;
   }
+  a.nav-link, a.nav-link * {
+    opacity: 1;
+  }
 }
 
 &::after {
@@ -30,12 +33,9 @@ z-index: 100;
   width: 100%;
 }
 
-.ui.menu a {
-  padding: 1rem;
-  text-decoration: none;
-  a {
-    color: white;
-  }
+a.nav-link, a.nav-link * {
+  color: black;
+  opacity: .4;
 }
 
 .navbar-light .navbar-nav .nav-link {
