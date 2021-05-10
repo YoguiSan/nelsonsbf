@@ -1,3 +1,6 @@
+import styles from 'styled-components';
+
+export default styles.main`
 .container > .row:first-child {
   margin-bottom: 1rem;
   > .d-flex button {
@@ -39,3 +42,5 @@
     min-height: 20rem;
   }
 }
+
+`;

@@ -15,8 +15,8 @@
 exports.ssrComponents = {
   "component---cache-dev-404-page-js": preferDefault(__webpack_require__(/*! ./.cache/dev-404-page.js */ "./.cache/dev-404-page.js")),
   "component---src-pages-dependencies-list-index-jsx": preferDefault(__webpack_require__(/*! ./src/pages/dependencies-list/index.jsx */ "./src/pages/dependencies-list/index.jsx")),
-  "component---src-pages-index-jsx": preferDefault(__webpack_require__(/*! ./src/pages/index.jsx */ "./src/pages/index.jsx")),
-  "component---src-pages-skills-index-jsx": preferDefault(__webpack_require__(/*! ./src/pages/skills/index.jsx */ "./src/pages/skills/index.jsx"))
+  "component---src-pages-experiences-index-jsx": preferDefault(__webpack_require__(/*! ./src/pages/experiences/index.jsx */ "./src/pages/experiences/index.jsx")),
+  "component---src-pages-index-jsx": preferDefault(__webpack_require__(/*! ./src/pages/index.jsx */ "./src/pages/index.jsx"))
   }
 
 
@@ -25773,11 +25773,6 @@ exports.default = void 0;
 var _styledComponents = _interopRequireDefault(__webpack_require__(/*! styled-components */ "./node_modules/styled-components/dist/styled-components.esm.js"));
 
 const gray = '#9d9d9d';
-/*
-const woodDark = '#56342a';
-const woodLight = '#d7ba89';
-const bricksRed = '#cb4154';
-*/
 
 var _default = _styledComponents.default.header`
 background: linear-gradient(transparent, rgba(200, 200, 200, .3));
@@ -25810,11 +25805,13 @@ z-index: 100;
 .ui.menu a {
   padding: 1rem;
   text-decoration: none;
+  a {
+    color: white;
+  }
 }
 
 .navbar-light .navbar-nav .nav-link {
   color: white;
-  // text-shadow: 2px 0 0 black, -2px 0 0 black, 0 2px 0 black, 0 -2px 0 black, 1px 1px black, -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black;
   text-shadow: 1px 0 0 ${gray}, -1px 0 0 ${gray}, 0 1px 0 ${gray}, 0 -1px 0 ${gray}, 1px 1px ${gray}, -1px -1px 0 ${gray}, 1px -1px 0 ${gray}, -1px 1px 0 ${gray};
   transition: all .2s;
   &:hover {
@@ -26327,6 +26324,73 @@ exports.default = _default;
 
 /***/ }),
 
+/***/ "./src/pages/experiences/Container.js":
+/*!********************************************!*\
+  !*** ./src/pages/experiences/Container.js ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "./node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.default = void 0;
+
+var _styledComponents = _interopRequireDefault(__webpack_require__(/*! styled-components */ "./node_modules/styled-components/dist/styled-components.esm.js"));
+
+var _default = _styledComponents.default.main`
+.container > .row:first-child {
+  margin-bottom: 1rem;
+  > .d-flex button {
+    margin: .2rem;
+  }
+}
+
+.carousel-item .carousel-caption {
+  background: linear-gradient(transparent, #007bff);
+
+  h3 {
+    text-shadow: 1px 1px black;
+  }
+    
+  p {
+    font-weight: 600;
+  }
+}
+
+.card {
+  box-sizing: border-box;
+  padding: 1rem;
+}
+
+.accordion .card {
+  background-color: transparent;
+
+  button {
+    color: white;
+    text-decoration: none;
+  }
+}
+
+@media all and (max-width: 560px) {
+  .card {
+    margin-bottom: 1rem;
+  }
+  .carousel-fade .carousel-item {
+    min-height: 20rem;
+  }
+}
+
+`;
+
+exports.default = _default;
+
+/***/ }),
+
 /***/ "./src/pages/experiences/index.jsx":
 /*!*****************************************!*\
   !*** ./src/pages/experiences/index.jsx ***!
@@ -26347,37 +26411,37 @@ var _react = _interopRequireDefault(__webpack_require__(/*! react */ "react"));
 
 var _propTypes = _interopRequireDefault(__webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js"));
 
+var _Container = _interopRequireDefault(__webpack_require__(/*! ./Container */ "./src/pages/experiences/Container.js"));
+
 var _Layout = _interopRequireDefault(__webpack_require__(/*! ../../components/Layout */ "./src/components/Layout/index.jsx"));
 
 var _CarouselCardDisplay = _interopRequireDefault(__webpack_require__(/*! ../../components/CarouselCardDisplay */ "./src/components/CarouselCardDisplay/index.jsx"));
 
-__webpack_require__(/*! ./index.scss */ "./src/pages/experiences/index.scss");
-
-const experiencesList = __webpack_require__(/*! ./experiences.json */ "./src/pages/experiences/experiences.json");
+var _experiences = _interopRequireDefault(__webpack_require__(/*! ./experiences.json */ "./src/pages/experiences/experiences.json"));
 
 const Experiences = () => {
   let experiences = [];
 
-  for (let i = 0; i < experiencesList.length; i += 1) {
+  for (let i = 0; i < _experiences.default.length; i += 1) {
     let logo;
 
-    if (experiencesList[i].externalLogo) {
-      logo = experiencesList[i].logoUrl;
+    if (_experiences.default[i].externalLogo) {
+      logo = _experiences.default[i].logoUrl;
     } else {
-      logo = __webpack_require__("./src/assets/img sync recursive ^\\.\\/.*$")(`./${experiencesList[i].logoUrl ? `company-logos/${experiencesList[i].logoUrl}` : 'no-image.jpg'}`);
+      logo = __webpack_require__("./src/assets/img sync recursive ^\\.\\/.*$")(`./${_experiences.default[i].logoUrl ? `company-logos/${_experiences.default[i].logoUrl}` : 'no-image.jpg'}`);
     }
 
-    const period = `${experiencesList[i].startDate.replace('-', '/')} a ${experiencesList[i].endDate ? experiencesList[i].endDate.replace('-', '/') : 'atualmente'}`;
+    const period = `${_experiences.default[i].startDate.replace('-', '/')} a ${_experiences.default[i].endDate ? _experiences.default[i].endDate.replace('-', '/') : 'atualmente'}`;
     experiences[i] = {
-      name: experiencesList[i].companyName,
-      description: experiencesList[i].jobDescription,
+      name: _experiences.default[i].companyName,
+      description: _experiences.default[i].jobDescription,
       period,
       logo
     };
   }
 
   experiences = experiences.reverse();
-  return /*#__PURE__*/_react.default.createElement(_Layout.default, null, /*#__PURE__*/_react.default.createElement("main", {
+  return /*#__PURE__*/_react.default.createElement(_Layout.default, null, /*#__PURE__*/_react.default.createElement(_Container.default, {
     id: "experiences"
   }, /*#__PURE__*/_react.default.createElement(_CarouselCardDisplay.default, {
     list: experiences,
@@ -26438,6 +26502,47 @@ exports.default = _default;
 
 /***/ }),
 
+/***/ "./src/pages/main/Container.js":
+/*!*************************************!*\
+  !*** ./src/pages/main/Container.js ***!
+  \*************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ "./node_modules/@babel/runtime/helpers/interopRequireDefault.js");
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.default = void 0;
+
+var _styledComponents = _interopRequireDefault(__webpack_require__(/*! styled-components */ "./node_modules/styled-components/dist/styled-components.esm.js"));
+
+var _ReactJs_logo = _interopRequireDefault(__webpack_require__(/*! ../../assets/img/React.js_logo-512.png */ "./src/assets/img/React.js_logo-512.png"));
+
+var _default = _styledComponents.default.main`
+#profile-pic {
+  background: url(${_ReactJs_logo.default}) no-repeat;
+  background-size: 100%;
+  border-radius: 5rem;
+  position: relative;
+}
+
+#profile-pic img.top-pic {
+  transition: all 1s;
+
+  &:hover {
+    width: 110%;
+  }
+}
+`;
+
+exports.default = _default;
+
+/***/ }),
+
 /***/ "./src/pages/main/index.jsx":
 /*!**********************************!*\
   !*** ./src/pages/main/index.jsx ***!
@@ -26460,17 +26565,15 @@ var _gatsby = __webpack_require__(/*! gatsby */ "./.cache/gatsby-browser-entry.j
 
 var _reactBootstrap = __webpack_require__(/*! react-bootstrap */ "./node_modules/react-bootstrap/esm/index.js");
 
+var _Container = _interopRequireDefault(__webpack_require__(/*! ./Container */ "./src/pages/main/Container.js"));
+
 var _meSquared = _interopRequireDefault(__webpack_require__(/*! ../../assets/img/me-squared.jpg */ "./src/assets/img/me-squared.jpg"));
 
 var _manDeskJobDESKJOB = _interopRequireDefault(__webpack_require__(/*! ../../assets/img/man-desk-job-DESKJOB0917.jpg */ "./src/assets/img/man-desk-job-DESKJOB0917.jpg"));
 
 var _laptopGraphs = _interopRequireDefault(__webpack_require__(/*! ../../assets/img/laptop-graphs.jpg */ "./src/assets/img/laptop-graphs.jpg"));
 
-__webpack_require__(/*! ./index.scss */ "./src/pages/main/index.scss");
-
-// import { NavLink } from 'react-router-dom';
-// import ProfilePic from '../../assets/img/me.jpg';
-const Main = () => /*#__PURE__*/_react.default.createElement("main", null, /*#__PURE__*/_react.default.createElement(_reactBootstrap.Container, null, /*#__PURE__*/_react.default.createElement(_reactBootstrap.Row, null, /*#__PURE__*/_react.default.createElement(_reactBootstrap.Col, {
+const Main = () => /*#__PURE__*/_react.default.createElement(_Container.default, null, /*#__PURE__*/_react.default.createElement(_reactBootstrap.Container, null, /*#__PURE__*/_react.default.createElement(_reactBootstrap.Row, null, /*#__PURE__*/_react.default.createElement(_reactBootstrap.Col, {
   xs: "12",
   md: "8",
   lg: "8"
@@ -34935,26 +35038,6 @@ function plural(ms, msAbs, n, name) {
   var isPlural = msAbs >= n * 1.5;
   return Math.round(ms / n) + ' ' + name + (isPlural ? 's' : '');
 }
-
-
-/***/ }),
-
-/***/ "./src/pages/experiences/index.scss":
-/*!******************************************!*\
-  !*** ./src/pages/experiences/index.scss ***!
-  \******************************************/
-/***/ (() => {
-
-
-
-/***/ }),
-
-/***/ "./src/pages/main/index.scss":
-/*!***********************************!*\
-  !*** ./src/pages/main/index.scss ***!
-  \***********************************/
-/***/ (() => {
-
 
 
 /***/ }),
@@ -84865,7 +84948,7 @@ module.exports = warning;
 /***/ ((module) => {
 
 "use strict";
-module.exports = JSON.parse('{"name":"nelsonsbf","version":"1.0.0","private":true,"dependencies":{"@craco/craco":"^5.6.4","@fortawesome/fontawesome-svg-core":"^1.2.32","@fortawesome/free-solid-svg-icons":"^5.15.1","@fortawesome/react-fontawesome":"^0.1.14","axios":"^0.21.1","bootstrap":"^4.5.0","formatadores":"^1.3.1","gatsby":"^3.4.1","gatsby-plugin-sass":"^4.4.0","mutationobserver-shim":"^0.3.5","node-sass":"^4.14.1","prop-types":"^15.7.2","react":"^17.0.2","react-bootstrap":"^1.0.1","react-dom":"^17.0.2","react-error-boundary":"^3.1.0","react-hook-form":"^6.14.2","react-redux":"^7.2.0","react-router-dom":"^5.2.0","react-scripts":"^3.4.1","redux":"^4.0.5","redux-persist":"^5.10.0","redux-saga":"^1.1.3","reduxsauce":"^1.1.2","styled-components":"^5.3.0"},"scripts":{"start":"gatsby develop","build":"gatsby build","clean":"gatsby clean","deploy":"gatsby build && cp build/index.html build/200.html && surge build --domain nelsonsbf.tk","test":"craco test","jest":"jest --coverage --watchAll=false","eject":"craco eject","lint":"node node_modules\\\\eslint\\\\bin\\\\eslint.js .\\\\src\\\\","lint:fix":"node node_modules\\\\eslint\\\\bin\\\\eslint.js .\\\\src\\\\ --fix","commit":"git pull && git add . && git commit && git push","push":"npm run commit","merge-master":"git checkout master && git pull && git merge develop && git push && git checkout develop","push-merge-master":"npm run push && npm run merge-master","update-browserslist":"npx browserslist@latest --update-db","update-caniuse":"npm run update-browserslist","update-formatadores":"npm i -S formatadores@latest"},"eslintConfig":{"extends":"react-app"},"browserslist":{"production":[">0.2%","not dead","not op_mini all"],"development":["last 1 chrome version","last 1 firefox version","last 1 safari version"]},"devDependencies":{"@babel/plugin-transform-runtime":"^7.9.6","@babel/preset-flow":"^7.9.0","@babel/runtime":"^7.9.6","eslint":"^6.6.0","eslint-config-airbnb":"^17.1.1","eslint-plugin-import":"^2.20.2","eslint-plugin-jsx-a11y":"^6.2.3","eslint-plugin-react":"^7.20.0","eslint-plugin-sonarjs":"^0.5.0","husky":"^4.2.5","jest-sonar-reporter":"^2.0.0","mock-local-storage":"^1.1.12","nock":"^12.0.3","redux-saga-test-plan":"^4.0.0-rc.3","sass-lint":"^1.13.1","surge":"^0.21.7"},"husky":{"hooks":{"pre-commit":"npm run lint:fix & npm run build"}}}');
+module.exports = JSON.parse('{"name":"nelsonsbf","version":"1.0.0","private":true,"dependencies":{"@fortawesome/fontawesome-svg-core":"^1.2.32","@fortawesome/free-solid-svg-icons":"^5.15.1","@fortawesome/react-fontawesome":"^0.1.14","axios":"^0.21.1","bootstrap":"^4.5.0","formatadores":"^1.3.1","gatsby":"^3.4.1","gatsby-plugin-sass":"^4.4.0","mutationobserver-shim":"^0.3.5","prop-types":"^15.7.2","react":"^17.0.2","react-bootstrap":"^1.0.1","react-dom":"^17.0.2","react-error-boundary":"^3.1.0","react-hook-form":"^6.14.2","react-redux":"^7.2.0","redux":"^4.0.5","redux-persist":"^5.10.0","redux-saga":"^1.1.3","reduxsauce":"^1.1.2","styled-components":"^5.3.0"},"scripts":{"start":"gatsby develop","build":"gatsby build","clean":"gatsby clean","deploy":"gatsby build && cp build/index.html build/200.html && surge build --domain nelsonsbf.tk","test":"jest --watch","jest":"jest --coverage --watchAll=false","lint":"node node_modules\\\\eslint\\\\bin\\\\eslint.js .\\\\src\\\\","lint:fix":"node node_modules\\\\eslint\\\\bin\\\\eslint.js .\\\\src\\\\ --fix","commit":"git pull && git add . && git commit && git push","push":"npm run commit","merge-master":"git checkout master && git pull && git merge develop && git push && git checkout develop","push-merge-master":"npm run push && npm run merge-master","update-browserslist":"npx browserslist@latest --update-db","update-caniuse":"npm run update-browserslist","update-formatadores":"npm i -S formatadores@latest"},"eslintConfig":{"extends":"react-app"},"browserslist":{"production":[">0.2%","not dead","not op_mini all"],"development":["last 1 chrome version","last 1 firefox version","last 1 safari version"]},"devDependencies":{"@babel/plugin-transform-runtime":"^7.9.6","@babel/preset-flow":"^7.9.0","@babel/runtime":"^7.9.6","eslint":"^6.6.0","eslint-config-airbnb":"^17.1.1","eslint-plugin-import":"^2.20.2","eslint-plugin-jsx-a11y":"^6.2.3","eslint-plugin-react":"^7.20.0","eslint-plugin-sonarjs":"^0.5.0","husky":"^4.2.5","jest-sonar-reporter":"^2.0.0","mock-local-storage":"^1.1.12","nock":"^12.0.3","redux-saga-test-plan":"^4.0.0-rc.3","surge":"^0.21.7"},"husky":{"hooks":{"pre-commit":"npm run lint:fix & npm run build"}}}');
 
 /***/ }),
 

@@ -46,7 +46,7 @@ const CarouselCardDisplay = ({
           <img
             className="d-block w-100"
             alt={name}
-            src={logo}
+            src={logo.default}
           />
           <Carousel.Caption
             className="text-light"
@@ -84,7 +84,7 @@ const CarouselCardDisplay = ({
         <Card
           className="col-sm-12 col-md-4"
         >
-          <Card.Img src={logo} />
+          <Card.Img src={logo.default} />
           <Card.Body>
             <Card.Title>
               {url

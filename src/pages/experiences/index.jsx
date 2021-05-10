@@ -1,12 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
+import Container from './Container';
 import Layout from '../../components/Layout';
 import CarouselCardDisplay from '../../components/CarouselCardDisplay';
 
-import './index.scss';
-
-const experiencesList = require('./experiences.json');
+import experiencesList from './experiences.json';
 
 const Experiences = () => {
   let experiences = [];
@@ -41,12 +40,12 @@ const Experiences = () => {
 
   return (
     <Layout>
-      <main id="experiences">
+      <Container id="experiences">
         <CarouselCardDisplay
           list={experiences}
           target="experiences"
         />
-      </main>
+      </Container>
     </Layout>
   );
 };

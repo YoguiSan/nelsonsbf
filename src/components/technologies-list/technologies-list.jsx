@@ -23,7 +23,7 @@ export default () => {
               tech.logoUrl
                 ? `${tech.logoUrl}`
                 : 'no-image.jpg'
-            }`)
+            }`).default
           }
           onClick={() => {
             if (tech.url) {

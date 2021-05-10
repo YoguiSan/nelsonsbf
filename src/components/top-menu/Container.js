@@ -1,11 +1,6 @@
 import styles from 'styled-components';
 
 const gray = '#9d9d9d';
-/*
-const woodDark = '#56342a';
-const woodLight = '#d7ba89';
-const bricksRed = '#cb4154';
-*/
 
 export default styles.header`
 background: linear-gradient(transparent, rgba(200, 200, 200, .3));
@@ -38,11 +33,13 @@ z-index: 100;
 .ui.menu a {
   padding: 1rem;
   text-decoration: none;
+  a {
+    color: white;
+  }
 }
 
 .navbar-light .navbar-nav .nav-link {
   color: white;
-  // text-shadow: 2px 0 0 black, -2px 0 0 black, 0 2px 0 black, 0 -2px 0 black, 1px 1px black, -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black;
   text-shadow: 1px 0 0 ${gray}, -1px 0 0 ${gray}, 0 1px 0 ${gray}, 0 -1px 0 ${gray}, 1px 1px ${gray}, -1px -1px 0 ${gray}, 1px -1px 0 ${gray}, -1px 1px 0 ${gray};
   transition: all .2s;
   &:hover {

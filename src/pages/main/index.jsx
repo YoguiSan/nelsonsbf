@@ -1,5 +1,4 @@
 import React from 'react';
-// import { NavLink } from 'react-router-dom';
 import { Link } from 'gatsby';
 import {
   Container,
@@ -7,15 +6,14 @@ import {
   Row,
 } from 'react-bootstrap';
 
-// import ProfilePic from '../../assets/img/me.jpg';
+import MainContainer from './Container';
+
 import ProfilePic from '../../assets/img/me-squared.jpg';
 import WorkingMan from '../../assets/img/man-desk-job-DESKJOB0917.jpg';
 import Graphs from '../../assets/img/laptop-graphs.jpg';
 
-import './index.scss';
-
 const Main = () => (
-  <main>
+  <MainContainer>
     <Container>
       <Row>
         <Col xs="12" md="8" lg="8">
@@ -54,7 +52,7 @@ const Main = () => (
         </Col>
       </Row>
     </Container>
-  </main>
+  </MainContainer>
 );
 
 export default Main;
