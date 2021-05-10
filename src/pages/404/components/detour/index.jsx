@@ -1,9 +1,9 @@
 import React from 'react';
 
-import './index.scss';
+import Container from './Container';
 
 const Detour = () => (
-  <article id="detour-404">
+  <Container id="detour-404">
     <section id="detour-404-header">
       Atenção
     </section>
@@ -13,7 +13,7 @@ const Detour = () => (
         <span className="arrow-big">→</span>
       </a>
     </section>
-  </article>
+  </Container>
 );
 
 export default Detour;

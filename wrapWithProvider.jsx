@@ -6,20 +6,6 @@ import createStore, { runPersistor } from './src/stores';
 
 const Wrapper = ({ element }) => {
   const isBrowser = typeof window !== 'undefined';
-  /*
-  const [Store, setStore] = useState();
-  const [Persistor, setPersistor] = useState();
-
-  useEffect(() => {
-    setStore(createStore());
-  }, []);
-
-  useEffect(() => {
-    if (Store) {
-      setPersistor(runPersistor(Store));
-    }
-  }, [Store]);
-  */
 
   let Store;
   let Persistor;

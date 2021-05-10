@@ -1,3 +1,6 @@
+import styles from 'styled-components';
+
+export default styles.main`
 @keyframes progress {
   from {
     filter: grayscale(100%);
@@ -29,3 +32,4 @@ article {
     margin-bottom: 1rem;
   }
 }
+`;

@@ -5,8 +5,6 @@ import Container from './Container';
 
 import TechnologiesList from '../technologies-list/technologies-list';
 
-// import './index.scss';
-
 const Footer = () => {
   const {
     interface: interfaceState = {

@@ -13,6 +13,8 @@ import {
 
 import { Creators as InterfaceCreators } from '../stores/ducks/interface';
 
+import Container from './Container';
+
 import Main from '../pages/main';
 import Experiences from '../pages/experiences';
 // import ProjectsRoutes from '../pages/projects/routes';
@@ -20,8 +22,6 @@ import Skills from '../pages/skills';
 import Contact from '../pages/contact';
 import DependenciesList from '../pages/dependencies-list';
 // import NotFound from '../pages/404';
-
-import './index.scss';
 
 const Routes = () => {
   const {
@@ -60,7 +60,7 @@ const Routes = () => {
   const showToast = text && timeout;
 
   return (
-    <>
+    <Container>
       <Modal
         id="modal-loading"
         size="lg"
@@ -126,7 +126,7 @@ const Routes = () => {
         <DependenciesList path="/dependencies-list" />
         {/* <NotFound /> */}
       </Router>
-    </>
+    </Container>
   );
 };
 

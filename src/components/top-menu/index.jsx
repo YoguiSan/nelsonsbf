@@ -5,15 +5,13 @@ import {
   Nav,
   NavDropdown,
 } from 'react-bootstrap';
-import { Link } from '@reach/router';
+import { Link } from 'gatsby';
 // import { useSelector } from 'react-redux';
 
 import Container from './Container';
 import OptionsPanel from '../options-panel';
 
 import AllPropTypes from '../../utils/propTypes';
-
-// import './index.scss';
 
 const TopMenu = () => {
   /*

@@ -6,13 +6,14 @@ import {
   ProgressBar,
 } from 'react-bootstrap';
 
+import Layout from '../../components/Layout';
+import SkillsContainer from './Container';
+
 import ScreenIcon from '../../assets/img/screen.svg';
 import ServerIcon from '../../assets/img/server.svg';
 import GraphicsIcon from '../../assets/img/paintbrush.svg';
 
-import './index.scss';
-
-const skillsList = require('./skills.json');
+import skillsList from './skills.json';
 
 function sort(inputs) {
   const inputComponent = [];
@@ -58,57 +59,59 @@ const Skills = () => {
   const graphicsComponent = sort(graphics);
 
   return (
-    <main>
-      <Container>
-        <article id="web-container">
-          <h2>Web</h2>
-          <Row>
-            <Col
-              xs={12}
-              sm={12}
-              md={6}
-            >
-              <h3>
-                <span>
-                  <img alt="" className="icon" src={ScreenIcon} />
-                </span>
-                Frontend
-              </h3>
-              {frontendComponent}
-            </Col>
-            <Col
-              xs={12}
-              sm={12}
-              md={6}
-            >
-              <h3>
-                <span>
-                  <img alt="" className="icon" src={ServerIcon} />
-                </span>
-                Backend
-              </h3>
-              {backendComponent}
-            </Col>
-          </Row>
-        </article>
+    <Layout>
+      <SkillsContainer>
+        <Container>
+          <article id="web-container">
+            <h2>Web</h2>
+            <Row>
+              <Col
+                xs={12}
+                sm={12}
+                md={6}
+              >
+                <h3>
+                  <span>
+                    <img alt="" className="icon" src={ScreenIcon} />
+                  </span>
+                  Frontend
+                </h3>
+                {frontendComponent}
+              </Col>
+              <Col
+                xs={12}
+                sm={12}
+                md={6}
+              >
+                <h3>
+                  <span>
+                    <img alt="" className="icon" src={ServerIcon} />
+                  </span>
+                  Backend
+                </h3>
+                {backendComponent}
+              </Col>
+            </Row>
+          </article>
 
-        <article id="graphics-container">
-        <h2>
-          <img alt="" className="icon" src={GraphicsIcon} />
-          Gráficos
-        </h2>
-          <Row>
-            <Col
-              xs={12}
-              sm={12}
-              md={6}
-            >
-              {graphicsComponent}
-            </Col>
-          </Row>
-        </article>
-      </Container>
-    </main>
+          <article id="graphics-container">
+          <h2>
+            <img alt="" className="icon" src={GraphicsIcon} />
+            Gráficos
+          </h2>
+            <Row>
+              <Col
+                xs={12}
+                sm={12}
+                md={6}
+              >
+                {graphicsComponent}
+              </Col>
+            </Row>
+          </article>
+        </Container>
+      </SkillsContainer>
+    </Layout>
   );
 };
 

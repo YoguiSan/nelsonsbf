@@ -15,9 +15,9 @@ import {
 } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 
+import DefaultImage from '../../assets/img/no-image.jpg'
+;
 import { Creators } from '../../stores/ducks/interface';
-
-import './index.scss';
 
 const CarouselCardDisplay = ({
   list,
@@ -37,8 +37,9 @@ const CarouselCardDisplay = ({
     url,
   }) => {
     if (!logo) {
-      logo = require('../../assets/img/no-image.jpg');
+      logo = DefaultImage;
     }
+
     if (selectedDisplay[target] === 'carousel') {
       display.push(
         <Carousel.Item className="w-100">

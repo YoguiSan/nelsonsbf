@@ -9,15 +9,16 @@ import FallbackComponent from '../components/fallback-component';
 import Routes from '../router';
 
 import 'bootstrap/dist/css/bootstrap.css';
+import Layout from '../components/Layout';
 
 const Index = () => (
   <Container>
     <ErrorBoundary
       FallbackComponent={FallbackComponent}
     >
-      <TopMenu />
-      <Routes />
-      <Footer />
+      <Layout>
+        <Routes />
+      </Layout>
     </ErrorBoundary>
   </Container>
 );

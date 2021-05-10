@@ -1,11 +1,14 @@
-$loadingspinner-selector: '.modal-content > .modal-body > .spinner-border';
-$toast-icon-selector: '.svg-inline--fa';
-$toast-button-close-selector: '.close';
+import styles from 'styled-components';
 
+const loadingspinnerSelector = '.modal-content > .modal-body > .spinner-border';
+const toastIconSelector = '.svg-inline--fa';
+const toastButtonCloseSelector = '.close';
+
+export default styles.div`
 #modal-loading {
   width: fit-content;
 
-  #{$loadingspinner-selector} {
+  ${loadingspinnerSelector} {
     display: block;
     margin: auto;
   }
@@ -24,20 +27,17 @@ $toast-button-close-selector: '.close';
     font-size: 1.2rem;
     padding-right: 2.5rem;
 
-    #{$toast-button-close-selector} {
+    ${toastButtonCloseSelector} {
       position: absolute;
       right: .3rem;
     }
   }
 
-  // min-width: 10rem;
-
-  #{$toast-icon-selector} {
-    // font-size: 2rem;
+  ${toastIconSelector} {
     margin-right: 1rem;
   }
 
-  #{$toast-button-close-selector} {
+  ${toastButtonCloseSelector} {
     color: red;
   }
 }
@@ -47,3 +47,4 @@ $toast-button-close-selector: '.close';
     margin: auto;
   }
 }
+`;

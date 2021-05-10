@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
+import Layout from '../../components/Layout';
 import CarouselCardDisplay from '../../components/CarouselCardDisplay';
 
 import './index.scss';
@@ -39,12 +40,14 @@ const Experiences = () => {
   experiences = experiences.reverse();
 
   return (
-    <main id="experiences">
-      <CarouselCardDisplay
-        list={experiences}
-        target="experiences"
-      />
-    </main>
+    <Layout>
+      <main id="experiences">
+        <CarouselCardDisplay
+          list={experiences}
+          target="experiences"
+        />
+      </main>
+    </Layout>
   );
 };
 

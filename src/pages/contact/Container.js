@@ -1,3 +1,6 @@
+import styles from 'styled-components';
+
+export default styles.main`
 .card {
   cursor: pointer;
 
@@ -38,3 +41,5 @@ form label {
     font-weight: bold;
   }
 }
+
+`;

@@ -3,10 +3,10 @@ import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import { faTimesCircle } from '@fortawesome/free-solid-svg-icons';
 import { obterElementoAleatorioArray as getRandomElement } from 'formatadores';
 
+import Container from './Container';
+
 import Quotes404 from '../../utils/quotes404.json';
 import Quotes404Button from '../../utils/quotes404Button.json';
-
-import './index.scss';
 
 const Windows404 = (props) => {
   const [randomQuote, setRandomQuote] = useState();
@@ -17,7 +17,7 @@ const Windows404 = (props) => {
   useState(() => (setRandomButtonQuote(getRandomElement(Quotes404Button))), []);
 
   return (
-    <article id="windows-404">
+    <Container id="windows-404">
       <section id="windows-404-header">
         <p id="windows-404-header-title">
           {
@@ -61,7 +61,7 @@ const Windows404 = (props) => {
           </a>
         </div>
       </section>
-    </article>
+    </Container>
   );
 };
 

@@ -1,6 +1,6 @@
 import styles from 'styled-components';
 
-export default styles.div`
+export default styles.main`
 @keyframes sweep {
   from {
     transform: translateX(-200%);
@@ -11,35 +11,28 @@ export default styles.div`
   }
 }
 
-main {
-  margin-bottom: 4rem;
-  margin-top: 4rem;
-
-  figure {
-    overflow: hidden;
-    position: relative;
-
-    img {
-      margin: auto;
-      transition: all 1s;
-      vertical-align: middle;
-      width: 100%;
-
-      &:hover {
-        opacity: .6;
-        width: 110%;
-      }
+figure {
+  overflow: hidden;
+  position: relative;
+  img {
+    margin: auto;
+    transition: all 1s;
+    vertical-align: middle;
+    width: 100%;
+    &:hover {
+      opacity: .6;
+      width: 110%;
     }
+  }
 
-    figcaption {
-      background: black;
-      bottom: 0;
-      color: white;
-      opacity: .8;
-      padding: .4rem;
-      position: absolute;
-      width: 100%;
-    }
+  figcaption {
+    background: black;
+    bottom: 0;
+    color: white;
+    opacity: .8;
+    padding: .4rem;
+    position: absolute;
+    width: 100%;
   }
 }
 

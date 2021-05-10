@@ -1,6 +1,8 @@
 import React from 'react';
 import { Table, Container } from 'react-bootstrap';
 
+import Layout from '../../components/Layout';
+
 import { dependencies, devDependencies } from '../../../package.json';
 
 const DependenciesList = () => {
@@ -22,35 +24,37 @@ const DependenciesList = () => {
   ));
 
   return (
-    <main id="dependencies-page">
-      <Container className="d-flex flex-wrap justify-content-around">
-        <h2>Dependências</h2>
-        <Table striped bordered hover>
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Versão</th>
-            </tr>
-          </thead>
-          <tbody>
-            {DependenciesRows}
-          </tbody>
-        </Table>
+    <Layout>
+      <main id="dependencies-page">
+        <Container className="d-flex flex-wrap justify-content-around">
+          <h2>Dependências</h2>
+          <Table striped bordered hover>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Versão</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DependenciesRows}
+            </tbody>
+          </Table>
 
-        <h2>Dependências de desenvolvimento</h2>
-        <Table striped bordered hover>
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Versão</th>
-            </tr>
-          </thead>
-          <tbody>
-            {DevDependenciesRows}
-          </tbody>
-        </Table>
-      </Container>
-    </main>
+          <h2>Dependências de desenvolvimento</h2>
+          <Table striped bordered hover>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Versão</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DevDependenciesRows}
+            </tbody>
+          </Table>
+        </Container>
+      </main>
+    </Layout>
   );
 };
 

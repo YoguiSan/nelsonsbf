@@ -55,7 +55,8 @@ width: 90%;
     margin: auto;
     margin-top: 1rem;
     width: 90%;
-    #${bodyIconSelector} {
+
+    ${bodyIconSelector} {
       border-radius: 50rem;
       height: 5rem;
       margin-right: 1rem;

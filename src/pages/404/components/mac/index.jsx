@@ -7,8 +7,6 @@ import Quotes404 from '../../utils/quotes404.json';
 import Quotes404Button from '../../utils/quotes404Button.json';
 import Container from './Container';
 
-// import './index.scss';
-
 const Mac404 = (props) => {
   const [randomQuote, setRandomQuote] = useState();
   const [randomButtonQuote, setRandomButtonQuote] = useState();

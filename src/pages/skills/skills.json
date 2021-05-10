@@ -5,12 +5,18 @@
         {
           "name": "React.js",
           "level": 85,
+          "version": "17",
           "since": "2016-"
         },
         {
           "name": "Angular.js",
           "level": 65,
           "version": "4"
+        },
+        {
+          "name": "Vue.js",
+          "level": 55,
+          "version": "3.0"
         },
         {
           "name": "Javascript",
