@@ -1,15 +1,15 @@
 import axios from 'axios';
 
-const environment = process.env.REACT_APP_ENVIRONMENT;
+const environment = process.env.GATSBY_ENVIRONMENT;
 
 const Api = [];
 
 export const URLS = [
   {
-    baseURL: process.env.REACT_APP_FLASK_BACKEND_URL,
+    baseURL: process.env.GATSBY_FLASK_BACKEND_URL,
     headers: {},
   }, {
-    baseURL: process.env.REACT_APP_SPRING_BACKEND_URL,
+    baseURL: process.env.GATSBY_SPRING_BACKEND_URL,
     headers: {},
   },
 ];
