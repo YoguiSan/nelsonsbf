@@ -4,7 +4,6 @@ const preferDefault = m => (m && m.default) || m
 
 
 exports.components = {
-  "component---cache-dev-404-page-js": preferDefault(require("E:\\git\\Pessoal\\nelsonsbf\\.cache\\dev-404-page.js")),
   "component---src-pages-404-components-detour-container-js": preferDefault(require("E:\\git\\Pessoal\\nelsonsbf\\src\\pages\\404\\components\\detour\\Container.js")),
   "component---src-pages-404-components-detour-index-jsx": preferDefault(require("E:\\git\\Pessoal\\nelsonsbf\\src\\pages\\404\\components\\detour\\index.jsx")),
   "component---src-pages-404-components-index-jsx": preferDefault(require("E:\\git\\Pessoal\\nelsonsbf\\src\\pages\\404\\components\\index.jsx")),

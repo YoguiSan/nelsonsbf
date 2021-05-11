@@ -2,7 +2,6 @@
 const preferDefault = m => (m && m.default) || m
 
 exports.components = {
-  "component---cache-dev-404-page-js": () => import("./../../dev-404-page.js" /* webpackChunkName: "component---cache-dev-404-page-js" */),
   "component---src-pages-404-components-detour-container-js": () => import("./../../../src/pages/404/components/detour/Container.js" /* webpackChunkName: "component---src-pages-404-components-detour-container-js" */),
   "component---src-pages-404-components-detour-index-jsx": () => import("./../../../src/pages/404/components/detour/index.jsx" /* webpackChunkName: "component---src-pages-404-components-detour-index-jsx" */),
   "component---src-pages-404-components-index-jsx": () => import("./../../../src/pages/404/components/index.jsx" /* webpackChunkName: "component---src-pages-404-components-index-jsx" */),
