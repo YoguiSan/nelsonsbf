@@ -29,7 +29,7 @@
     "start": "gatsby develop",
     "build": "gatsby build",
     "clean": "gatsby clean",
-    "deploy": "gatsby build && cp public/ build/ && cp build/index.html build/200.html && surge build --domain nelsonsbf.tk",
+    "deploy": "gatsby build && cp -r public/ build/ && cp build/index.html build/200.html && surge build --domain nelsonsbf.tk",
     "test": "jest --watch",
     "jest": "jest --coverage --watchAll=false",
     "lint": "node node_modules\\eslint\\bin\\eslint.js .\\src\\",
