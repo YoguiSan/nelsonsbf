@@ -1,15 +1,20 @@
 import axios from 'axios';
 
-const environment = process.env.GATSBY_ENVIRONMENT;
+import config from '../config';
+
+const {
+  flaskBackendUrl,
+  springBackendUrl,
+} = config;
 
 const Api = [];
 
 export const URLS = [
   {
-    baseURL: process.env.GATSBY_FLASK_BACKEND_URL,
+    baseURL: flaskBackendUrl,
     headers: {},
   }, {
-    baseURL: process.env.GATSBY_SPRING_BACKEND_URL,
+    baseURL: springBackendUrl,
     headers: {},
   },
 ];
