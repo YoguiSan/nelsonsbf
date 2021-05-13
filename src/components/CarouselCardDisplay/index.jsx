@@ -15,8 +15,8 @@ import {
 } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 
-import DefaultImage from '../../assets/img/no-image.jpg'
-;
+import DefaultImage from '../../assets/img/no-image.jpg';
+
 import { Creators } from '../../stores/ducks/interface';
 
 const CarouselCardDisplay = ({
@@ -38,6 +38,8 @@ const CarouselCardDisplay = ({
   }) => {
     if (!logo) {
       logo = DefaultImage;
+    } else {
+      logo = logo.default;
     }
 
     if (selectedDisplay[target] === 'carousel') {
@@ -46,7 +48,7 @@ const CarouselCardDisplay = ({
           <img
             className="d-block w-100"
             alt={name}
-            src={logo.default}
+            src={logo}
           />
           <Carousel.Caption
             className="text-light"
@@ -84,7 +86,7 @@ const CarouselCardDisplay = ({
         <Card
           className="col-sm-12 col-md-4"
         >
-          <Card.Img src={logo.default} />
+          <Card.Img src={logo} />
           <Card.Body>
             <Card.Title>
               {url

@@ -17,11 +17,10 @@ import Container from './Container';
 
 import Main from '../pages/main';
 import Experiences from '../pages/experiences';
-// import ProjectsRoutes from '../pages/projects/routes';
+import ProjectsRoutes from '../pages/projects/routes';
 import Skills from '../pages/skills';
 import Contact from '../pages/contact';
 import DependenciesList from '../pages/dependencies-list';
-// import NotFound from '../pages/404';
 
 const Routes = () => {
   const {
@@ -121,10 +120,9 @@ const Routes = () => {
         <Main path="/" />
         <Skills path="/skills" />
         <Experiences path="/experiences" />
-        {/* <ProjectsRoutes path="/projects" /> */}
+        <ProjectsRoutes path="/projects" />
         <Contact path="/contact" />
         <DependenciesList path="/dependencies-list" />
-        {/* <NotFound /> */}
       </Router>
     </Container>
   );

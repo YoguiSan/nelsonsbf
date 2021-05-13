@@ -5,6 +5,7 @@ import config from '../config';
 const {
   flaskBackendUrl,
   springBackendUrl,
+  nodeBackendUrl,
 } = config;
 
 const Api = [];
@@ -13,9 +14,15 @@ export const URLS = [
   {
     baseURL: flaskBackendUrl,
     headers: {},
+    name: 'Flask',
   }, {
     baseURL: springBackendUrl,
     headers: {},
+    name: 'Spring',
+  }, {
+    baseURL: nodeBackendUrl,
+    headers: {},
+    name: 'Node',
   },
 ];
 

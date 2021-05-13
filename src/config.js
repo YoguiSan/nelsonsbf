@@ -4,6 +4,7 @@ const config = {
   environment: process.env.GATSBY_ENVIRONMENT,
   flaskBackendUrl: process.env.GATSBY_FLASK_BACKEND_URL,
   springBackendUrl: process.env.GATSBY_SPRING_BACKEND_URL,
+  nodeBackendUrl: process.env.GATSBY_NODE_BACKEND_URL,
   telegramToken: process.env.GATSBY_TELEGRAM_API_TOKEN,
   telegramChatId: process.env.GATSBY_TELEGRAM_CHAT_ID,
 };
