@@ -1,19 +1,9 @@
 import styles from 'styled-components';
 
-const loadingspinnerSelector = '.modal-content > .modal-body > .spinner-border';
 const toastIconSelector = '.svg-inline--fa';
 const toastButtonCloseSelector = '.close';
 
 export default styles.div`
-#modal-loading {
-  width: fit-content;
-
-  ${loadingspinnerSelector} {
-    display: block;
-    margin: auto;
-  }
-}
-
 #toast-messages {
   background: white;
   position: absolute;

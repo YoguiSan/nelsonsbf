@@ -25,10 +25,10 @@ export const { Types, Creators } = createActions({
   clearMessage: null,
   toggleLoading: {
     element: null,
-    loading: false,
+    loading: null,
   },
   toggleLoadingSuccess: {
-    loading: false,
+    loading: null,
   },
   toggleLoadingElementSuccess: {
     element: null,

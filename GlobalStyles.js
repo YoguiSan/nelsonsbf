@@ -1,5 +1,7 @@
 import { createGlobalStyle } from 'styled-components';
 
+const loadingspinnerSelector = '.modal-content > .modal-body > .spinner-border';
+
 export default createGlobalStyle`
 form label {
   display: flex;
@@ -22,6 +24,15 @@ form label {
     color: red;
     font-size: 0.7rem;
     font-weight: bold;
+  }
+}
+
+#modal-loading.modal-dialog {
+  width: fit-content;
+
+  ${loadingspinnerSelector} {
+    display: block;
+    margin: auto;
   }
 }
 `;

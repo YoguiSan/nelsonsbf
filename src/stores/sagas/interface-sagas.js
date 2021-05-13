@@ -108,6 +108,7 @@ export default function* InterfaceSagas() {
     SAVE_ACCESS,
     TOGGLE_LOADING,
   } = Types;
+
   yield takeLatest(CHANGE_VIEWMODE, changeViewmode);
   yield takeLatest(CHANGE_THEME, changeTheme);
   yield takeLatest(SAVE_ACCESS, saveAccess);

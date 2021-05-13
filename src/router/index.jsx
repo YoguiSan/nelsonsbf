@@ -42,11 +42,13 @@ const Routes = () => {
 
   const { pathname: url } = location;
 
+  /*
   useEffect(() => {
     if (loading) {
       dispatch(toggleLoading({ loading: false }));
     }
   }, [loading]);
+  */
 
   useEffect(() => {
     dispatch(saveAccess({ url }));
@@ -59,7 +61,7 @@ const Routes = () => {
   const showToast = text && timeout;
 
   return (
-    <Container>
+    <Container id="main-router-container">
       <Modal
         id="modal-loading"
         size="lg"
