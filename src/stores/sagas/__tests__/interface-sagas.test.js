@@ -14,7 +14,6 @@ const {
 describe('testes dos SAGAS de interface', () => {
   test('deve gravar um novo acesso', () => {
     URLS.map(endpoint => nock(endpoint.baseURL)
-      .log(console.log)
       .defaultReplyHeaders(defaultReplyHeaders)
       .options('/access')
       .reply(200, null, optionsPermissions)

@@ -2,15 +2,9 @@ import { combineReducers } from 'redux';
 
 import { URLS } from '../utils/Api';
 
-import rootSaga from '../stores/sagas';
-import { sagaMiddleware } from '../stores';
-
 import contactReducer, { INITIAL_STATE as contactState } from '../stores/ducks/contact';
 import interfaceReducer, { INITIAL_STATE as interfaceState } from '../stores/ducks/interface';
-
-// axios.defaults.adapter = require('axios/lib/adapters/http');
-
-// import 'axios/lib/adapters/http';
+import initializeStore, { runPersistor } from '../stores';
 
 const initialState = {
   contactState,
@@ -51,6 +45,8 @@ const serviceMocks = [
 const defaultReplyHeaders = ({ 'access-control-allow-origin': '*' });
 
 describe('configuração de reducer e estado inicial para uso em outros testes', () => {
+  const store = initializeStore();
+
   test('reducer foi configurado com sucesso', () => {
     expect(typeof (initialReducer)).toEqual('function');
   });
@@ -59,8 +55,14 @@ describe('configuração de reducer e estado inicial para uso em outros testes',
     expect(typeof (initialState)).toEqual('object');
   });
 
-  test('root saga importada e executada', () => {
-    rootSaga.map(saga => sagaMiddleware.run(saga));
+  test('store criada com sucesso', () => {
+    expect(store).toBeDefined();
+  });
+
+  test('persistor criado com sucesso', () => {
+    const persistor = runPersistor(store);
+
+    expect(persistor).toBeDefined();
   });
 });
 

@@ -20,7 +20,7 @@ const api = new ContactService();
 
 const { toggleLoading, showMessage } = InterfaceCreators;
 
-function* send({ target }) {
+export function* send({ target }) {
   const { sendSuccess, sendError } = ContactCreators;
 
   const { contactState } = yield select();
@@ -38,12 +38,13 @@ function* send({ target }) {
     } else {
       sendData = { phone, message };
     }
-  } else {
+  } else if (target === 'email') {
     const {
       email: from,
       subject,
       message: body,
     } = contactState;
+
     if (!from || !body) {
       yield put(showMessage({ text: 'Favor informar o e-mail e a mensagem para que possamos entrar em contato' }));
     } else {

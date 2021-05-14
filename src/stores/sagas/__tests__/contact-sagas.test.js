@@ -1,8 +1,71 @@
 import { expectSaga } from 'redux-saga-test-plan';
 import nock from 'nock';
 
+import { send } from '../contact-sagas';
+import { Creators } from '../../ducks/contact';
+
 import TestConfig from '../../../__tests__/configure';
 
-xdescribe('testes de contato', () => {
-  test.todo('deve enviar um e-mail');
+const {
+  initialState,
+  initialReducer,
+  URLS,
+  defaultReplyHeaders,
+  optionsPermissions,
+} = TestConfig;
+
+const {
+  sendSuccess,
+  sendError,
+} = Creators;
+
+describe('testes de envio de e-mail', () => {
+  const currentState = {
+    ...initialState,
+    contactState: {
+      email: 'e@mail.com',
+      subject: 'assunto',
+      message: 'mensagem',
+    },
+  };
+
+  test('deve enviar um e-mail', () => {
+    URLS.map(url => nock(url.baseURL)
+      .defaultReplyHeaders(defaultReplyHeaders)
+      .options('/email')
+      .reply(200, null, optionsPermissions)
+      .post('/email')
+      .reply(201));
+
+    return expectSaga(send, { target: 'email' })
+      .withReducer(initialReducer)
+      .withState(currentState)
+      .put(sendSuccess())
+      .run();
+  });
+});
+
+describe('testes de envio de mensagens via API do Telegram', () => {
+  const currentState = {
+    ...initialState,
+    contactState: {
+      phone: '11987654321',
+      message: 'mensagem',
+    },
+  };
+
+  test('deve enviar uma mensagem via Telegram', () => {
+    URLS.map(url => nock(url.baseURL)
+      .defaultReplyHeaders(defaultReplyHeaders)
+      .options('/email')
+      .reply(200, null, optionsPermissions)
+      .post('/telegram')
+      .reply(201));
+
+    return expectSaga(send, { target: 'telegram' })
+      .withReducer(initialReducer)
+      .withState(currentState)
+      .put(sendSuccess())
+      .run();
+  });
 });

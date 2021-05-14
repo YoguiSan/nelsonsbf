@@ -1,20 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="G:\Git\Pessoal\nelsonsbf\src\__tests__\configure.js">
+  <file path="E:\git\Pessoal\nelsonsbf\src\__tests__\configure.js">
     <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="6"/>
     <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="1"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes root saga importada e executada" duration="1"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes store criada com sucesso" duration="1"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes persistor criado com sucesso" duration="3"/>
   </file>
-  <file path="G:\Git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\contact-sagas.test.js">
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="6"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="1"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes root saga importada e executada" duration="1"/>
-    <testCase name="testes de contato deve enviar um e-mail" duration="0"/>
-  </file>
-  <file path="G:\Git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\interface-sagas.test.js">
+  <file path="E:\git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\interface-sagas.test.js">
     <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="4"/>
     <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="0"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes root saga importada e executada" duration="1"/>
-    <testCase name="testes dos SAGAS de interface deve gravar um novo acesso" duration="333"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes store criada com sucesso" duration="1"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes persistor criado com sucesso" duration="3"/>
+    <testCase name="testes dos SAGAS de interface deve gravar um novo acesso" duration="13">
+      <failure message="SagaTestError: "><![CDATA[SagaTestError: 
+put expectation unmet:
+
+Expected
+--------
+{ '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: { channel: undefined, action: { type: 'SAVE_ACCESS_SUCCESS' } } }
+
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\expectations.js:48:13
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:544:7
+    at Array.forEach (<anonymous>)
+    at checkExpectations (E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:543:18)
+    at processTicksAndRejections (internal/process/task_queues.js:93:5)]]></failure>
+    </testCase>
+  </file>
+  <file path="E:\git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\contact-sagas.test.js">
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="6"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="0"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes store criada com sucesso" duration="1"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes persistor criado com sucesso" duration="2"/>
+    <testCase name="testes de envio de e-mail deve enviar um e-mail" duration="62"/>
+    <testCase name="testes de envio de mensagens via API do Telegram deve enviar uma mensagem via Telegram" duration="9"/>
   </file>
 </testExecutions>
