@@ -1,16 +1,15 @@
 import React from 'react';
 import { element } from 'prop-types';
-import { useSelector } from 'react-redux';
 
 import Container from './Container';
 import TopMenu from '../top-menu';
 import Footer from '../footer';
+import SEO from '../seo';
 
 const Layout = ({ children }) => {
-  const { interfaceState = {} } = useSelector(state => state);
-
   return (
     <Container>
+      <SEO />
       <TopMenu />
       {children}
       <Footer />

@@ -29,7 +29,7 @@ describe('testes de envio de e-mail', () => {
     },
   };
 
-  test('deve enviar um e-mail', () => {
+  test('envia um e-mail', () => {
     URLS.map(url => nock(url.baseURL)
       .defaultReplyHeaders(defaultReplyHeaders)
       .options('/email')
@@ -43,6 +43,21 @@ describe('testes de envio de e-mail', () => {
       .put(sendSuccess())
       .run();
   });
+
+  test('ocorre erro ao enviar um e-mail', () => {
+    URLS.map(url => nock(url.baseURL)
+      .defaultReplyHeaders(defaultReplyHeaders)
+      .options('/email')
+      .reply(200, null, optionsPermissions)
+      .post('/email')
+      .reply(400));
+
+    return expectSaga(send, { target: 'email' })
+      .withReducer(initialReducer)
+      .withState(currentState)
+      .put(sendError())
+      .run();
+  });
 });
 
 describe('testes de envio de mensagens via API do Telegram', () => {
@@ -54,7 +69,7 @@ describe('testes de envio de mensagens via API do Telegram', () => {
     },
   };
 
-  test('deve enviar uma mensagem via Telegram', () => {
+  test('envia uma mensagem via Telegram', () => {
     URLS.map(url => nock(url.baseURL)
       .defaultReplyHeaders(defaultReplyHeaders)
       .options('/email')
@@ -66,6 +81,21 @@ describe('testes de envio de mensagens via API do Telegram', () => {
       .withReducer(initialReducer)
       .withState(currentState)
       .put(sendSuccess())
+      .run();
+  });
+
+  test('ocorre erro ao enviar uma mensagem via Telegram', () => {
+    URLS.map(url => nock(url.baseURL)
+      .defaultReplyHeaders(defaultReplyHeaders)
+      .options('/email')
+      .reply(200, null, optionsPermissions)
+      .post('/telegram')
+      .reply(400));
+
+    return expectSaga(send, { target: 'telegram' })
+      .withReducer(initialReducer)
+      .withState(currentState)
+      .put(sendError())
       .run();
   });
 });

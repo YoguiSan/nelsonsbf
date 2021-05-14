@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="E:\git\Pessoal\nelsonsbf\src\__tests__\configure.js">
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="6"/>
+  <file path="E:\git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\contact-sagas.test.js">
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="3"/>
     <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="1"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes store criada com sucesso" duration="1"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes persistor criado com sucesso" duration="3"/>
-  </file>
-  <file path="E:\git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\interface-sagas.test.js">
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="4"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="0"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes store criada com sucesso" duration="1"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes persistor criado com sucesso" duration="3"/>
-    <testCase name="testes dos SAGAS de interface deve gravar um novo acesso" duration="13">
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes store criada com sucesso" duration="0"/>
+    <testCase name="configuração de reducer e estado inicial para uso em outros testes persistor criado com sucesso" duration="1"/>
+    <testCase name="testes de envio de e-mail envia um e-mail" duration="146">
       <failure message="SagaTestError: "><![CDATA[SagaTestError: 
 put expectation unmet:
 
@@ -20,21 +14,208 @@ Expected
 { '@@redux-saga/IO': true,
   combinator: false,
   type: 'PUT',
-  payload: { channel: undefined, action: { type: 'SAVE_ACCESS_SUCCESS' } } }
+  payload: { channel: undefined, action: { type: 'SEND_SUCCESS' } } }
+
+Actual:
+------
+1. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: true } } }
+2. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SEND_ERROR',
+        payload: 
+         { status: [TypeError: Cannot read property 'status' of undefined],
+           data: 'Cannot read property \'status\' of undefined' } } } }
+3. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SHOW_MESSAGE',
+        text: 'Ocorreu um erro ao enviar sua mensagem',
+        messageType: 'error',
+        timeout: 5000 } } }
+4. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: false } } }
 
     at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\expectations.js:48:13
     at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:544:7
     at Array.forEach (<anonymous>)
     at checkExpectations (E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:543:18)
-    at processTicksAndRejections (internal/process/task_queues.js:93:5)]]></failure>
+    at processTicksAndRejections (internal/process/task_queues.js:93:5)
+    at async Promise.all (index 0)]]></failure>
     </testCase>
-  </file>
-  <file path="E:\git\Pessoal\nelsonsbf\src\stores\sagas\__tests__\contact-sagas.test.js">
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes reducer foi configurado com sucesso" duration="6"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes estado inicial foi configurado com sucesso" duration="0"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes store criada com sucesso" duration="1"/>
-    <testCase name="configuração de reducer e estado inicial para uso em outros testes persistor criado com sucesso" duration="2"/>
-    <testCase name="testes de envio de e-mail deve enviar um e-mail" duration="62"/>
-    <testCase name="testes de envio de mensagens via API do Telegram deve enviar uma mensagem via Telegram" duration="9"/>
+    <testCase name="testes de envio de e-mail ocorre erro ao enviar um e-mail" duration="31">
+      <failure message="SagaTestError: "><![CDATA[SagaTestError: 
+put expectation unmet:
+
+Expected
+--------
+{ '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: { channel: undefined, action: { type: 'SEND_ERROR' } } }
+
+Actual:
+------
+1. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: true } } }
+2. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SEND_ERROR',
+        payload: 
+         { status: [TypeError: Cannot read property 'status' of undefined],
+           data: 'Cannot read property \'status\' of undefined' } } } }
+3. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SHOW_MESSAGE',
+        text: 'Ocorreu um erro ao enviar sua mensagem',
+        messageType: 'error',
+        timeout: 5000 } } }
+4. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: false } } }
+
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\expectations.js:48:13
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:544:7
+    at Array.forEach (<anonymous>)
+    at checkExpectations (E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:543:18)
+    at processTicksAndRejections (internal/process/task_queues.js:93:5)
+    at async Promise.all (index 0)]]></failure>
+    </testCase>
+    <testCase name="testes de envio de mensagens via API do Telegram envia uma mensagem via Telegram" duration="35">
+      <failure message="SagaTestError: "><![CDATA[SagaTestError: 
+put expectation unmet:
+
+Expected
+--------
+{ '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: { channel: undefined, action: { type: 'SEND_SUCCESS' } } }
+
+Actual:
+------
+1. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: true } } }
+2. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SEND_ERROR',
+        payload: 
+         { status: [TypeError: Cannot read property 'status' of undefined],
+           data: 'Cannot read property \'status\' of undefined' } } } }
+3. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SHOW_MESSAGE',
+        text: 'Ocorreu um erro ao enviar sua mensagem',
+        messageType: 'error',
+        timeout: 5000 } } }
+4. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: false } } }
+
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\expectations.js:48:13
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:544:7
+    at Array.forEach (<anonymous>)
+    at checkExpectations (E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:543:18)
+    at processTicksAndRejections (internal/process/task_queues.js:93:5)
+    at async Promise.all (index 0)]]></failure>
+    </testCase>
+    <testCase name="testes de envio de mensagens via API do Telegram ocorre erro ao enviar uma mensagem via Telegram" duration="62">
+      <failure message="SagaTestError: "><![CDATA[SagaTestError: 
+put expectation unmet:
+
+Expected
+--------
+{ '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: { channel: undefined, action: { type: 'SEND_ERROR' } } }
+
+Actual:
+------
+1. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: true } } }
+2. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SEND_ERROR',
+        payload: 
+         { status: [TypeError: Cannot read property 'status' of undefined],
+           data: 'Cannot read property \'status\' of undefined' } } } }
+3. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: 
+      { type: 'SHOW_MESSAGE',
+        text: 'Ocorreu um erro ao enviar sua mensagem',
+        messageType: 'error',
+        timeout: 5000 } } }
+4. { '@@redux-saga/IO': true,
+  combinator: false,
+  type: 'PUT',
+  payload: 
+   { channel: undefined,
+     action: { type: 'TOGGLE_LOADING', element: null, loading: false } } }
+
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\expectations.js:48:13
+    at E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:544:7
+    at Array.forEach (<anonymous>)
+    at checkExpectations (E:\git\Pessoal\nelsonsbf\node_modules\redux-saga-test-plan\lib\expectSaga\index.js:543:18)
+    at processTicksAndRejections (internal/process/task_queues.js:93:5)
+    at async Promise.all (index 0)]]></failure>
+    </testCase>
   </file>
 </testExecutions>
