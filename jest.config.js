@@ -1,17 +1,17 @@
 module.exports = {
   collectCoverage: true,
-  collectCoverageFrom: [
-    '**/src/stores/sagas/*.{js,jsx}',
-    '!**/src/stores/sagas/index.{js,jsx}',
-    '**/src/utils/*.{js,jsx}',
-    '!**/src/utils/index.{js,jsx}',
-  ],
+  // collectCoverageFrom: [
+  //   '**/src/stores/sagas/*.{js,jsx}',
+  //   '!**/src/stores/sagas/index.{js,jsx}',
+  //   '**/src/utils/*.{js,jsx}',
+  //   '!**/src/utils/index.{js,jsx}',
+  // ],
   coverageDirectory: './coverage/',
   coverageThreshold: {
     global: {
-      branches: 70,
-      functions: 70,
-      lines: 70,
+      branches: 80,
+      functions: 80,
+      lines: 80,
       statements: 10,
     },
   },

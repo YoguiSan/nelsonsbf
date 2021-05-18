@@ -64,11 +64,23 @@
     "externalLogo": false,
     "companyName": "Nova Tendência",
     "startDate": "03-2019",
+    "endDate": "05-2021",
     "jobTitle": {
       "ptBR": "Desenvolvedor Web Front End",
       "en": "Front End Web Developer"
     },
     "jobDescription": "Desenvolvimento web focado em front end, utilizando React.js e tecnologias associadas (Javascript, CSS, HTML5, etc.)",
     "income": 2700.00
+  }, {
+    "logoUrl": "stefanini.png",
+    "externalLogo": false,
+    "companyName": "Stefanini",
+    "startDate": "05-2021",
+    "jobTitle": {
+      "ptBR": "Desenvolvedor Web Front End",
+      "en": "Front End Web Developer"
+    },
+    "jobDescription": "Desenvolvimento web full stack, utilizando React.js e Node,js",
+    "income": 5500.00
   }
 ]

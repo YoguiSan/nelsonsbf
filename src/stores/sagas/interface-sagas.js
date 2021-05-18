@@ -7,9 +7,7 @@ import {
 
 import { Types, Creators } from '../ducks/interface';
 
-import AccessService from '../../services/access';
-
-const api = new AccessService();
+import api from '../../services/access';
 
 const { toggleLoading: toggleLoadingCreator, showMessage } = Creators;
 

@@ -3,6 +3,7 @@ import nock from 'nock';
 
 import { send } from '../contact-sagas';
 import { Creators } from '../../ducks/contact';
+import { Creators as InterfaceCreators } from '../../ducks/interface';
 
 import TestConfig from '../../../__tests__/configure';
 
@@ -19,6 +20,11 @@ const {
   sendError,
 } = Creators;
 
+const {
+  showMessage,
+  toggleLoading,
+} = InterfaceCreators;
+
 describe('testes de envio de e-mail', () => {
   const currentState = {
     ...initialState,
@@ -30,7 +36,7 @@ describe('testes de envio de e-mail', () => {
   };
 
   test('envia um e-mail', () => {
-    URLS.map(url => nock(url.baseURL)
+    URLS.map((url) => nock(url.baseURL)
       .defaultReplyHeaders(defaultReplyHeaders)
       .options('/email')
       .reply(200, null, optionsPermissions)
@@ -40,12 +46,18 @@ describe('testes de envio de e-mail', () => {
     return expectSaga(send, { target: 'email' })
       .withReducer(initialReducer)
       .withState(currentState)
+      .put(toggleLoading({ loading: true }))
+      .put(showMessage({
+        messageType: 'success',
+        text: 'Mensagem enviada',
+      }))
       .put(sendSuccess())
+      .put(toggleLoading({ loading: false }))
       .run();
   });
 
   test('ocorre erro ao enviar um e-mail', () => {
-    URLS.map(url => nock(url.baseURL)
+    URLS.map((url) => nock(url.baseURL)
       .defaultReplyHeaders(defaultReplyHeaders)
       .options('/email')
       .reply(200, null, optionsPermissions)
@@ -55,7 +67,13 @@ describe('testes de envio de e-mail', () => {
     return expectSaga(send, { target: 'email' })
       .withReducer(initialReducer)
       .withState(currentState)
+      .put(toggleLoading({ loading: true }))
+      .put(showMessage({
+        messageType: 'error',
+        text: 'Ocorreu um erro ao enviar sua mensagem',
+      }))
       .put(sendError())
+      .put(toggleLoading({ loading: false }))
       .run();
   });
 });
@@ -70,7 +88,7 @@ describe('testes de envio de mensagens via API do Telegram', () => {
   };
 
   test('envia uma mensagem via Telegram', () => {
-    URLS.map(url => nock(url.baseURL)
+    URLS.map((url) => nock(url.baseURL)
       .defaultReplyHeaders(defaultReplyHeaders)
       .options('/email')
       .reply(200, null, optionsPermissions)
@@ -80,12 +98,18 @@ describe('testes de envio de mensagens via API do Telegram', () => {
     return expectSaga(send, { target: 'telegram' })
       .withReducer(initialReducer)
       .withState(currentState)
+      .put(toggleLoading({ loading: true }))
+      .put(showMessage({
+        messageType: 'success',
+        text: 'Mensagem enviada',
+      }))
       .put(sendSuccess())
+      .put(toggleLoading({ loading: false }))
       .run();
   });
 
   test('ocorre erro ao enviar uma mensagem via Telegram', () => {
-    URLS.map(url => nock(url.baseURL)
+    URLS.map((url) => nock(url.baseURL)
       .defaultReplyHeaders(defaultReplyHeaders)
       .options('/email')
       .reply(200, null, optionsPermissions)
@@ -95,7 +119,13 @@ describe('testes de envio de mensagens via API do Telegram', () => {
     return expectSaga(send, { target: 'telegram' })
       .withReducer(initialReducer)
       .withState(currentState)
+      .put(toggleLoading({ loading: true }))
       .put(sendError())
+      .put(showMessage({
+        messageType: 'error',
+        text: 'Ocorreu um erro ao enviar sua mensagem',
+      }))
+      .put(toggleLoading({ loading: false }))
       .run();
   });
 });
