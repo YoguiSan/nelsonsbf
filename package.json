@@ -35,7 +35,7 @@
     "test:watch": "jest --watch",
     "lint": "node node_modules\\eslint\\bin\\eslint.js .\\src\\",
     "lint:fix": "node node_modules\\eslint\\bin\\eslint.js .\\src\\ --fix",
-    "commit": "git pull && git add . && git commit && git push",
+    "commit": "git pull && git add . && git cz && git push",
     "push": "npm run commit",
     "merge-master": "git checkout master && git pull && git merge develop && git push && git checkout develop",
     "push-merge-master": "npm run push && npm run merge-master",
@@ -63,6 +63,8 @@
     "@babel/preset-flow": "^7.9.0",
     "@babel/runtime": "^7.9.6",
     "@wojtekmaj/enzyme-adapter-react-17": "^0.6.1",
+    "commitizen": "^4.2.4",
+    "cz-conventional-changelog": "^3.2.0",
     "enzyme": "^3.11.0",
     "eslint": "^7.26.0",
     "eslint-config-airbnb": "^18.2.1",
@@ -81,6 +83,11 @@
   "husky": {
     "hooks": {
       "pre-commit": "npm run lint:fix & npm run build"
+    }
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
     }
   }
 }

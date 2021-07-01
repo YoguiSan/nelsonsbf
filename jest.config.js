@@ -21,5 +21,4 @@ module.exports = {
   // testURL: 'https://localhost',
   verbose: true,
   testResultsProcessor: 'jest-sonar-reporter',
-  verbose: true,
 };

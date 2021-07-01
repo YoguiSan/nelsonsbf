@@ -6,7 +6,6 @@ import storage from 'redux-persist/lib/storage';
 import Sagas from './sagas';
 import Reducers from './ducks';
 
-
 const initializeStore = () => {
   const composeEnhancers = (window && window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__) || compose;
 
@@ -22,11 +21,11 @@ const initializeStore = () => {
     persistedReducer,
     composeEnhancers(applyMiddleware(sagaMiddleware)),
   );
-  Sagas.map(Saga => sagaMiddleware.run(Saga));
+  Sagas.map((Saga) => sagaMiddleware.run(Saga));
 
   return createdStore;
 };
 
-export const runPersistor = Store => persistStore(Store);
+export const runPersistor = (Store) => persistStore(Store);
 
 export default initializeStore;
