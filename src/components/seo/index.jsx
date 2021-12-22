@@ -58,12 +58,13 @@ SEO.propTypes = {
   description: string,
   image: string,
   article: bool,
-}
+};
+
 SEO.defaultProps = {
   title: null,
   description: null,
   image: null,
   article: false,
-}
+};
 
 export default SEO;
