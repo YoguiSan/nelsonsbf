@@ -27,11 +27,11 @@ jobs:
             - v1-dependencies-{{ checksum "package.json" }}
             # fallback to using the latest cache if no exact match is found
             - v1-dependencies-
-
+      # Update npm
+      - run: sudo npm i -g npm@latest
       # - install/update Create React App
       - run: sudo npm update -g create-react-app
-      # - run: yarn install
-      - run: npm install
+      - run: sudo npm install
 
       - save_cache:
           paths:
@@ -39,7 +39,7 @@ jobs:
           key: v1-dependencies-{{ checksum "package.json" }}
 
       # run deploy!
-      - run: CI=false npm run deploy
+      - run: sudo CI=false npm run deploy
       
     workflows:
         version: 2
