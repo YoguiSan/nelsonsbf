@@ -30,7 +30,7 @@ jobs:
       # Update npm
       - run: sudo npm i -g npm@latest
       # - install/update Create React App
-      - run: sudo npm update -g create-react-app
+      - run: sudo npm i -g create-react-app@latest
       - run: sudo npm install
 
       - save_cache:
