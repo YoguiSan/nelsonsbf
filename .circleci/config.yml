@@ -39,7 +39,7 @@ jobs:
           key: v1-dependencies-{{ checksum "package.json" }}
 
       # run deploy!
-      - run: sudo CI=false npm run deploy
+      - run: sudo npm run deploy CI=false
       
     workflows:
         version: 2
