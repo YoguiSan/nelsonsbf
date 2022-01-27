@@ -7,13 +7,13 @@
     "@fortawesome/free-solid-svg-icons": "^5.15.1",
     "@fortawesome/react-fontawesome": "^0.1.14",
     "axios": "^0.21.1",
-    "bootstrap": "^4.5.0",
     "formatadores": "^1.5.2",
     "gatsby": "^4.4.0",
     "gatsby-plugin-google-analytics": "^4.4.0",
     "gatsby-plugin-sass": "^5.4.0",
     "mutationobserver-shim": "^0.3.5",
     "prop-types": "^15.7.2",
+    "pure-ui": "file:../pure-ui",
     "react": "^17.0.2",
     "react-bootstrap": "^1.0.1",
     "react-dom": "^17.0.2",
@@ -42,7 +42,9 @@
     "push:merge-master": "npm run push && npm run merge:master",
     "update-browserslist": "npx browserslist@latest --update-db",
     "update-caniuse": "npm run update-browserslist",
-    "update-formatadores": "npm i -S formatadores@latest"
+    "update-formatadores": "npm i -S formatadores@latest",
+    "update-pure-ui": "npm i -S pure-ui@latest",
+    "update-pure-ui:local": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\"
   },
   "eslintConfig": {
     "extends": "react-app"

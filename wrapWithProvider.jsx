@@ -3,6 +3,10 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
+// import ErrorBoundary from 'react-error-boundary';
+import Layout from './src/components/Layout';
+// import FallbackComponent from './src/components/fallback-component';
+
 import createStore, { runPersistor } from './src/stores';
 
 import GlobalStyle from './GlobalStyles';
@@ -26,7 +30,9 @@ const Wrapper = ({ element }) => {
           ? (
             <Provider store={Store}>
               <PersistGate loading={null} persistor={Persistor}>
-                {element}
+                <Layout>
+                  {element}
+                </Layout>
               </PersistGate>
             </Provider>
           )

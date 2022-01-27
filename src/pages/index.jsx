@@ -1,24 +1,18 @@
 import React from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
+import { Grid, Title } from 'pure-ui';
 
-import Container from './Container';
+import Config from '../config';
 
-import Layout from '../components/Layout';
-import FallbackComponent from '../components/fallback-component';
-import Routes from '../router';
+const { homepage } = Config;
 
-import 'bootstrap/dist/css/bootstrap.css';
+function Index() {
+  window.location = homepage;
 
-const Index = () => (
-  <Container>
-    <ErrorBoundary
-      FallbackComponent={FallbackComponent}
-    >
-      <Layout>
-        <Routes />
-      </Layout>
-    </ErrorBoundary>
-  </Container>
-);
+  return (
+    <Grid>
+      <Title>Redirecionando para a homepage...</Title>
+    </Grid>
+  );
+}
 
 export default Index;

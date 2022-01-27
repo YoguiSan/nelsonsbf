@@ -1,58 +1,74 @@
 import React from 'react';
 import { Link } from 'gatsby';
+
 import {
-  Container,
-  Col,
+  Grid,
   Row,
-} from 'react-bootstrap';
+  Column,
+  Image,
+} from 'pure-ui';
 
 import MainContainer from './Container';
 
 import ProfilePic from '../../assets/img/me-squared.jpg';
 import WorkingMan from '../../assets/img/man-desk-job-DESKJOB0917.jpg';
 import Graphs from '../../assets/img/laptop-graphs.jpg';
+import ReactLogo from '../../assets/img/React.js_logo-512.png';
 
-const Main = () => (
-  <MainContainer>
-    <Container>
-      <Row>
-        <Col xs="12" md="8" lg="8">
-          <figure id="profile-pic">
-            <img
+function Main() {
+  return (
+    <MainContainer>
+      <Grid narrow condensed>
+        <Row>
+          <Column
+            narrow
+            condensed
+            extraSmall="12"
+            medium="8"
+            large="8"
+          >
+            <Image
               alt="Nelson Salles de Barros Filho"
               src={ProfilePic}
+              backgroundImage={ReactLogo}
             />
-          </figure>
-        </Col>
+          </Column>
 
-        <Col xs="12" md="4" lg="4">
-          <Link
-            to="/experiences"
-          >
-            <figure>
-              <img
-                alt="Experiências profissionais"
-                src={WorkingMan}
-              />
-              <figcaption>Experiências profissionais</figcaption>
-            </figure>
-          </Link>
+          <Column extraSmall="12" medium="4" large="4">
+            <Row
+              narrow
+              condensed
+            >
+              <Column
+                narrow
+                condensed
+              >
+                <Link
+                  to="/experiences"
+                >
+                  <Image
+                    alt="Experiências profissionais"
+                    src={WorkingMan}
+                    caption="Experiências profissionais"
+                  />
+                </Link>
 
-          <Link
-            to="/skills"
-          >
-            <figure>
-              <img
-                alt="Habilidades e competências"
-                src={Graphs}
-              />
-              <figcaption>Habilidades e competências</figcaption>
-            </figure>
-          </Link>
-        </Col>
-      </Row>
-    </Container>
-  </MainContainer>
-);
+                <Link
+                  to="/skills"
+                >
+                  <Image
+                    alt="Habilidades e competências"
+                    src={Graphs}
+                    caption="Habilidades e competências"
+                  />
+                </Link>
+              </Column>
+            </Row>
+          </Column>
+        </Row>
+      </Grid>
+    </MainContainer>
+  );
+}
 
 export default Main;

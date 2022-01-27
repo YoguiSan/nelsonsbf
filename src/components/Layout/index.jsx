@@ -1,21 +1,37 @@
 import React from 'react';
+import { TopMenu } from 'pure-ui';
 import { element } from 'prop-types';
 
+import { NavItems } from '../../assets/json';
+import Config from '../../config';
+
 import Container from './Container';
-import TopMenu from '../top-menu';
-import Footer from '../footer';
+// import Footer from '../footer';
+
+import Colors from '../../utils/colors';
+
 import SEO from '../seo';
 
-const Layout = ({ children }) => {
+const { language } = Config;
+
+function Layout({ children }) {
   return (
     <Container>
       <SEO />
-      <TopMenu />
+      <TopMenu
+        menuBorderBottom="none"
+        menuItems={NavItems[language?.toUpperCase().replace('-', '_')]}
+        menuItemWidth={10}
+        unit="rem"
+        background={Colors.glass}
+        menuDropdownBackground="white"
+        menuItemBackground="none"
+      />
       {children}
-      <Footer />
+      {/* <Footer /> */}
     </Container>
   );
-};
+}
 
 Layout.propTypes = {
   children: element.isRequired,

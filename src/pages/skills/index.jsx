@@ -1,12 +1,12 @@
 import React from 'react';
 import {
-  Container,
+  Grid,
   Row,
-  Col,
+  Column,
   ProgressBar,
-} from 'react-bootstrap';
+  Title,
+} from 'pure-ui';
 
-import Layout from '../../components/Layout';
 import SkillsContainer from './Container';
 
 import ScreenIcon from '../../assets/img/screen.svg';
@@ -19,21 +19,24 @@ function sort(inputs) {
   const inputComponent = [];
 
   inputs.map((input) => {
-    let variant;
-    if (input.level < 50) variant = 'danger';
-    else if (input.level < 70) variant = 'warning';
-    else if (input.level >= 70) variant = 'success';
+    let type;
+    if (input.level < 30) type = 'fatal';
+    if (input.level < 50) type = 'error';
+    else if (input.level < 70) type = 'warning';
+    else if (input.level < 80) type = 'info';
+    else if (input.level >= 80) type = 'success';
 
     inputComponent.push(
-      <section>
-        <h4>
-          {input.name}
-        </h4>
-        <ProgressBar
-          now={input.level}
-          variant={variant}
+      <Column extraSmall={12}>
+        <Title
+          type="h4"
+          text={input.name}
         />
-      </section>,
+        <ProgressBar
+          progress={input.level}
+          type={type}
+        />
+      </Column>,
     );
     return input;
   });
@@ -41,7 +44,7 @@ function sort(inputs) {
   return inputComponent;
 }
 
-const Skills = () => {
+function Skills() {
   const {
     0: {
       web: {
@@ -58,60 +61,70 @@ const Skills = () => {
   const backendComponent = sort(backend);
   const graphicsComponent = sort(graphics);
 
-  return (
-    <Layout>
-      <SkillsContainer>
-        <Container>
-          <article id="web-container">
-            <h2>Web</h2>
-            <Row>
-              <Col
-                xs={12}
-                sm={12}
-                md={6}
-              >
-                <h3>
-                  <span>
-                    <img alt="" className="icon" src={ScreenIcon} />
-                  </span>
-                  Frontend
-                </h3>
-                {frontendComponent}
-              </Col>
-              <Col
-                xs={12}
-                sm={12}
-                md={6}
-              >
-                <h3>
-                  <span>
-                    <img alt="" className="icon" src={ServerIcon} />
-                  </span>
-                  Backend
-                </h3>
-                {backendComponent}
-              </Col>
-            </Row>
-          </article>
+  const iconProps = {
+    iconWidth: 3,
+    iconHeight: 3,
+    iconPosition: 'left',
+    unit: 'rem',
+  };
 
-          <article id="graphics-container">
-          <h2>
-            <img alt="" className="icon" src={GraphicsIcon} />
-            Gráficos
-          </h2>
-            <Row>
-              <Col
-                xs={12}
-                sm={12}
-                md={6}
-              >
-                {graphicsComponent}
-              </Col>
-            </Row>
-          </article>
-        </Container>
-      </SkillsContainer>
-    </Layout>
+  return (
+    <SkillsContainer>
+      <Grid>
+        <Row>
+          <Column extraSmall={12}>
+            <Title type="h2" text="Web" />
+          </Column>
+        </Row>
+        <Row>
+          <Column
+            extraSmall={12}
+            small={12}
+            medium={6}
+          >
+            <Title
+              {...iconProps}
+              type="h3"
+              text="Frontend"
+              icon={ScreenIcon}
+            />
+            {frontendComponent}
+          </Column>
+          <Column
+            extraSmall={12}
+            small={12}
+            medium={6}
+          >
+            <Title
+              {...iconProps}
+              type="h3"
+              text="Backend"
+              icon={ServerIcon}
+            />
+            {backendComponent}
+          </Column>
+        </Row>
+      </Grid>
+      <Grid>
+        <Row>
+          <Title
+            type="subtitle"
+            text="Gráficos"
+            icon={GraphicsIcon}
+            {...iconProps}
+          />
+        </Row>
+        <Row>
+          <Column
+            extraSmall={12}
+            small={12}
+            medium={6}
+          >
+            {graphicsComponent}
+          </Column>
+        </Row>
+      </Grid>
+    </SkillsContainer>
   );
 };
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useLocation } from '@reach/router';
+ import { useLocation } from '@reach/router';
 import { useStaticQuery, graphql } from 'gatsby';
 import { string, bool } from 'prop-types';
 
@@ -22,7 +22,7 @@ const SEO = ({
   }
 `;
 
-  const { pathname } = useLocation();
+  const { pathname } = window.location;
   const { site } = useStaticQuery(query);
   const {
     defaultTitle,

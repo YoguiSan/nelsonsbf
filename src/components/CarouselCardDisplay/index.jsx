@@ -5,6 +5,7 @@ import {
   string,
 } from 'prop-types';
 import React from 'react';
+/*
 import {
   Col, Row,
   Carousel,
@@ -13,6 +14,7 @@ import {
   Button,
   Container,
 } from 'react-bootstrap';
+*/
 import { useDispatch, useSelector } from 'react-redux';
 
 import DefaultImage from '../../assets/img/no-image.jpg';
@@ -43,68 +45,9 @@ const CarouselCardDisplay = ({
     }
 
     if (selectedDisplay[target] === 'carousel') {
-      display.push(
-        <Carousel.Item className="w-100">
-          <img
-            className="d-block w-100"
-            alt={name}
-            src={logo}
-          />
-          <Carousel.Caption
-            className="text-light"
-          >
-            <h3>
-              {url
-                ? (
-                  <a href={url}>{name}</a>
-                )
-                : name
-            }
-            </h3>
-            {period && (
-              <p>
-                {period}
-              </p>
-            )}
-            <Accordion>
-              <Card>
-                <Accordion.Toggle as={Button} variant="link" eventKey="0">
-                  Ver detalhes
-                </Accordion.Toggle>
-                <Accordion.Collapse eventKey="0">
-                  <Card.Body>
-                    {description}
-                  </Card.Body>
-                </Accordion.Collapse>
-              </Card>
-            </Accordion>
-          </Carousel.Caption>
-        </Carousel.Item>,
-      );
+      display.push();
     } else if (selectedDisplay[target] === 'cards') {
-      display.push(
-        <Card
-          className="col-sm-12 col-md-4"
-        >
-          <Card.Img src={logo} />
-          <Card.Body>
-            <Card.Title>
-              {url
-                ? (
-                  <a href={url}>{name}</a>
-                )
-                : name
-              }
-            </Card.Title>
-            <Card.Subtitle>
-              {period}
-            </Card.Subtitle>
-            <Card.Text>
-              {description}
-            </Card.Text>
-          </Card.Body>
-        </Card>,
-      );
+      display.push();
     }
     return display;
   });
@@ -153,15 +96,7 @@ const CarouselCardDisplay = ({
           {
             selectedDisplay[target] === 'carousel'
               ? (
-                <Carousel
-                  keyboard
-                  fade
-                  pauseOnHover
-                  touch
-                  className="w-100"
-                >
-                  {display}
-                </Carousel>
+                null
               )
               : display
           }

@@ -1,8 +1,15 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Router } from '@reach/router';
 import { useDispatch, useSelector } from 'react-redux';
 // import PropTypes from 'prop-types';
-import { Spinner, Modal, Toast } from 'react-bootstrap';
+// import { Spinner, Modal, Toast } from 'react-bootstrap';
+
+import {
+  Loader,
+  // Message,
+} from 'pure-ui';
+
+/*
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 
 import {
@@ -10,26 +17,32 @@ import {
   faTimes,
   faExclamation,
 } from '@fortawesome/free-solid-svg-icons';
+*/
 
-import { Creators as InterfaceCreators } from '../stores/ducks/interface';
+// import { Creators as InterfaceCreators } from '../stores/ducks/interface';
 
 import Container from './Container';
 
 import Main from '../pages/main';
+/*
 import Experiences from '../pages/experiences';
 import ProjectsRoutes from '../pages/projects/routes';
 import Skills from '../pages/skills';
 import Contact from '../pages/contact';
 import DependenciesList from '../pages/dependencies-list';
+*/
 
-const Routes = () => {
+function Routes() {
+  /*
   const {
     interfaceState: {
       loading,
-      message = {},
+      // message = {},
     },
-  } = useSelector(state => state);
+  } = useSelector((state) => state);
+  */
 
+  /*
   const dispatch = useDispatch();
 
   const {
@@ -37,10 +50,13 @@ const Routes = () => {
     toggleLoading,
     clearMessage,
   } = InterfaceCreators;
+  */
 
+  /*
   const { location = {} } = window;
 
   const { pathname: url } = location;
+  */
 
   /*
   useEffect(() => {
@@ -50,85 +66,42 @@ const Routes = () => {
   }, [loading]);
   */
 
+  /*
   useEffect(() => {
     dispatch(saveAccess({ url }));
   }, [url]);
+  */
 
-  const randomLoader = Math.random();
+  // const { text, messageType = 'warning', timeout } = message;
 
-  const { text, messageType = 'warning', timeout } = message;
-
-  const showToast = text && timeout;
+  // const showToast = text && timeout;
 
   return (
     <Container id="main-router-container">
-      <Modal
-        id="modal-loading"
-        size="lg"
-        aria-labelledby="contained-modal-title-vcenter"
-        centered
-        show={loading}
-      >
-        <Modal.Body>
-          <Spinner animation={randomLoader > 0.5 ? 'border' : 'grow'} role="status" />
-        </Modal.Body>
-      </Modal>
-      <Toast
-        id="toast-messages"
-        show={showToast || false}
-        delay={timeout}
-        onClose={() => dispatch(clearMessage())}
-        autohide
-      >
-        <Toast.Header className="">
-          {
-            (messageType === 'success' && (
-              <>
-                <Icon
-                  icon={faCheck}
-                  size="lg"
-                  color="green"
-                />
-                Sucesso
-              </>
-            ))
-            || (messageType === 'warning' && (
-              <>
-                <Icon
-                  icon={faExclamation}
-                  size="lg"
-                  color="orange"
-                />
-                Alerta
-              </>
-            ))
-            || (messageType === 'error' && (
-              <>
-                <Icon
-                  icon={faTimes}
-                  size="lg"
-                  color="red"
-                />
-                Erro
-              </>
-            ))
-          }
-        </Toast.Header>
-        <Toast.Body>
-          {text}
-        </Toast.Body>
-      </Toast>
+      {/*
+      <Loader
+        open={loading}
+        random
+      />
+      <Message
+        text={text}
+        type={messageType}
+        timeout={timeout}
+      />
+      */}
       <Router basepath="/">
+        {/*
         <Main path="/" />
         <Skills path="/skills" />
         <Experiences path="/experiences" />
         <ProjectsRoutes path="/projects" />
         <Contact path="/contact" />
-        <DependenciesList path="/dependencies-list" />
+        <DependnciesList path="/dependencies-list" />
+        */}
       </Router>
     </Container>
   );
-};
+}
 
 Routes.propTypes = {
 

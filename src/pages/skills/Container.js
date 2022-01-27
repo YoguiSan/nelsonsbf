@@ -23,10 +23,6 @@ export default styles.main`
   width: 3rem;
 }
 
-article {
-  margin-bottom: 1rem;
-}
-
 @media all and (max-width: 560px) {
   .row .col-sm-12 {
     margin-bottom: 1rem;

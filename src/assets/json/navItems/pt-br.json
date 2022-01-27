@@ -1,0 +1,10 @@
+{
+  "Página inicial": "/",
+  "Experiências": "/experiences",
+  "Habilidades": "/skills",
+  "Projetos": {
+    "Web": "/projects/web",
+    "Música": "/projects/music"
+  },
+  "Contato": "/contact"
+}
