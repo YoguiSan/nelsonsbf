@@ -1,21 +1,22 @@
+import React from 'react';
+
+import {
+  Grid,
+  Row,
+  Column,
+  Card,
+  Carousel,
+  Button,
+} from 'pure-ui';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   arrayOf,
   node,
   shape,
   string,
 } from 'prop-types';
-import React from 'react';
-/*
-import {
-  Col, Row,
-  Carousel,
-  Accordion,
-  Card,
-  Button,
-  Container,
-} from 'react-bootstrap';
-*/
-import { useDispatch, useSelector } from 'react-redux';
+
+import Container from './Container';
 
 import DefaultImage from '../../assets/img/no-image.jpg';
 
@@ -24,10 +25,11 @@ import { Creators } from '../../stores/ducks/interface';
 const CarouselCardDisplay = ({
   list,
   target,
+  classes = [],
 }) => {
   const display = [];
 
-  const { selectedDisplay } = useSelector(state => state.interfaceState);
+  const { selectedDisplay } = useSelector((state) => state.interfaceState);
   const dispatch = useDispatch();
   const { changeViewmode } = Creators;
 
@@ -45,68 +47,120 @@ const CarouselCardDisplay = ({
     }
 
     if (selectedDisplay[target] === 'carousel') {
-      display.push();
+      display.push({
+        src: logo,
+        alt: name,
+        caption: `${name}${period ? ` - ${period}` : ''}`,
+      });
     } else if (selectedDisplay[target] === 'cards') {
-      display.push();
+      display.push({
+        image: logo,
+        imageAlt: name,
+        title: url ? (
+          <a href={url}>{name}</a>
+        ) : name,
+        subtitle: period,
+        text: description,
+      });
     }
+
     return display;
   });
 
   return (
-    <Container className="carousel-card-container">
-      <Row>
-        <Col className="d-flex justify-content-center">
-          <Button
-            active={
-              selectedDisplay[target] === 'carousel'
-                || false
-            }
-            variant={
-              selectedDisplay[target] !== 'carousel'
-                ? 'outline-secondary'
-                : 'primary'
-            }
-            onClick={() => dispatch(changeViewmode({ target, value: 'carousel' }))}
+    <Container>
+      <Grid>
+        <Row>
+          <Column
+            justifyContent="center"
           >
-            Visualização em carrossel
-          </Button>
+            <Button
+              active={
+                selectedDisplay[target] === 'carousel'
+                  || false
+              }
+              variant={
+                selectedDisplay[target] !== 'carousel'
+                  ? 'outlined'
+                  : 'primary'
+              }
+              color={
+                selectedDisplay[target] !== 'carousel'
+                  ? 'gray'
+                  : 'primary'
+              }
+              fontColor={
+                selectedDisplay[target] !== 'carousel'
+                  ? 'gray'
+                  : 'white'
+              }
+              onClick={() => dispatch(changeViewmode({ target, value: 'carousel' }))}
+              text="Visualização em carrossel"
+            />
 
-          <Button
-            active={
-              selectedDisplay[target] === 'cards'
-                || false
-            }
-            variant={
-              selectedDisplay[target] !== 'cards'
-                ? 'outline-secondary'
-                : 'primary'
-            }
-            onClick={() => dispatch(changeViewmode({ target, value: 'cards' }))}
+            <Button
+              active={
+                selectedDisplay[target] === 'cards'
+                  || false
+              }
+              variant={
+                selectedDisplay[target] !== 'cards'
+                  ? 'outlined'
+                  : 'primary'
+              }
+              color={
+                selectedDisplay[target] !== 'cards'
+                  ? 'white'
+                  : 'primary'
+              }
+              fontColor={
+                selectedDisplay[target] !== 'cards'
+                  ? 'gray'
+                  : 'white'
+              }
+              onClick={() => dispatch(changeViewmode({ target, value: 'cards' }))}
+              text="Visualização em cards"
+            />
+          </Column>
+        </Row>
+        <Row>
+          <Column
+            small={12}
+            medium={8}
           >
-            Visualização em cards
-          </Button>
-        </Col>
-      </Row>
-      <Row className="d-flex justify-content-center">
-        <Col
-          sm={12}
-          md={8}
-          className="d-flex flex-wrap justify-content-between"
-        >
-          {
-            selectedDisplay[target] === 'carousel'
-              ? (
-                null
-              )
-              : display
-          }
-        </Col>
-      </Row>
+            {
+              (selectedDisplay[target] === 'carousel'
+                && (
+                  <Carousel images={display} />
+                ))
+                || (selectedDisplay[target] === 'cards' && (
+                  <Row condensed narrow>
+                    {display.map((card) => (
+                      <Column
+                        extraSmall={12}
+                        medium={4}
+                      >
+                        <Card
+                          classes={[
+                            ...classes,
+                          ]}
+                          {...card}
+                        />
+                      </Column>
+                    ))}
+                  </Row>
+                ))
+            }
+          </Column>
+        </Row>
+      </Grid>
     </Container>
   );
 };
 
-CarouselCardDisplay.defaultProps = {};
+CarouselCardDisplay.defaultProps = {
+  classes: [],
+};
 
 CarouselCardDisplay.propTypes = {
   list: arrayOf(shape({
@@ -116,6 +170,7 @@ CarouselCardDisplay.propTypes = {
     logo: node,
   })).isRequired,
   target: string.isRequired,
+  classes: arrayOf(string),
 };
 
 export default CarouselCardDisplay;

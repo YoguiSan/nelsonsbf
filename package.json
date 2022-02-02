@@ -44,7 +44,8 @@
     "update-caniuse": "npm run update-browserslist",
     "update-formatadores": "npm i -S formatadores@latest",
     "update-pure-ui": "npm i -S pure-ui@latest",
-    "update-pure-ui:local": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\"
+    "update-pure-ui:local": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\",
+    "update-pure-ui:local-start": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\ && npm start"
   },
   "eslintConfig": {
     "extends": "react-app"

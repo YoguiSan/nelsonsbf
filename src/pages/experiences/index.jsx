@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Container from './Container';
-import Layout from '../../components/Layout';
 import CarouselCardDisplay from '../../components/CarouselCardDisplay';
 
 import experiencesList from './experiences.json';
@@ -39,14 +38,13 @@ const Experiences = () => {
   experiences = experiences.reverse();
 
   return (
-    <Layout>
-      <Container id="experiences">
-        <CarouselCardDisplay
-          list={experiences}
-          target="experiences"
-        />
-      </Container>
-    </Layout>
+    <Container id="experiences">
+      <CarouselCardDisplay
+        list={experiences}
+        target="experiences"
+        classes={['fixed-height']}
+      />
+    </Container>
   );
 };
 

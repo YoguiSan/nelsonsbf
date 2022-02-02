@@ -1,15 +1,13 @@
 import styles from 'styled-components';
 
-const Container = styles.div`
-.carousel-card-container {
-  .carousel a {
-    color: white;
-  }
+export default styles.div`
+figure {
+  height: 100%;
+  max-width: 100%;
+}
 
-  .card-body a {
-    color: black;
-  }
+h4 a {
+  color: black;
+  cursor: pointer;
 }
 `;
-
-export default Container;

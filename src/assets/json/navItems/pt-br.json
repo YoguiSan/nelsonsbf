@@ -4,6 +4,7 @@
   "Habilidades": "/skills",
   "Projetos": {
     "Web": "/projects/web",
+    "Mobile": "/projects/mobile",
     "Música": "/projects/music"
   },
   "Contato": "/contact"
