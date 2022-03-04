@@ -1,36 +1,38 @@
 import React from 'react';
 import {
   Card,
-  Container,
-  Col,
+  Grid,
   Row,
-} from 'react-bootstrap';
+  Column,
+} from 'pure-ui-react';
 
 const technologiesList = require('./technologies-list.json');
 
 export default () => {
   const technologies = [];
 
-  technologiesList.map(tech => technologies.push(
-    <Col
-      md={Math.floor(12 / (Object.keys(technologiesList).length))}
+  technologiesList.map((tech) => technologies.push(
+    <Column
+      small={12}
+      medium={Math.floor(12 / (Object.keys(technologiesList).length))}
     >
-      <Card>
-        <Card.Img
-          alt={tech.name}
-          src={
-            require(`../../assets/img/${
-              tech.logoUrl
-                ? `${tech.logoUrl}`
-                : 'no-image.jpg'
-            }`).default
+      <Card
+        title={tech.name}
+        subtitle={`Versão: ${tech.version || 'Não informada'}`}
+        image={
+          require(`../../assets/img/${
+            tech.logoUrl
+              ? `${tech.logoUrl}`
+              : 'no-image.jpg'
+          }`).default
+}
+        imageAlt={tech.name}
+        onClick={() => {
+          if (tech.url) {
+            window.location = tech.url;
           }
-          onClick={() => {
-            if (tech.url) {
-              window.location = tech.url;
-            }
-          }}
-        />
+        }}
+      >
         {/*
       <Card.Body>
         <Card.Title>
@@ -51,14 +53,14 @@ export default () => {
       </Card.Body>
         */}
       </Card>
-    </Col>,
+    </Column>,
   ));
 
   return (
-    <Container>
-      <Row className="justify-content-between">
+    <Grid>
+      <Row>
         {technologies}
       </Row>
-    </Container>
+    </Grid>
   );
 };

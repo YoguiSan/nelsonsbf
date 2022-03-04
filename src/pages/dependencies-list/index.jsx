@@ -1,5 +1,5 @@
 import React from 'react';
-import { Table, Container } from 'react-bootstrap';
+// import { Table, Container } from 'react-bootstrap';
 
 import Layout from '../../components/Layout';
 
@@ -9,21 +9,22 @@ const DependenciesList = () => {
   const DependenciesRows = [];
   const DevDependenciesRows = [];
 
-  Object.keys(dependencies).map(depName => DependenciesRows.push(
+  Object.keys(dependencies).map((depName) => DependenciesRows.push(
     <tr>
       <td>{depName}</td>
       <td>{dependencies[depName].replace('^', '')}</td>
     </tr>,
   ));
 
-  Object.keys(devDependencies).map(devDepName => DevDependenciesRows.push(
+  Object.keys(devDependencies).map((devDepName) => DevDependenciesRows.push(
     <tr>
       <td>{devDepName}</td>
       <td>{devDependencies[devDepName].replace('^', '')}</td>
     </tr>,
   ));
 
-  return (
+  return (null
+  /*
     <Layout>
       <main id="dependencies-page">
         <Container className="d-flex flex-wrap justify-content-around">
@@ -55,7 +56,7 @@ const DependenciesList = () => {
         </Container>
       </main>
     </Layout>
-  );
+  */);
 };
 
 export default DependenciesList;

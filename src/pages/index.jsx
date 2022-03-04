@@ -1,5 +1,5 @@
 import React from 'react';
-import { Grid, Title } from 'pure-ui';
+import { Grid, Title } from 'pure-ui-react';
 
 import Config from '../config';
 

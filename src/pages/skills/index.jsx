@@ -5,7 +5,7 @@ import {
   Column,
   ProgressBar,
   Title,
-} from 'pure-ui';
+} from 'pure-ui-react';
 
 import SkillsContainer from './Container';
 
@@ -122,10 +122,15 @@ function Skills() {
           >
             {graphicsComponent}
           </Column>
+          <Column
+            extraSmall={0}
+            small={0}
+            medium={6}
+          />
         </Row>
       </Grid>
     </SkillsContainer>
   );
-};
+}
 
 export default Skills;

@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import {
   Button,
   Card,
-  Container,
+  Grid,
+  Row,
+  Column,
   Modal,
-} from 'react-bootstrap';
+  Form,
+} from 'pure-ui-react';
 import { useDispatch } from 'react-redux';
-import { useForm } from 'react-hook-form';
 
 import Layout from '../../components/Layout';
 import ContactContainer from './Container';
@@ -19,7 +21,6 @@ import { Creators as ContactCreators } from '../../stores/ducks/contact';
 import AllPropTypes from '../../utils/propTypes';
 
 const Contact = () => {
-  const { register, errors, handleSubmit } = useForm();
   const [
     showTelegramForm,
     setShowTelegramForm,
@@ -52,165 +53,103 @@ const Contact = () => {
   const onSubmitEmail = () => dispatch(send({ target: 'email' }));
   const onSubmitTelegram = () => dispatch(send({ target: 'telegram' }));
 
+  const inputsInfo = {
+    variant: 'underlined',
+    required: true,
+  };
+
+  const inputsEmail = [{
+    ...inputsInfo,
+    name: 'email',
+    type: 'email',
+    label: 'Seu e-mail',
+    errorMessage: 'Favor inserir um e-mail válido',
+  }, {
+    ...inputsInfo,
+    name: 'message',
+    type: 'textarea',
+    label: 'Sua mensagem',
+    errorMessage: 'Favor inserir sua mensagem',
+  }];
+
+  const inputsTelegram = [{
+    ...inputsInfo,
+    name: 'telegram',
+    type: 'tel',
+    label: 'Seu telefone',
+    errorMessage: 'Favor inserir um telefone válido',
+  }, {
+    ...inputsInfo,
+    name: 'message',
+    type: 'textarea',
+    label: 'Sua mensagem',
+    errorMessage: 'Favor inserir sua mensagem',
+  }];
+
   return (
     <Layout>
       <ContactContainer id="contact">
-        <Container className="d-flex flex-wrap justify-content-around">
-          <Card
-            className="col-sm-12 col-md-4"
-            onClick={() => toggle('Telegram')}
-          >
-            <Card.Img src={LogoTelegram} />
-            <Card.Title>
-              Enviar mensagem
-            </Card.Title>
-          </Card>
-
-          <Card
-            className="col-sm-12 col-md-4"
-            onClick={() => toggle('Email')}
-          >
-            <Card.Img src={LogoEmail} />
-            <Card.Title>
-              nelsonsbf@protonmail.com
-            </Card.Title>
-          </Card>
-        </Container>
+        <Grid>
+          <Row>
+            <Column
+              extraSmall={12}
+              medium={4}
+            >
+              <Card
+                image={LogoTelegram}
+                imageAlt="Telegram"
+                imageWidth={100}
+                unit="%"
+                title="Enviar mensagem"
+                classes={['contact-card']}
+                onClick={() => toggle('Telegram')}
+              />
+            </Column>
+            <Column
+              extraSmall={12}
+              medium={4}
+            >
+              <Card
+                image={LogoEmail}
+                imageAlt="Email"
+                imageWidth={100}
+                unit="%"
+                title="Enviar e-mail"
+                classes={['contact-card']}
+                onClick={() => toggle('Email')}
+              />
+            </Column>
+          </Row>
+        </Grid>
 
         <Modal
-          id="modal-email"
-          show={showEmailForm}
-          onExit={() => dispatch(clearAllParameters())}
-          onHide={() => dispatch(clearAllParameters())}
+          title="Email"
+          open={showEmailForm}
+          setOpen={setShowEmailForm}
         >
-          <Modal.Header>
-            <Modal.Title>
-              Enviar e-mail
-            </Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            <form action="#" onSubmit={handleSubmit(onSubmitEmail)}>
-              <label
-                id="label-email"
-                htmlFor="email"
-              >
-                <span>
-                  Seu e-mail
-                </span>
-                <input
-                  ref={register({
-                    required: true,
-                    minLength: 5,
-                    maxLength: 256,
-                  })}
-                  className={errors?.email && 'error'}
-                  type="email"
-                  name="email"
-                  id="email"
-                  onChange={event => dispatch(setParameter({
-                    parameter: 'email',
-                    value: event.target.value,
-                  }))}
-                />
-                {errors?.email && <p className="error-message">Este campo é obrigatório</p>}
-              </label>
-
-              <label
-                id="label-email-message"
-                htmlFor="email-message"
-              >
-                <span>Sua mensagem</span>
-                <textarea
-                  ref={register({
-                    required: true,
-                    minLength: 3,
-                    maxLength: 256,
-                  })}
-                  className={errors?.emailMessage && 'error'}
-                  name="emailMessage"
-                  id="email-message"
-                  onChange={event => dispatch(setParameter({
-                    parameter: 'message',
-                    value: event.target.value,
-                  }))}
-                />
-                {errors?.emailMessage && <p className="error-message">Este campo é obrigatório</p>}
-              </label>
-
-              <div className="d-flex justify-content-around">
-                <Button variant="primary" type="submit">
-                  Enviar
-                </Button>
-                <Button variant="danger" onClick={() => toggle('Email')}>
-                  Cancelar
-                </Button>
-              </div>
-            </form>
-          </Modal.Body>
+          <Form
+            onSubmit={onSubmitEmail}
+            onCancel={() => dispatch(clearAllParameters({}))}
+            direction="column"
+            inputs={inputsEmail}
+            inputExtraSmall={12}
+            inputMedium={6}
+            inputLarge={6}
+            inpuExtraLarge={6}
+          />
         </Modal>
 
         <Modal
-          id="modal-telegram"
-          show={showTelegramForm}
-          onExit={() => dispatch(clearAllParameters({}))}
-          onHide={() => dispatch(clearAllParameters({}))}
+          title="Telegram"
+          open={showTelegramForm}
+          setOpen={setShowTelegramForm}
         >
-          <Modal.Header>
-            <Modal.Title>
-              Enviar mensagem via Telegram
-            </Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            <form action="#" onSubmit={handleSubmit(onSubmitTelegram)}>
-              <label
-                id="label-phone"
-                htmlFor="phone"
-              >
-                <span>Seu número</span>
-                <input
-                  ref={register({
-                    required: true,
-                    minLength: 11,
-                    maxLength: 11,
-                  })}
-                  className={errors?.phone && 'error'}
-                  type="number"
-                  name="phone"
-                  id="phone"
-                  onChange={event => dispatch(setParameter({ parameter: 'phone', value: event.target.value }))}
-                />
-                {errors?.phone && <p className="error-message">Este campo é obrigatório</p>}
-              </label>
-
-              <label
-                id="label-telegram-message"
-                htmlFor="telegram-message"
-              >
-                <span>Sua mensagem</span>
-                <textarea
-                  ref={register({
-                    required: true,
-                    minLength: 3,
-                    maxLength: 256,
-                  })}
-                  className={errors?.telegramMessage && 'error'}
-                  name="telegramMessage"
-                  id="telegram-message"
-                  onChange={event => dispatch(setParameter({ parameter: 'message', value: event.target.value }))}
-                />
-                {errors?.telegramMessage && <p className="error-message">Este campo é obrigatório</p>}
-              </label>
-
-              <div className="d-flex justify-content-around">
-                <Button variant="primary" type="submit">
-                  Enviar
-                </Button>
-                <Button variant="danger" onClick={() => toggle('Telegram')}>
-                  Cancelar
-                </Button>
-              </div>
-            </form>
-          </Modal.Body>
+          <Form
+            onSubmit={onSubmitTelegram}
+            onCancel={() => dispatch(clearAllParameters({}))}
+            inputs={inputsTelegram}
+            inputExtraSmall={12}
+          />
         </Modal>
       </ContactContainer>
     </Layout>

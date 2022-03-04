@@ -13,9 +13,8 @@
     "gatsby-plugin-sass": "^5.4.0",
     "mutationobserver-shim": "^0.3.5",
     "prop-types": "^15.7.2",
-    "pure-ui": "file:../pure-ui",
+    "pure-ui-react": "^1.0.17",
     "react": "^17.0.2",
-    "react-bootstrap": "^1.0.1",
     "react-dom": "^17.0.2",
     "react-error-boundary": "^3.1.0",
     "react-helmet": "^6.1.0",
@@ -41,11 +40,12 @@
     "merge:master": "git checkout master && git pull && git merge develop && git push && git checkout develop",
     "push:merge-master": "npm run push && npm run merge:master",
     "update-browserslist": "npx browserslist@latest --update-db",
-    "update-caniuse": "npm run update-browserslist",
-    "update-formatadores": "npm i -S formatadores@latest",
-    "update-pure-ui": "npm i -S pure-ui@latest",
-    "update-pure-ui:local": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\",
-    "update-pure-ui:local-start": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\ && npm start"
+    "update:caniuse": "npm run update-browserslist",
+    "update:formatadores": "npm i -S formatadores@latest",
+    "update:pure-ui": "npm i -S pure-ui-react@latest",
+    "update:pure-ui:start": "npm run update:pure-ui && npm start",
+    "update:pure-ui:local": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\",
+    "update:pure-ui:local:start": "cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\ && npm start"
   },
   "eslintConfig": {
     "extends": "react-app"

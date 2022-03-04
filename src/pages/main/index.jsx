@@ -6,7 +6,7 @@ import {
   Row,
   Column,
   Image,
-} from 'pure-ui';
+} from 'pure-ui-react';
 
 import MainContainer from './Container';
 

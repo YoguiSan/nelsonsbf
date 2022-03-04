@@ -7,7 +7,7 @@ import {
   Card,
   Carousel,
   Button,
-} from 'pure-ui';
+} from 'pure-ui-react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   arrayOf,

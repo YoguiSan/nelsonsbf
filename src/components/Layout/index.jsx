@@ -1,5 +1,5 @@
 import React from 'react';
-import { TopMenu } from 'pure-ui';
+import { TopMenu } from 'pure-ui-react';
 import { element } from 'prop-types';
 
 import { NavItems } from '../../assets/json';

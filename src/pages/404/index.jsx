@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container } from 'react-bootstrap';
+import { Grid } from 'pure-ui-react';
 
 import Container404 from './Container';
 import Random404Component from './components';
@@ -9,9 +9,9 @@ import Layout from '../../components/Layout';
 const Page404 = () => (
   <Layout>
     <Container404 id="page404">
-      <Container>
+      <Grid>
         <Random404Component />
-      </Container>
+      </Grid>
     </Container404>
   </Layout>
 );
