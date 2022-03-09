@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Button,
   Card,
   Grid,
   Row,
@@ -10,7 +9,6 @@ import {
 } from 'pure-ui-react';
 import { useDispatch } from 'react-redux';
 
-import Layout from '../../components/Layout';
 import ContactContainer from './Container';
 
 import LogoTelegram from '../../assets/img/Telegram_logo.svg';
@@ -50,8 +48,12 @@ const Contact = () => {
     return result;
   };
 
-  const onSubmitEmail = () => dispatch(send({ target: 'email' }));
-  const onSubmitTelegram = () => dispatch(send({ target: 'telegram' }));
+  const onSubmitEmail = () => {
+    dispatch(send({ target: 'email' }));
+  };
+  const onSubmitTelegram = () => {
+    dispatch(send({ target: 'telegram' }));
+  };
 
   const inputsInfo = {
     variant: 'underlined',
@@ -64,12 +66,21 @@ const Contact = () => {
     type: 'email',
     label: 'Seu e-mail',
     errorMessage: 'Favor inserir um e-mail válido',
+    onChange: (event) => dispatch(setParameter({
+      parameter: 'email',
+      value: event?.target?.value,
+    })),
   }, {
     ...inputsInfo,
     name: 'message',
     type: 'textarea',
     label: 'Sua mensagem',
     errorMessage: 'Favor inserir sua mensagem',
+    rows: 50,
+    onChange: (event) => dispatch(setParameter({
+      parameter: 'message',
+      value: event?.target?.value,
+    })),
   }];
 
   const inputsTelegram = [{
@@ -78,81 +89,99 @@ const Contact = () => {
     type: 'tel',
     label: 'Seu telefone',
     errorMessage: 'Favor inserir um telefone válido',
+    onChange: (event) => dispatch(setParameter({
+      parameter: 'phone',
+      value: event?.target?.value,
+    })),
   }, {
     ...inputsInfo,
     name: 'message',
     type: 'textarea',
     label: 'Sua mensagem',
     errorMessage: 'Favor inserir sua mensagem',
+    rows: 50,
+    onChange: (event) => dispatch(setParameter({
+      parameter: 'message',
+      value: event?.target?.value,
+    })),
   }];
 
+  const formParameters = {
+    // direction: 'column',
+    inputExtraSmall: 12,
+    inputSmall: 12,
+    inputMedium: 6,
+    inputLarge: 6,
+    inpuExtraLarge: 6,
+    submitButtonText: 'Enviar',
+    cancelButtonText: 'Cancelar',
+  };
+
   return (
-    <Layout>
-      <ContactContainer id="contact">
-        <Grid>
-          <Row>
-            <Column
-              extraSmall={12}
-              medium={4}
-            >
-              <Card
-                image={LogoTelegram}
-                imageAlt="Telegram"
-                imageWidth={100}
-                unit="%"
-                title="Enviar mensagem"
-                classes={['contact-card']}
-                onClick={() => toggle('Telegram')}
-              />
-            </Column>
-            <Column
-              extraSmall={12}
-              medium={4}
-            >
-              <Card
-                image={LogoEmail}
-                imageAlt="Email"
-                imageWidth={100}
-                unit="%"
-                title="Enviar e-mail"
-                classes={['contact-card']}
-                onClick={() => toggle('Email')}
-              />
-            </Column>
-          </Row>
-        </Grid>
-
-        <Modal
-          title="Email"
-          open={showEmailForm}
-          setOpen={setShowEmailForm}
-        >
-          <Form
-            onSubmit={onSubmitEmail}
-            onCancel={() => dispatch(clearAllParameters({}))}
-            direction="column"
-            inputs={inputsEmail}
-            inputExtraSmall={12}
-            inputMedium={6}
-            inputLarge={6}
-            inpuExtraLarge={6}
-          />
-        </Modal>
-
-        <Modal
-          title="Telegram"
-          open={showTelegramForm}
-          setOpen={setShowTelegramForm}
-        >
-          <Form
-            onSubmit={onSubmitTelegram}
-            onCancel={() => dispatch(clearAllParameters({}))}
-            inputs={inputsTelegram}
-            inputExtraSmall={12}
-          />
-        </Modal>
-      </ContactContainer>
-    </Layout>
+    <ContactContainer id="contact">
+      <Grid>
+        <Row>
+          <Column
+            extraSmall={12}
+            medium={4}
+          >
+            <Card
+              image={LogoTelegram}
+              imageAlt="Telegram"
+              imageWidth={100}
+              unit="%"
+              title="Enviar mensagem"
+              classes={['contact-card']}
+              onClick={() => toggle('Telegram')}
+            />
+          </Column>
+          <Column
+            extraSmall={12}
+            medium={4}
+          >
+            <Card
+              image={LogoEmail}
+              imageAlt="Email"
+              imageWidth={100}
+              unit="%"
+              title="Enviar e-mail"
+              classes={['contact-card']}
+              onClick={() => toggle('Email')}
+            />
+          </Column>
+        </Row>
+      </Grid>
+      <Modal
+        title="Email"
+        open={showEmailForm}
+        setOpen={setShowEmailForm}
+      >
+        <Form
+          {...formParameters}
+          onSubmit={onSubmitEmail}
+          onCancel={() => {
+            dispatch(clearAllParameters({}));
+            toggle('Email');
+          }}
+          inputs={inputsEmail}
+        />
+      </Modal>
+      <Modal
+        title="Telegram"
+        open={showTelegramForm}
+        setOpen={setShowTelegramForm}
+      >
+        <Form
+          {...formParameters}
+          onSubmit={onSubmitTelegram}
+          onCancel={() => {
+            dispatch(clearAllParameters({}));
+            toggle('Telegram');
+          }}
+          inputs={inputsTelegram}
+        />
+      </Modal>
+    </ContactContainer>
   );
 };
 

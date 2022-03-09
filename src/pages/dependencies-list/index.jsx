@@ -1,7 +1,4 @@
 import React from 'react';
-// import { Table, Container } from 'react-bootstrap';
-
-import Layout from '../../components/Layout';
 
 import { dependencies, devDependencies } from '../../../package.json';
 

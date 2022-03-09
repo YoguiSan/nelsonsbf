@@ -1,5 +1,5 @@
 import React from 'react';
-import { TopMenu } from 'pure-ui-react';
+import { TopMenu, Loader } from 'pure-ui-react';
 import { element } from 'prop-types';
 
 import { NavItems } from '../../assets/json';
@@ -11,13 +11,23 @@ import Container from './Container';
 import Colors from '../../utils/colors';
 
 import SEO from '../seo';
+import { useSelector } from 'react-redux';
 
 const { language } = Config;
 
 function Layout({ children }) {
+  const {
+    interfaceState: {
+      loading,
+    },
+  } = useSelector((state) => state);
+
   return (
     <Container>
       <SEO />
+      <Loader
+        open={loading}
+      />
       <TopMenu
         menuBorderBottom="none"
         menuItems={NavItems[language?.toUpperCase().replace('-', '_')]}
