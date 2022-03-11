@@ -1,4 +1,10 @@
 import React from 'react';
+import {
+  Table,
+  Grid,
+  Row,
+  Column,
+} from 'pure-ui-react';
 
 import { dependencies, devDependencies } from '../../../package.json';
 
@@ -6,54 +12,56 @@ const DependenciesList = () => {
   const DependenciesRows = [];
   const DevDependenciesRows = [];
 
-  Object.keys(dependencies).map((depName) => DependenciesRows.push(
-    <tr>
-      <td>{depName}</td>
-      <td>{dependencies[depName].replace('^', '')}</td>
-    </tr>,
-  ));
+  const header = {
+    name: 'Nome',
+    version: 'Versão',
+  };
 
-  Object.keys(devDependencies).map((devDepName) => DevDependenciesRows.push(
-    <tr>
-      <td>{devDepName}</td>
-      <td>{devDependencies[devDepName].replace('^', '')}</td>
-    </tr>,
-  ));
+  Object.keys(dependencies).forEach((depName) => {
+    DependenciesRows.push({
+      name: depName,
+      version: dependencies[depName],
+    });
+  });
 
-  return (null
-  /*
-    <Layout>
-      <main id="dependencies-page">
-        <Container className="d-flex flex-wrap justify-content-around">
-          <h2>Dependências</h2>
-          <Table striped bordered hover>
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>Versão</th>
-              </tr>
-            </thead>
-            <tbody>
-              {DependenciesRows}
-            </tbody>
-          </Table>
+  Object.keys(devDependencies).forEach((devDepName) => {
+    DevDependenciesRows.push({
+      name: devDepName,
+      version: devDependencies[devDepName],
+    });
+  });
 
-          <h2>Dependências de desenvolvimento</h2>
-          <Table striped bordered hover>
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>Versão</th>
-              </tr>
-            </thead>
-            <tbody>
-              {DevDependenciesRows}
-            </tbody>
-          </Table>
-        </Container>
-      </main>
-    </Layout>
-  */);
+  return (
+    <main id="dependencies-page">
+      <Grid>
+        <Row>
+          <Column
+            extraSmall={12}
+          >
+            <Table
+              striped
+              title="Dependências"
+              header={header}
+              rows={DependenciesRows}
+            />
+          </Column>
+        </Row>
+
+        <Row>
+          <Column
+            extraSmall={12}
+          >
+            <Table
+              striped
+              title="Dependências de desenvolvimento"
+              header={header}
+              rows={DevDependenciesRows}
+            />
+          </Column>
+        </Row>
+      </Grid>
+    </main>
+  );
 };
 
 export default DependenciesList;

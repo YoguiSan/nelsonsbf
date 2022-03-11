@@ -7,5 +7,6 @@
     "Mobile": "/projects/mobile",
     "Música": "/projects/music"
   },
-  "Contato": "/contact"
+  "Contato": "/contact",
+  "Lista de dependências": "/dependencies-list"
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { TopMenu, Loader } from 'pure-ui-react';
 import { element } from 'prop-types';
+import { useSelector } from 'react-redux';
 
 import { NavItems } from '../../assets/json';
 import Config from '../../config';
@@ -11,7 +12,6 @@ import Container from './Container';
 import Colors from '../../utils/colors';
 
 import SEO from '../seo';
-import { useSelector } from 'react-redux';
 
 const { language } = Config;
 
