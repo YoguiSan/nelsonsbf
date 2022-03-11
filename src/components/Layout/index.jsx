@@ -1,5 +1,5 @@
 import React from 'react';
-import { TopMenu, Loader } from 'pure-ui-react';
+import { TopMenu, Loader, Message } from 'pure-ui-react';
 import { element } from 'prop-types';
 import { useSelector } from 'react-redux';
 
@@ -19,12 +19,18 @@ function Layout({ children }) {
   const {
     interfaceState: {
       loading,
+      message,
     },
   } = useSelector((state) => state);
 
   return (
     <Container>
       <SEO />
+      <Message
+        text={message.text}
+        type={message.messageType}
+        timeout={message.timeout}
+      />
       <Loader
         open={loading}
       />
