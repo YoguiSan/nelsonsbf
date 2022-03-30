@@ -1,7 +1,7 @@
 import React from 'react';
 
 import Container from './Container';
-import CarouselCardDisplay from '../../../components/CarouselCardDisplay';
+import CarouselCardDisplay from '../../../CarouselCardDisplay';
 
 import SiteList from './json/list.json';
 

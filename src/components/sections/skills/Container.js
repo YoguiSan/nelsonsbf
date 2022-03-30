@@ -1,6 +1,14 @@
 import styles from 'styled-components';
+import SectionStyles from '../assets/styles/section';
 
-export default styles.main`
+export default styles.article`
+transition: all .4s;
+  ${({
+    focused,
+    background = 'white',
+    fontColor = 'black',
+  }) => (SectionStyles(focused, background, fontColor))}
+
 @keyframes progress {
   from {
     filter: grayscale(100%);

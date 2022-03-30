@@ -1,10 +1,14 @@
 import React from 'react';
 import { TopMenu, Loader, Message } from 'pure-ui-react';
 import { element } from 'prop-types';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { NavItems } from '../../assets/json';
 import Config from '../../config';
+
+import {
+  Creators as InterfaceCreators,
+} from '../../stores/ducks/interface';
 
 import Container from './Container';
 // import Footer from '../footer';
@@ -19,9 +23,12 @@ function Layout({ children }) {
   const {
     interfaceState: {
       loading,
-      message,
+      message = {},
     },
   } = useSelector((state) => state);
+
+  const { clearMessage } = InterfaceCreators;
+  const dispatch = useDispatch();
 
   return (
     <Container>
@@ -30,6 +37,7 @@ function Layout({ children }) {
         text={message.text}
         type={message.messageType}
         timeout={message.timeout}
+        handleClose={() => dispatch(clearMessage())}
       />
       <Loader
         open={loading}

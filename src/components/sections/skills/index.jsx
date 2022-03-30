@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Grid,
   Row,
@@ -6,45 +6,22 @@ import {
   ProgressBar,
   Title,
 } from 'pure-ui-react';
+import { obterPosicaoRolagem } from 'formatadores';
 
 import SkillsContainer from './Container';
 
-import ScreenIcon from '../../assets/img/screen.svg';
-import ServerIcon from '../../assets/img/server.svg';
-import GraphicsIcon from '../../assets/img/paintbrush.svg';
+import ScreenIcon from '../../../assets/img/screen.svg';
+import ServerIcon from '../../../assets/img/server.svg';
+import GraphicsIcon from '../../../assets/img/paintbrush.svg';
 
 import skillsList from './skills.json';
 
-function sort(inputs) {
-  const inputComponent = [];
+import { SectionsPropTypes } from '../assets/json';
 
-  inputs.map((input) => {
-    let type;
-    if (input.level < 30) type = 'fatal';
-    if (input.level < 50) type = 'error';
-    else if (input.level < 70) type = 'warning';
-    else if (input.level < 80) type = 'info';
-    else if (input.level >= 80) type = 'success';
-
-    inputComponent.push(
-      <Column extraSmall={12}>
-        <Title
-          type="h4"
-          text={input.name}
-        />
-        <ProgressBar
-          progress={input.level}
-          type={type}
-        />
-      </Column>,
-    );
-    return input;
-  });
-
-  return inputComponent;
-}
-
-function Skills() {
+function Skills({
+  changeBackground,
+  background,
+}) {
   const {
     0: {
       web: {
@@ -56,6 +33,55 @@ function Skills() {
       graphics,
     },
   } = skillsList;
+
+  const id = 'skills';
+
+  const [focused, setIsFocused] = useState(false);
+  const [scroll, setScroll] = useState({});
+
+  function sort(inputs) {
+    const inputComponent = [];
+
+    inputs.map((input) => {
+      let type;
+      if (input.level < 30) type = 'fatal';
+      if (input.level < 50) type = 'error';
+      else if (input.level < 70) type = 'warning';
+      else if (input.level < 80) type = 'info';
+      else if (input.level >= 80) type = 'success';
+
+      inputComponent.push(
+        <Column extraSmall={12}>
+          <Title
+            type="h4"
+            text={input.name}
+          />
+          <ProgressBar
+            progress={focused ? input.level : 0}
+            type={type}
+          />
+        </Column>,
+      );
+      return input;
+    });
+
+    return inputComponent;
+  }
+
+  useEffect(() => {
+    document.addEventListener('scroll', () => setScroll(obterPosicaoRolagem(id)));
+  }, []);
+
+  useEffect(() => {
+    if (
+      scroll.scrollY > -200 && scroll.scrollY < scroll.heightElement - 500
+    ) {
+      setIsFocused(true);
+      changeBackground(2);
+    } else {
+      setIsFocused(false);
+    }
+  }, [scroll.scrollY]);
 
   const frontendComponent = sort(frontend);
   const backendComponent = sort(backend);
@@ -69,11 +95,15 @@ function Skills() {
   };
 
   return (
-    <SkillsContainer>
+    <SkillsContainer
+      id={id}
+      focused={focused}
+      background={background}
+    >
       <Grid>
         <Row>
           <Column extraSmall={12}>
-            <Title type="h2" text="Web" />
+            <Title type="h2" text="Habilidades" />
           </Column>
         </Row>
         <Row>
@@ -132,5 +162,7 @@ function Skills() {
     </SkillsContainer>
   );
 }
+
+Skills.propTypes = SectionsPropTypes;
 
 export default Skills;

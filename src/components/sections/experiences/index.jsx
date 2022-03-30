@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Container from './Container';
-import CarouselCardDisplay from '../../components/CarouselCardDisplay';
+import CarouselCardDisplay from '../../CarouselCardDisplay';
 
 import experiencesList from './experiences.json';
 

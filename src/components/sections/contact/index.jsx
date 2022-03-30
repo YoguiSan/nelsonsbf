@@ -11,12 +11,12 @@ import { useDispatch } from 'react-redux';
 
 import ContactContainer from './Container';
 
-import LogoTelegram from '../../assets/img/Telegram_logo.svg';
-import LogoEmail from '../../assets/img/email.svg';
+import LogoTelegram from '../../../assets/img/Telegram_logo.svg';
+import LogoEmail from '../../../assets/img/email.svg';
 
-import { Creators as ContactCreators } from '../../stores/ducks/contact';
+import { Creators as ContactCreators } from '../../../stores/ducks/contact';
 
-import AllPropTypes from '../../utils/propTypes';
+import AllPropTypes from '../../../utils/propTypes';
 
 const Contact = () => {
   const [

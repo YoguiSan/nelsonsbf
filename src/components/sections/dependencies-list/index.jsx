@@ -6,7 +6,7 @@ import {
   Column,
 } from 'pure-ui-react';
 
-import { dependencies, devDependencies } from '../../../package.json';
+import { dependencies, devDependencies } from '../../../../package.json';
 
 const DependenciesList = () => {
   const DependenciesRows = [];
