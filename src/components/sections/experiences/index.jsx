@@ -12,11 +12,12 @@ import Container from './Container';
 import CarouselCardDisplay from '../../CarouselCardDisplay';
 
 import experiencesList from './experiences.json';
+import { SectionPropTypes } from '../assets/json';
 
 const Experiences = ({
+  id,
   focused,
   background,
-  id,
 }) => {
   let experiences = [];
 
@@ -80,6 +81,7 @@ const Experiences = ({
 };
 
 Experiences.propTypes = {
+  ...SectionPropTypes,
   interface: PropTypes.shape({
     selectedDisplay: PropTypes.string.isRequired,
   }).isRequired,

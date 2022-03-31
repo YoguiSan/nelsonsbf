@@ -1,12 +1,12 @@
 {
   "Página inicial": "/",
-  "Experiências": "/experiences",
-  "Habilidades": "/skills",
+  "Experiências": "#experiences",
+  "Habilidades": "#skills",
   "Projetos": {
     "Web": "/projects/web",
     "Mobile": "/projects/mobile",
     "Música": "/projects/music"
   },
-  "Contato": "/contact",
+  "Contato": "#contact",
   "Lista de dependências": "/dependencies-list"
 }

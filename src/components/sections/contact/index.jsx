@@ -6,6 +6,7 @@ import {
   Column,
   Modal,
   Form,
+  Title,
 } from 'pure-ui-react';
 import { useDispatch } from 'react-redux';
 
@@ -18,7 +19,11 @@ import { Creators as ContactCreators } from '../../../stores/ducks/contact';
 
 import AllPropTypes from '../../../utils/propTypes';
 
-const Contact = () => {
+const Contact = ({
+  id,
+  focused,
+  background,
+}) => {
   const [
     showTelegramForm,
     setShowTelegramForm,
@@ -118,8 +123,22 @@ const Contact = () => {
   };
 
   return (
-    <ContactContainer id="contact">
+    <ContactContainer
+      id={id}
+      focused={focused}
+      background={background}
+    >
       <Grid>
+        <Row>
+          <Column
+            extraSmall={12}
+          >
+            <Title
+              type="h2"
+              text="Contato"
+            />
+          </Column>
+        </Row>
         <Row>
           <Column
             extraSmall={12}

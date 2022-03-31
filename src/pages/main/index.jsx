@@ -33,7 +33,7 @@ function Main() {
     'white',
     '#fff2db',
     '#edf4ff',
-    '#fbfff0',
+    '#f8ffe3',
     '#f0ffed',
   ];
 
@@ -120,29 +120,34 @@ function Main() {
         id="who-am-i"
         changeBackground={setSelectedColors}
         backgroundIndex={1}
-        background={backgrounds[1]}
+        background={backgrounds[selectedColors]}
         component={<WhoAmI />}
+        nextSection="skills"
       />
       <SectionContainer
         id="skills"
         changeBackground={setSelectedColors}
         backgroundIndex={2}
-        background={backgrounds[2]}
+        background={backgrounds[selectedColors]}
         component={<Skills />}
+        nextSection="experiences"
       />
       <SectionContainer
         id="experiences"
         changeBackground={setSelectedColors}
         backgroundIndex={3}
-        background={backgrounds[3]}
+        background={backgrounds[selectedColors]}
         component={<Experiences />}
+        nextSection="contact"
       />
       <SectionContainer
         id="contact"
         changeBackground={setSelectedColors}
         backgroundIndex={4}
-        background={backgrounds[4]}
+        background={backgrounds[selectedColors]}
         component={<Contact />}
+        nextSection="cover-images-container"
+        nextSectionText="Topo"
       />
     </MainContainer>
   );

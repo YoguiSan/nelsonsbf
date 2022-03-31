@@ -1,1 +1,2 @@
-export { default as SectionsProptypes } from './propTypes';
+export { default as SectionContainerProptypes } from './SectionContainerPropTypes';
+export { default as SectionPropTypes } from './SectionPropTypes';
