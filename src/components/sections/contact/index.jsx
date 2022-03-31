@@ -17,6 +17,7 @@ import LogoEmail from '../../../assets/img/email.svg';
 
 import { Creators as ContactCreators } from '../../../stores/ducks/contact';
 
+import { SectionPropTypes } from '../assets/json';
 import AllPropTypes from '../../../utils/propTypes';
 
 const Contact = ({
@@ -204,6 +205,9 @@ const Contact = ({
   );
 };
 
-Contact.propTypes = AllPropTypes;
+Contact.propTypes = {
+  ...SectionPropTypes,
+  ...AllPropTypes,
+};
 
 export default Contact;

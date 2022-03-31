@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   Grid,
   Row,
@@ -6,7 +6,6 @@ import {
   Title,
 } from 'pure-ui-react';
 import PropTypes from 'prop-types';
-import { obterPosicaoRolagem } from 'formatadores';
 
 import Container from './Container';
 import CarouselCardDisplay from '../../CarouselCardDisplay';

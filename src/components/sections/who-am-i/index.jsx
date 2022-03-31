@@ -18,7 +18,7 @@ import WithAK1 from '../../../assets/img/airsoft/62362387_2279021045485500_30982
 import WithM41 from '../../../assets/img/airsoft/44164411_1905926452794963_2923253263912402944_n.jpg';
 import Ops1 from '../../../assets/img/airsoft/44054646_1905926366128305_2361812841171779584_n.jpg';
 
-import { SectionsProptypes } from '../assets/json';
+import { SectionPropTypes } from '../assets/json';
 
 import Container from './Container';
 
@@ -128,6 +128,6 @@ function WhoAmI({
   );
 }
 
-WhoAmI.propTypes = SectionsProptypes;
+WhoAmI.propTypes = SectionPropTypes;
 
 export default WhoAmI;

@@ -16,7 +16,7 @@ import GraphicsIcon from '../../../assets/img/paintbrush.svg';
 
 import skillsList from './skills.json';
 
-import { SectionsProptypes } from '../assets/json';
+import { SectionPropTypes } from '../assets/json';
 
 function Skills({
   id,
@@ -144,6 +144,6 @@ function Skills({
   );
 }
 
-Skills.propTypes = SectionsProptypes;
+Skills.propTypes = SectionPropTypes;
 
 export default Skills;
