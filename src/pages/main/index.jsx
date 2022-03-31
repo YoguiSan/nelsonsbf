@@ -30,8 +30,9 @@ function Main() {
 
   const backgrounds = [
     'white',
-    '#fff7e6',
+    '#fff2db',
     '#edf4ff',
+    '#fff7e6',
     '#f0ffed',
   ];
 

@@ -9,14 +9,18 @@ transition: all .4s;
     fontColor = 'black',
   }) => (SectionStyles(focused, background, fontColor))}
 
-  .description-myself {
+  p.description {
     font-family: 'Arial';
-
+    font-size: 1.2rem;
+    
     transition: opacity .4s;
-
+    
     opacity: 0;
-
+    
     &.focused {
+      display: block;
+      height: fit-content;
+      margin: auto;
       opacity: 1;
     }
   }
