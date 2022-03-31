@@ -12,13 +12,6 @@ transition: background .4s;
   color: ${fontColor};
   `}
 
-#cover-images-container {
-  figure {
-    height: fit-content;
-    margin: 0;
-  }
-}
-
 #profile-pic {
   background: url(${ReactBackground}) no-repeat;
   background-size: 100%;

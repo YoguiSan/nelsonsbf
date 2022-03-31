@@ -1,25 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'gatsby';
 import { obterPosicaoRolagem } from 'formatadores';
-import {
-  Grid,
-  Row,
-  Column,
-  Image,
-} from 'pure-ui-react';
 
 import SectionContainer from '../../components/sections';
+import PageStart from '../../components/sections/pageStart';
 import WhoAmI from '../../components/sections/who-am-i';
 import Skills from '../../components/sections/skills';
 import Experiences from '../../components/sections/experiences';
 import Contact from '../../components/sections/contact';
 
 import MainContainer from './Container';
-
-import ProfilePic from '../../assets/img/me-squared.jpg';
-import WorkingMan from '../../assets/img/man-desk-job-DESKJOB0917.jpg';
-import Graphs from '../../assets/img/laptop-graphs.jpg';
-import ReactLogo from '../../assets/img/React.js_logo-512.png';
 
 function Main() {
   const [scroll, setScroll] = useState({
@@ -61,61 +50,13 @@ function Main() {
       background={backgrounds[Math.floor(scrollYWindow / heightWindow)]}
       fontColor={fontColors[Math.floor(scrollYWindow / heightWindow)]}
     >
-      <Grid>
-        <div id="cover-images-container">
-          <Row>
-            <Column
-              narrow
-              condensed
-              extraSmall="12"
-              medium="9"
-              large="9"
-            >
-              <Link
-                to="#who-am-i"
-              >
-                <Image
-                  alt="Nelson Salles de Barros Filho"
-                  src={ProfilePic}
-                  backgroundImage={ReactLogo}
-                />
-              </Link>
-            </Column>
-
-            <Column extraSmall="12" medium="3" large="3">
-              <Row
-                narrow
-                condensed
-              >
-                <Column
-                  narrow
-                  condensed
-                >
-                  <Link
-                    to="#experiences"
-                  >
-                    <Image
-                      alt="Experiências profissionais"
-                      src={WorkingMan}
-                      caption="Experiências profissionais"
-                    />
-                  </Link>
-
-                  <Link
-                    to="#skills"
-                  >
-                    <Image
-                      alt="Habilidades e competências"
-                      src={Graphs}
-                      caption="Habilidades e competências"
-                    />
-                  </Link>
-                </Column>
-              </Row>
-            </Column>
-          </Row>
-        </div>
-      </Grid>
+      <SectionContainer
+        id="start"
+        changeBackground={setSelectedColors}
+        backgroundIndex={0}
+        background={backgrounds[selectedColors]}
+        component={<PageStart />}
+      />
       <SectionContainer
         id="who-am-i"
         changeBackground={setSelectedColors}
@@ -146,7 +87,7 @@ function Main() {
         backgroundIndex={4}
         background={backgrounds[selectedColors]}
         component={<Contact />}
-        nextSection="cover-images-container"
+        nextSection="start"
         nextSectionText="Topo"
       />
     </MainContainer>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   Grid,
   Row,
@@ -6,7 +6,6 @@ import {
   ProgressBar,
   Title,
 } from 'pure-ui-react';
-import { obterPosicaoRolagem } from 'formatadores';
 
 import SkillsContainer from './Container';
 

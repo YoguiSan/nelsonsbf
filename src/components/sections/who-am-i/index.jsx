@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   Grid,
   Row,
@@ -7,7 +7,6 @@ import {
   Carousel,
   Image,
 } from 'pure-ui-react';
-import { obterPosicaoRolagem } from 'formatadores';
 
 import MeLongHair from '../../../assets/img/31166831_1659875534066724_3903317199572184139_n.jpg';
 

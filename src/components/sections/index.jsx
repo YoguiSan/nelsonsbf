@@ -13,11 +13,13 @@ function SectionContainer({
   backgroundIndex,
   background,
   nextSection,
-  nextSectionText = 'Próximo',
+  nextSectionText = '↓',
   // fontColors,
 }) {
-  const [focused, setIsFocused] = useState(false);
-  const [scroll, setScroll] = useState({});
+  const [focused, setIsFocused] = useState(id === 'start');
+  const [scroll, setScroll] = useState({
+    scrollY: 0,
+  });
 
   useEffect(() => {
     document.addEventListener('scroll', () => {
@@ -55,16 +57,16 @@ function SectionContainer({
             classes={['next-section']}
             onClick={() => { window.location.href = `#${nextSection}`; }}
             text={nextSectionText}
-            variant="contained"
-            fontColor="white"
+            variant="outlined"
+            fontColor="black"
             styles={{
               position: 'fixed',
-              right: 0,
-              bottom: 0,
+              right: '1rem',
+              bottom: '1rem',
               width: 'fit-content',
               '@media (max-width: 480px)': {
                 left: 0,
-                bottom: '1rem',
+                right: 0,
                 margin: 'auto',
               },
             }}
