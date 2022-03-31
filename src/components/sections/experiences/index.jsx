@@ -1,12 +1,23 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import {
+  Grid,
+  Row,
+  Column,
+  Title,
+} from 'pure-ui-react';
 import PropTypes from 'prop-types';
+import { obterPosicaoRolagem } from 'formatadores';
 
 import Container from './Container';
 import CarouselCardDisplay from '../../CarouselCardDisplay';
 
 import experiencesList from './experiences.json';
 
-const Experiences = () => {
+const Experiences = ({
+  focused,
+  background,
+  id,
+}) => {
   let experiences = [];
 
   for (let i = 0; i < experiencesList.length; i += 1) {
@@ -14,7 +25,7 @@ const Experiences = () => {
     if (experiencesList[i].externalLogo) {
       logo = experiencesList[i].logoUrl;
     } else {
-      logo = require(`../../assets/img/${
+      logo = require(`../../../assets/img/${
         experiencesList[i].logoUrl
           ? `company-logos/${experiencesList[i].logoUrl}`
           : 'no-image.jpg'
@@ -38,12 +49,32 @@ const Experiences = () => {
   experiences = experiences.reverse();
 
   return (
-    <Container id="experiences">
-      <CarouselCardDisplay
-        list={experiences}
-        target="experiences"
-        classes={['fixed-height']}
-      />
+    <Container
+      id={id}
+      focused={focused}
+      background={background}
+    >
+      <Grid>
+        <Row>
+          <Column extraSmall={12}>
+            <Title
+              type="h2"
+              text="Experiências profissionais"
+            />
+          </Column>
+        </Row>
+        <Row>
+          <Column
+            extraSmall={12}
+          >
+            <CarouselCardDisplay
+              list={experiences}
+              target="experiences"
+              classes={['fixed-height']}
+            />
+          </Column>
+        </Row>
+      </Grid>
     </Container>
   );
 };

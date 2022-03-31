@@ -23,14 +23,10 @@ import { SectionsProptypes } from '../assets/json';
 import Container from './Container';
 
 function WhoAmI({
-  changeBackground,
+  id,
+  focused,
   background,
 }) {
-  const [focused, setIsFocused] = useState(false);
-  const [scroll, setScroll] = useState({});
-
-  const id = 'who-am-i';
-
   const images = [{
     alt: '',
     src: Ronin1,
@@ -51,20 +47,6 @@ function WhoAmI({
     src: Ops1,
   }];
 
-  useEffect(() => {
-    document.addEventListener('scroll', () => setScroll(obterPosicaoRolagem(id)));
-  }, []);
-
-  useEffect(() => {
-    if (
-      scroll.scrollY > -200 && scroll.scrollY < scroll.heightElement - 500
-    ) {
-      setIsFocused(true);
-      changeBackground(1);
-    } else {
-      setIsFocused(false);
-    }
-  }, [scroll.scrollY]);
   return (
     <Container
       id={id}
@@ -103,7 +85,10 @@ function WhoAmI({
             }
           >
             <p className={`description ${focused && 'focused'}`}>
-              Dev, ex cabeludo, metaleiro e ouvinte de música de doido, amante de pets, gamer, jogador de airsoft. Sou desenvolvedor web full stack desde 2018, porém meu foco e minha paixão é o front end.
+              Dev, ex cabeludo, metaleiro e ouvinte de música de doido, amante de pets, gamer, jogador de airsoft. 
+              Sou desenvolvedor web full stack desde 2018, porém meu foco e minha paixão é o front end. 
+              Ah, e desde junho/novembro de 2021 um homem casado (sim, eu tenho duas datas de casamento para comemorar, 
+              e sim, é com a mesma pessoa, essa mulher maravilhosa ao meu lado e que eu amo demais).
             </p>
           </Column>
         </Row>
@@ -112,25 +97,30 @@ function WhoAmI({
             extraSmall={12}
             medium={
               focused
-                ? 7
+                ? 8
                 : 0
             }
           >
             <p className={`description ${focused && 'focused'}`}>
-              Praticante de airsoft desde 2015, e um grande amante do esporte. Nele, fiz mais que amigos, formei mais uma família.
+              Praticante de airsoft desde 2015, e um grande amante do esporte. 
+              Nele, fiz mais que amigos, formei mais uma família.
             </p>
           </Column>
           <Column
             extraSmall={12}
             medium={
               focused
-                ? 5
+                ? 4
                 : 6
             }
           >
-            <Carousel
-              images={images}
-            />
+            {
+              focused && (
+                <Carousel
+                  images={images}
+                />
+              )
+            }
           </Column>
         </Row>
       </Grid>

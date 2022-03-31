@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'gatsby';
 import { obterPosicaoRolagem } from 'formatadores';
-
 import {
   Grid,
   Row,
@@ -9,7 +8,10 @@ import {
   Image,
 } from 'pure-ui-react';
 
+import SectionContainer from '../../components/sections';
+import WhoAmI from '../../components/sections/who-am-i';
 import Skills from '../../components/sections/skills';
+import Experiences from '../../components/sections/experiences';
 import Contact from '../../components/sections/contact';
 
 import MainContainer from './Container';
@@ -18,7 +20,6 @@ import ProfilePic from '../../assets/img/me-squared.jpg';
 import WorkingMan from '../../assets/img/man-desk-job-DESKJOB0917.jpg';
 import Graphs from '../../assets/img/laptop-graphs.jpg';
 import ReactLogo from '../../assets/img/React.js_logo-512.png';
-import WhoAmI from '../../components/sections/who-am-i';
 
 function Main() {
   const [scroll, setScroll] = useState({
@@ -32,7 +33,7 @@ function Main() {
     'white',
     '#fff2db',
     '#edf4ff',
-    '#fff7e6',
+    '#fbfff0',
     '#f0ffed',
   ];
 
@@ -115,17 +116,33 @@ function Main() {
           </Row>
         </div>
       </Grid>
-      <WhoAmI
+      <SectionContainer
+        id="who-am-i"
         changeBackground={setSelectedColors}
-        background={backgrounds[selectedColors]}
+        backgroundIndex={1}
+        background={backgrounds[1]}
+        component={<WhoAmI />}
       />
-      <Skills
+      <SectionContainer
+        id="skills"
         changeBackground={setSelectedColors}
-        background={backgrounds[selectedColors]}
+        backgroundIndex={2}
+        background={backgrounds[2]}
+        component={<Skills />}
       />
-      <Contact
+      <SectionContainer
+        id="experiences"
         changeBackground={setSelectedColors}
-        background={backgrounds[selectedColors]}
+        backgroundIndex={3}
+        background={backgrounds[3]}
+        component={<Experiences />}
+      />
+      <SectionContainer
+        id="contact"
+        changeBackground={setSelectedColors}
+        backgroundIndex={4}
+        background={backgrounds[4]}
+        component={<Contact />}
       />
     </MainContainer>
   );

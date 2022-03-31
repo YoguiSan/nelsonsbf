@@ -16,10 +16,11 @@ import GraphicsIcon from '../../../assets/img/paintbrush.svg';
 
 import skillsList from './skills.json';
 
-import { SectionsPropTypes } from '../assets/json';
+import { SectionsProptypes } from '../assets/json';
 
 function Skills({
-  changeBackground,
+  id,
+  focused,
   background,
 }) {
   const {
@@ -33,11 +34,6 @@ function Skills({
       graphics,
     },
   } = skillsList;
-
-  const id = 'skills';
-
-  const [focused, setIsFocused] = useState(false);
-  const [scroll, setScroll] = useState({});
 
   function sort(inputs) {
     const inputComponent = [];
@@ -67,21 +63,6 @@ function Skills({
 
     return inputComponent;
   }
-
-  useEffect(() => {
-    document.addEventListener('scroll', () => setScroll(obterPosicaoRolagem(id)));
-  }, []);
-
-  useEffect(() => {
-    if (
-      scroll.scrollY > -200 && scroll.scrollY < scroll.heightElement - 500
-    ) {
-      setIsFocused(true);
-      changeBackground(2);
-    } else {
-      setIsFocused(false);
-    }
-  }, [scroll.scrollY]);
 
   const frontendComponent = sort(frontend);
   const backendComponent = sort(backend);
@@ -163,6 +144,6 @@ function Skills({
   );
 }
 
-Skills.propTypes = SectionsPropTypes;
+Skills.propTypes = SectionsProptypes;
 
 export default Skills;
