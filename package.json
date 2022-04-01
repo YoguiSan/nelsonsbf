@@ -44,7 +44,8 @@
     "update:pure-ui": "npm uninstall pure-ui-react && npm i -S pure-ui-react@latest",
     "update:pure-ui:start": "npm run update:pure-ui && npm start",
     "update:pure-ui:local": "npm uninstall pure-ui-react && cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\",
-    "update:pure-ui:local:start": "npm uninstall pure-ui-react && cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\ && npm start"
+    "update:pure-ui:local:start": "npm uninstall pure-ui-react && cd .. && cd pure-ui && npm run build:dev && cd .. && cd nelsonsbf && npm i -S ..\\pure-ui\\ && npm start",
+    "prepare:husky": "husky install"
   },
   "eslintConfig": {
     "extends": "react-app"
