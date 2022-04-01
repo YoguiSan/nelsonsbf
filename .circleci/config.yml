@@ -38,7 +38,7 @@ jobs:
           command: "sudo npm i -g create-react-app@latest"
       - run: 
           name: install
-          command: "npm ci"
+          command: "npm ci --legacy-peer-deps"
 
       - save_cache:
           paths:
