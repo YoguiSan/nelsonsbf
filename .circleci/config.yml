@@ -28,11 +28,17 @@ jobs:
             # fallback to using the latest cache if no exact match is found
             - v1-dependencies-
       # Update npm
-      - run: npm config set unsafe-perm true
+      - run: 
+          name: update-npm
+          command: "sudo npm i -g npm@latest"
       - run: sudo npm i -g npm@latest
       # - install/update Create React App
-      - run: sudo npm i -g create-react-app@latest
-      - run: sudo npm install --legacy-peer-deps --allow-root
+      - run: 
+          name: install-cra
+          command: "sudo npm i -g create-react-app@latest"
+      - run: 
+          name: install
+          command: "npm ci"
 
       - save_cache:
           paths:
@@ -40,7 +46,9 @@ jobs:
           key: v1-dependencies-{{ checksum "package.json" }}
 
       # run deploy!
-      - run: sudo npm run deploy CI=false
+      - run: 
+          name: deploy
+          command: "sudo npm run deploy CI=false"
       
     workflows:
         version: 2
