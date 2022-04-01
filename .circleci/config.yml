@@ -31,7 +31,7 @@ jobs:
       - run: sudo npm i -g npm@latest
       # - install/update Create React App
       - run: sudo npm i -g create-react-app@latest
-      - run: sudo npm install --legacy-peer-deps
+      - run: sudo npm install --legacy-peer-deps --unsafe-perm=true --allow-root
 
       - save_cache:
           paths:
