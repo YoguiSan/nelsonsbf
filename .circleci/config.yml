@@ -31,7 +31,6 @@ jobs:
       - run: 
           name: update-npm
           command: "sudo npm i -g npm@latest"
-      - run: sudo npm i -g npm@latest
       # - install/update Create React App
       - run: 
           name: install-cra
@@ -48,7 +47,7 @@ jobs:
       # run deploy!
       - run: 
           name: deploy
-          command: "sudo npm run deploy CI=false"
+          command: "npm run deploy CI=false"
       
     workflows:
         version: 2
