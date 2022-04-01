@@ -69,10 +69,18 @@ const CarouselCardDisplay = ({
 
   return (
     <Container>
-      <Grid>
-        <Row>
+      <Grid
+        narrow
+        condensed
+      >
+        <Row
+          narrow
+          condensed
+        >
           <Column
             justifyContent="center"
+            narrow
+            condensed
           >
             <Button
               active={
@@ -123,10 +131,15 @@ const CarouselCardDisplay = ({
             />
           </Column>
         </Row>
-        <Row>
+        <Row
+          narrow
+          condensed
+        >
           <Column
             small={12}
             medium={8}
+            narrow
+            condensed
           >
             {
               (selectedDisplay[target] === 'carousel'

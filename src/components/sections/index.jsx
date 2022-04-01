@@ -21,6 +21,10 @@ function SectionContainer({
     scrollY: 0,
   });
 
+  const misbehaving = [
+    'experiences',
+  ];
+
   useEffect(() => {
     document.addEventListener('scroll', () => {
       if (document.getElementById(id)) setScroll(obterPosicaoRolagem(id));
@@ -28,11 +32,20 @@ function SectionContainer({
   }, []);
 
   useEffect(() => {
+    setTimeout(() => {
+
+    }, 100);
     if (
-      scroll.scrollY > -200 && scroll.scrollY < scroll.heightElement - 500
+      scroll.scrollY > -200 && scroll.scrollY < scroll.heightElement - (
+        misbehaving.includes(id)
+          ? 0
+          : 500
+      )
     ) {
-      setIsFocused(true);
-      changeBackground(backgroundIndex);
+      if (!focused) {
+        setIsFocused(true);
+        changeBackground(backgroundIndex);
+      }
     } else {
       setIsFocused(false);
     }

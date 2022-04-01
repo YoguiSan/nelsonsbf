@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TopMenu, Loader, Message } from 'pure-ui-react';
 import { element } from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
+import { adicionarListenerTeclas, obterElementoAleatorioArray } from 'formatadores';
 
-import { obterElementoAleatorioArray } from 'formatadores';
 import { NavItems, LoadingLogos } from '../../assets/json';
 
 import Config from '../../config';
@@ -20,8 +20,8 @@ import Colors from '../../utils/colors';
 import SEO from '../seo';
 
 const { language } = Config;
-
 function Layout({ children }) {
+  const [topMenuEnabled, setTopMenuEnabled] = useState(false);
   const {
     interfaceState: {
       loading,
@@ -29,13 +29,28 @@ function Layout({ children }) {
     },
   } = useSelector((state) => state);
 
-  const { clearMessage, toggleLoading } = InterfaceCreators;
+  const { clearMessage, toggleLoading, showMessage } = InterfaceCreators;
   const dispatch = useDispatch();
 
   useEffect(() => {
     if (loading) {
       dispatch(toggleLoading());
     }
+
+    const keys = ['m', 'e', 'n', 'u'];
+    const callback = () => {
+      setTopMenuEnabled(!topMenuEnabled);
+
+      if (!topMenuEnabled === true) {
+        dispatch(showMessage({
+          text: 'Menu superior ativado',
+          type: 'warning',
+          timeout: 2000,
+        }));
+      }
+    };
+
+    adicionarListenerTeclas(keys, callback);
   }, []);
 
   return (
@@ -51,15 +66,19 @@ function Layout({ children }) {
         open={loading}
         icon={obterElementoAleatorioArray(LoadingLogos)}
       />
-      <TopMenu
-        menuBorderBottom="none"
-        menuItems={NavItems[language?.toUpperCase().replace('-', '_')]}
-        menuItemWidth={10}
-        unit="rem"
-        background={Colors.glass}
-        menuDropdownBackground="white"
-        menuItemBackground="none"
-      />
+      {
+        topMenuEnabled && (
+          <TopMenu
+            menuBorderBottom="none"
+            menuItems={NavItems[language?.toUpperCase().replace('-', '_')]}
+            menuItemWidth={10}
+            unit="rem"
+            background={Colors.glass}
+            menuDropdownBackground="white"
+            menuItemBackground="none"
+          />
+        )
+      }
       {children}
       {/* <Footer /> */}
     </Container>

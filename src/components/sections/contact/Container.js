@@ -8,7 +8,7 @@ export default styles.article`
     fontColor = 'black',
   }) => `
   ${SectionStyles(focused, background, fontColor)}
-    ${focused && 'padding-bottom: 10rem;'}
+    margin-bottom: 5rem;
   `}
 
 .contact-card {

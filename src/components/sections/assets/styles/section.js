@@ -3,12 +3,12 @@ const SectionStyles = (focused, background, fontColor) => (
     ? `
       background: ${background};
       color: ${fontColor};
+      margin-bottom: 15rem;
       `
     : `
       opacity: .3;
       width: 80%;
       margin: auto;
-      padding-top: 20rem;
 `);
 
 export default SectionStyles;
