@@ -25,9 +25,9 @@ header {
     width: 100%;
 
     &:hover {
-    	border-bottom: solid 1px #3333;
-    	border-top: solid 1px #3333;
-    	font-size: 1.1rem;
+      border-bottom: solid 1px #3333;
+      border-top: solid 1px #3333;
+      font-size: 1.1rem;
     }
 
     &.active {

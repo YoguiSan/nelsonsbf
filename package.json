@@ -3,10 +3,9 @@
   "version": "1.0.1",
   "private": true,
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^1.2.32",
-    "@fortawesome/free-solid-svg-icons": "^5.15.1",
-    "@fortawesome/react-fontawesome": "^0.1.14",
-    "axios": "^0.21.1",
+    "@fortawesome/free-solid-svg-icons": "^6.1.1",
+    "@fortawesome/react-fontawesome": "^0.1.18",
+    "axios": "^0.26.1",
     "formatadores": "^1.5.8",
     "gatsby": "^4.4.0",
     "gatsby-plugin-google-analytics": "^4.4.0",
@@ -38,8 +37,8 @@
     "commit": "git pull && git add . && git cz && git push",
     "push": "npm run commit",
     "merge:master": "git checkout master && git pull && git merge develop && git push && git checkout develop",
-    "push:merge-master": "npm run push && npm run merge:master",
-    "update-browserslist": "npx browserslist@latest --update-db",
+    "push:merge:master": "npm run push && npm run merge:master",
+    "update:browserslist": "npx browserslist@latest --update-db",
     "update:caniuse": "npm run update-browserslist",
     "update:formatadores": "npm i -S formatadores@latest",
     "update:pure-ui": "npm uninstall pure-ui-react && npm i -S pure-ui-react@latest",
@@ -76,18 +75,13 @@
     "eslint-plugin-jsx-a11y": "^6.2.3",
     "eslint-plugin-react": "^7.20.0",
     "eslint-plugin-sonarjs": "^0.7.0",
-    "husky": "^4.2.5",
-    "jest": "^26.6.3",
+    "husky": "^7.0.4",
+    "jest": "^27.5.1",
     "jest-sonar-reporter": "^2.0.0",
     "mock-local-storage": "^1.1.17",
-    "nock": "^12.0.3",
+    "nock": "^13.2.4",
     "redux-saga-test-plan": "^4.0.0-rc.3",
-    "surge": "^0.21.7"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm run lint:fix & npm run build"
-    }
+    "surge": "^0.23.1"
   },
   "config": {
     "commitizen": {

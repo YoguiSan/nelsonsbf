@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { TopMenu, Loader, Message } from 'pure-ui-react';
 import { element } from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { NavItems } from '../../assets/json';
+import { obterElementoAleatorioArray } from 'formatadores';
+import { NavItems, LoadingLogos } from '../../assets/json';
+
 import Config from '../../config';
 
 import {
@@ -27,8 +29,14 @@ function Layout({ children }) {
     },
   } = useSelector((state) => state);
 
-  const { clearMessage } = InterfaceCreators;
+  const { clearMessage, toggleLoading } = InterfaceCreators;
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (loading) {
+      dispatch(toggleLoading());
+    }
+  }, []);
 
   return (
     <Container>
@@ -41,6 +49,7 @@ function Layout({ children }) {
       />
       <Loader
         open={loading}
+        icon={obterElementoAleatorioArray(LoadingLogos)}
       />
       <TopMenu
         menuBorderBottom="none"

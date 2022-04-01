@@ -60,6 +60,7 @@ function SectionContainer({
             variant="outlined"
             fontColor="black"
             styles={{
+              padding: '.2rem',
               position: 'fixed',
               right: '1rem',
               bottom: '1rem',
