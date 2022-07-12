@@ -10,7 +10,7 @@ const Footer = () => {
     interface: interfaceState = {
       selectedDisplay: {},
     },
-  } = useSelector(state => state);
+  } = useSelector((state) => state);
 
   const {
     selectedDisplay: {

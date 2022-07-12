@@ -92,11 +92,23 @@
     "externalLogo": false,
     "companyName": "Editora Globo",
     "startDate": "04-2022",
+    "endDate": "07-2022",
     "jobTitle": {
       "ptBR": "Desenvolvedor Web Front End",
       "en": "Front End Web Developer"
     },
     "jobDescription": "Desenvolvimento front end para o jornal Valor Econômico e publicações relacionadas (Pipeline Valor, Valor Investe, Valor Pro)",
     "income": 8500.00
+  }, {
+    "logoUrl": "OE-logo.png",
+    "externalLogo": false,
+    "companyName": "Object Edge",
+    "startDate": "07-2022",
+    "jobTitle": {
+      "ptBR": "Desenvolvedor Web Front End",
+      "en": "Front End Web Developer"
+    },
+    "jobDescription": "Desenvolvimento front end para a consultoria de eCommerce Object Edge",
+    "income": 10500.00
   }
 ]

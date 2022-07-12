@@ -6,6 +6,8 @@ import {
 
 import { SectionContainerProptypes } from './assets/json';
 
+import Breakpoints from '../../assets/json/breakpoints.json';
+
 function SectionContainer({
   id,
   component,
@@ -78,7 +80,7 @@ function SectionContainer({
               right: '1rem',
               bottom: '1rem',
               width: 'fit-content',
-              '@media (max-width: 480px)': {
+              [`@media (max-width: ${Breakpoints.medium}px)`]: {
                 left: 0,
                 right: 0,
                 margin: 'auto',
