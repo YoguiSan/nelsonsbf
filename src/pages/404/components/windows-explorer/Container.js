@@ -1,5 +1,7 @@
 import styles from 'styled-components';
 
+import Breakpoints from '../../../../assets/json/breakpoints.json';
+
 const bodyBackground = '#e9e7d8';
 const closeRed = '#eb0100';
 const closeRedLighter = '#f7aaa9';
@@ -104,7 +106,7 @@ width: 90%;
   }
 }
 
-@media all and (max-width: 560px) {
+@media all and (max-width: ${Breakpoints.large}px) {
   #windows-404-body > .windows-404-text-container .windows-404-text {
     font-size: 1rem;
     max-width: 15rem;

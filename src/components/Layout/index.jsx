@@ -18,6 +18,7 @@ import Container from './Container';
 import Colors from '../../utils/colors';
 
 import SEO from '../seo';
+import Footer from '../footer';
 
 const { language } = Config;
 function Layout({ children }) {
@@ -80,7 +81,7 @@ function Layout({ children }) {
         )
       }
       {children}
-      {/* <Footer /> */}
+      <Footer />
     </Container>
   );
 }

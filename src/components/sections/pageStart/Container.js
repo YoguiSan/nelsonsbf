@@ -1,5 +1,8 @@
 import Styles from 'styled-components';
+
 import SectionStyles from '../assets/styles/section';
+
+import Breakpoints from '../../../assets/json/breakpoints.json';
 
 export default Styles.article`
   ${({
@@ -16,7 +19,7 @@ export default Styles.article`
     margin: 0;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: ${Breakpoints.medium}px) {
     padding-top: 1rem;
   }
 `;

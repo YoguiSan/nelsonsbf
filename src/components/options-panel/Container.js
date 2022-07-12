@@ -1,5 +1,7 @@
 import styles from 'styled-components';
 
+import Breakpoints from '../../assets/json/breakpoints.json';
+
 const gray = '#333';
 
 export default styles.div`
@@ -37,7 +39,7 @@ header {
   }
 }
 
-@media all and (max-width: 560px) {
+@media all and (max-width: ${Breakpoints.large}px) {
   .dropdown-menu.show[aria-labelledBy=menu-dropdown-options] {
     right: unset;
   }
