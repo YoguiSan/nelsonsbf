@@ -1,5 +1,8 @@
 import styles from 'styled-components';
+
 import SectionStyles from '../assets/styles/section';
+
+import Breakpoints from '../../../assets/json/breakpoints.json';
 
 export default styles.article`
 transition: all .4s;
@@ -31,7 +34,7 @@ transition: all .4s;
   width: 3rem;
 }
 
-@media all and (max-width: 560px) {
+@media all and (max-width: ${Breakpoints.large}px) {
   .row .col-sm-12 {
     margin-bottom: 1rem;
   }

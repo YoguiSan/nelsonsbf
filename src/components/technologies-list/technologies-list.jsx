@@ -6,19 +6,20 @@ import {
   Column,
 } from 'pure-ui-react';
 
-const technologiesList = require('./technologies-list.json');
+import technologiesList from './technologies-list.json';
 
 export default () => {
   const technologies = [];
 
   technologiesList.map((tech) => technologies.push(
     <Column
+      key={tech.name}
       small={12}
       medium={Math.floor(12 / (Object.keys(technologiesList).length))}
     >
       <Card
-        title={tech.name}
-        subtitle={`Versão: ${tech.version || 'Não informada'}`}
+        // title={tech.name}
+        // subtitle={`Versão: ${tech.version || 'Não informada'}`}
         image={
           require(`../../assets/img/${
             tech.logoUrl
