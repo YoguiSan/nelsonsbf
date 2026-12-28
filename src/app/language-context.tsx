@@ -8,7 +8,7 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
-import type { Language } from "@/content/language";
+import type { Language } from "@/content/locales";
 
 type LanguageContextValue = {
   language: Language;

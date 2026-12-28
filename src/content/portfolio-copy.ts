@@ -1,10 +1,22 @@
 import englishCopy from "./englishCopy.json";
 import portugueseCopy from "./portugueseCopy.json";
-import type { Language } from "./language";
+import type { SupportedLanguage } from "./locales";
 
-export type PortfolioCopy = typeof portugueseCopy;
+type Widen<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T extends readonly (infer Item)[]
+        ? Widen<Item>[]
+        : T extends object
+          ? { [Key in keyof T]: Widen<T[Key]> }
+          : T;
 
-export const portfolioCopies: Record<Language, PortfolioCopy> = {
+export type PortfolioCopy = Widen<typeof englishCopy>;
+
+export const portfolioCopies: Record<SupportedLanguage, PortfolioCopy> = {
   en: englishCopy,
   "pt-BR": portugueseCopy,
 };

@@ -1,8 +1,7 @@
 {
   "language": {
     "navLabel": "Language",
-    "current": "EN",
-    "target": "PT"
+    "current": "EN"
   },
   "hero": {
     "eyebrow": "Portfolio",

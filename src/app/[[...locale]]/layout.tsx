@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { LanguageProvider } from "@/app/language-context";
-import { getLanguage } from "@/content/language";
+import {
+  getLanguage,
+  getLanguagePath,
+  getStaticLocaleParams,
+  supportedLanguages,
+} from "@/content/locales";
 import { portfolioCopies } from "@/content/portfolio-copy";
 import "../globals.css";
 
@@ -15,7 +20,7 @@ const siteUrl = "https://nelsonsbf.surge.sh";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ locale: [] }, { locale: ["en"] }];
+  return getStaticLocaleParams();
 }
 
 export async function generateMetadata({
@@ -24,7 +29,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const language = getLanguage(locale);
   const metadata = portfolioCopies[language].metadata;
-  const path = language === "en" ? "/en/" : "/";
+  const path = getLanguagePath(language);
 
   return {
     title: metadata.title,
@@ -32,10 +37,12 @@ export async function generateMetadata({
     metadataBase: new URL(siteUrl),
     alternates: {
       canonical: path,
-      languages: {
-        en: "/en/",
-        "pt-BR": "/",
-      },
+      languages: Object.fromEntries(
+        supportedLanguages.map((supportedLanguage) => [
+          supportedLanguage,
+          getLanguagePath(supportedLanguage),
+        ]),
+      ),
     },
     openGraph: {
       title: metadata.title,
@@ -53,7 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   const language = getLanguage(locale);
 
   return (
-    <html lang={language === "en" ? "en" : "pt-BR"}>
+    <html lang={language}>
       <body>
         <LanguageProvider initialLanguage={language}>
           {children}

@@ -1,0 +1,157 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, jest } from "@jest/globals";
+import { LanguageProvider } from "@/app/language-context";
+import { PortfolioPage } from "@/components/portfolio-page";
+import { getLanguagePath, supportedLanguages } from "@/content/locales";
+import { portfolioCopies } from "@/content/portfolio-copy";
+import type { Language } from "@/content/locales";
+
+jest.mock("ethyl-ui", () => ({}));
+
+function renderPortfolio(language: Language) {
+  return render(
+    <LanguageProvider initialLanguage={language}>
+      <PortfolioPage />
+    </LanguageProvider>,
+  );
+}
+
+describe("PortfolioPage", () => {
+  it.each(supportedLanguages)(
+    "renders the %s portfolio and its localized content",
+    (language) => {
+      const copy = portfolioCopies[language];
+
+      renderPortfolio(language);
+
+      expect(
+        screen.getByRole("heading", {
+          level: 1,
+          name: "Nelson Salles de Barros Filho",
+        }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(copy.hero.role)).toBeInTheDocument();
+      expect(screen.getByText(copy.hero.positioning)).toBeInTheDocument();
+      const languageNavigation = screen.getByRole("navigation", {
+        name: copy.language.navLabel,
+      });
+      for (const supportedLanguage of supportedLanguages) {
+        const label = portfolioCopies[supportedLanguage].language.current;
+        if (supportedLanguage === language) {
+          expect(
+            within(languageNavigation).getByText(label),
+          ).toHaveAttribute("aria-current", "page");
+          continue;
+        }
+
+        const languageLink = within(languageNavigation).getByRole("link", {
+          name: label,
+        });
+        expect(languageLink).toHaveAttribute(
+          "href",
+          getLanguagePath(supportedLanguage),
+        );
+        expect(languageLink).toHaveAttribute("lang", supportedLanguage);
+      }
+
+      const sectionNavigation = screen.getByRole("navigation", {
+        name: copy.navigation.label,
+      });
+      for (const link of copy.navigation.links) {
+        expect(
+          within(sectionNavigation).getByRole("link", { name: link.label }),
+        ).toHaveAttribute("href", link.href);
+      }
+
+      for (const heading of [
+        copy.selectedWork.heading,
+        copy.experience.heading,
+        copy.capabilities.heading,
+        copy.about.heading,
+        copy.contact.heading,
+      ]) {
+        expect(
+          screen.getByRole("heading", { level: 2, name: heading }),
+        ).toBeInTheDocument();
+      }
+
+      for (const portfolioCase of copy.cases) {
+        const article = screen
+          .getByRole("heading", { level: 3, name: portfolioCase.title })
+          .closest("article");
+
+        expect(article).not.toBeNull();
+        if (!article) {
+          continue;
+        }
+
+        expect(article).toHaveTextContent(portfolioCase.client);
+        expect(article).toHaveTextContent(portfolioCase.challenge);
+        expect(article).toHaveTextContent(portfolioCase.role);
+        expect(article).toHaveTextContent(portfolioCase.delivered);
+        for (const technology of portfolioCase.stack) {
+          expect(within(article).getByText(technology)).toBeInTheDocument();
+        }
+      }
+
+      for (const entry of copy.experience.entries) {
+        expect(
+          screen.getByRole("heading", { level: 3, name: entry.company }),
+        ).toBeInTheDocument();
+      }
+
+      for (const group of copy.capabilities.groups) {
+        expect(
+          screen.getByRole("heading", { level: 3, name: group.title }),
+        ).toBeInTheDocument();
+      }
+    },
+  );
+
+  it("switches the rendered copy when the language link is activated", async () => {
+    const user = userEvent.setup();
+    renderPortfolio("pt-BR");
+    const languageLink = screen.getByRole("link", {
+      name: portfolioCopies.en.language.current,
+    });
+    languageLink.addEventListener("click", (event) => event.preventDefault(), {
+      once: true,
+    });
+
+    await user.click(languageLink);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: portfolioCopies.en.selectedWork.heading,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", {
+        name: portfolioCopies.en.language.navLabel,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: portfolioCopies["pt-BR"].language.current,
+      }),
+    ).toHaveAttribute("href", getLanguagePath("pt-BR"));
+  });
+
+  it("keeps CV links downloadable in both hero and contact sections", () => {
+    renderPortfolio("en");
+
+    for (const label of [
+      portfolioCopies.en.hero.downloadEn,
+      portfolioCopies.en.hero.downloadPt,
+    ]) {
+      const links = screen.getAllByRole("link", { name: label });
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link).toHaveAttribute("download");
+        expect(link.getAttribute("href")).toContain("/cv/");
+      }
+    }
+  });
+});

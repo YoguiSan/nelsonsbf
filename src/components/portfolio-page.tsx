@@ -2,6 +2,11 @@
 
 import { EthylUiRegistry } from "@/app/ethyl-ui-registry";
 import { useLanguage } from "@/app/language-context";
+import {
+  defaultLanguage,
+  getLanguagePath,
+  supportedLanguages,
+} from "@/content/locales";
 import { portfolioCopies } from "@/content/portfolio-copy";
 
 const englishCvPath = "/cv/Nelson-Salles-de-Barros-Filho-CV-EN.pdf";
@@ -11,33 +16,47 @@ const linkedInUrl =
 
 export function PortfolioPage() {
   const { language, setLanguage } = useLanguage();
-  const targetLanguage = language || 'pt-BR';
-  const copy = portfolioCopies[targetLanguage];
-  const targetHref = targetLanguage === "en" ? "/en/" : "/";
+  const currentLanguage = language ?? defaultLanguage;
+  const copy = portfolioCopies[currentLanguage];
 
   return (
     <main className="portfolio" id="top">
       <header className="hero">
         <div className="hero__copy">
           <nav className="language-switch" aria-label={copy.language.navLabel}>
-            <span aria-current="page">{copy.language.current}</span>
-            <a
-              href={targetHref}
-              lang={targetLanguage}
-              onClick={(event) => {
-                if (
-                  event.button === 0 &&
-                  !event.metaKey &&
-                  !event.ctrlKey &&
-                  !event.shiftKey &&
-                  !event.altKey
-                ) {
-                  setLanguage(targetLanguage);
-                }
-              }}
-            >
-              {copy.language.target}
-            </a>
+            {supportedLanguages.map((supportedLanguage) => {
+              const label =
+                portfolioCopies[supportedLanguage].language.current;
+
+              if (supportedLanguage === currentLanguage) {
+                return (
+                  <span aria-current="page" key={supportedLanguage}>
+                    {label}
+                  </span>
+                );
+              }
+
+              return (
+                <a
+                  href={getLanguagePath(supportedLanguage)}
+                  key={supportedLanguage}
+                  lang={supportedLanguage}
+                  onClick={(event) => {
+                    if (
+                      event.button === 0 &&
+                      !event.metaKey &&
+                      !event.ctrlKey &&
+                      !event.shiftKey &&
+                      !event.altKey
+                    ) {
+                      setLanguage(supportedLanguage);
+                    }
+                  }}
+                >
+                  {label}
+                </a>
+              );
+            })}
           </nav>
           <p className="eyebrow">{copy.hero.eyebrow}</p>
           <h1>Nelson Salles de Barros Filho</h1>
