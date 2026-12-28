@@ -3,11 +3,11 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const englishHtml = await readFile(
-  new URL("../out/index.html", import.meta.url),
+  new URL("../out/en/index.html", import.meta.url),
   "utf8",
 );
 const portugueseHtml = await readFile(
-  new URL("../out/pt/index.html", import.meta.url),
+  new URL("../out/index.html", import.meta.url),
   "utf8",
 );
 const englishCv = await readFile(
@@ -29,6 +29,16 @@ test("static HTML contains the portfolio identity and role", () => {
   assert.match(englishHtml, /Senior Full-Stack Developer/);
   assert.match(portugueseHtml, /<html lang="pt-BR">/);
   assert.match(portugueseHtml, /Engenheiro de Software Sênior Full-Stack/);
+});
+
+test("the root route defaults to Brazilian Portuguese with localized metadata", () => {
+  assert.match(portugueseHtml, /<html lang="pt-BR">/);
+  assert.match(
+    portugueseHtml,
+    /<link rel="canonical" href="https:\/\/nelsonsbf\.surge\.sh\/"\/>/,
+  );
+  assert.match(portugueseHtml, /<meta property="og:locale" content="pt_BR"\/>/);
+  assert.match(englishHtml, /<meta property="og:locale" content="en_US"\/>/);
 });
 
 test("both static routes expose the approved portfolio sections", () => {
@@ -63,8 +73,8 @@ test("both static routes include selected work and the personal project", () => 
 });
 
 test("language selector links both static routes without JavaScript", () => {
-  assert.match(englishHtml, /href="\/pt\/" lang="pt-BR">PT<\/a>/);
-  assert.match(portugueseHtml, /href="\/" lang="en">EN<\/a>/);
+  assert.match(englishHtml, /href="\/" lang="pt-BR">PT<\/a>/);
+  assert.match(portugueseHtml, /href="\/en\/" lang="en">EN<\/a>/);
 });
 
 test("both static routes include downloadable CV links", () => {

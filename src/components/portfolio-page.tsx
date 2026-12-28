@@ -1,19 +1,41 @@
+"use client";
+
 import { EthylUiRegistry } from "@/app/ethyl-ui-registry";
-import type { PortfolioCopy } from "@/content/portfolio-copy";
+import { useLanguage } from "@/app/language-context";
+import { portfolioCopies } from "@/content/portfolio-copy";
 
 const englishCvPath = "/cv/Nelson-Salles-de-Barros-Filho-CV-EN.pdf";
 const portugueseCvPath = "/cv/Nelson-Salles-de-Barros-Filho-CV-PT.pdf";
 const linkedInUrl =
   "https://www.linkedin.com/in/nelson-salles-de-barros-filho-b53a7a41";
 
-export function PortfolioPage({ copy }: { copy: PortfolioCopy }) {
+export function PortfolioPage() {
+  const { language, setLanguage } = useLanguage();
+  const targetLanguage = language || 'pt-BR';
+  const copy = portfolioCopies[targetLanguage];
+  const targetHref = targetLanguage === "en" ? "/en/" : "/";
+
   return (
     <main className="portfolio" id="top">
       <header className="hero">
         <div className="hero__copy">
           <nav className="language-switch" aria-label={copy.language.navLabel}>
             <span aria-current="page">{copy.language.current}</span>
-            <a href={copy.language.href} lang={copy.language.targetLang}>
+            <a
+              href={targetHref}
+              lang={targetLanguage}
+              onClick={(event) => {
+                if (
+                  event.button === 0 &&
+                  !event.metaKey &&
+                  !event.ctrlKey &&
+                  !event.shiftKey &&
+                  !event.altKey
+                ) {
+                  setLanguage(targetLanguage);
+                }
+              }}
+            >
               {copy.language.target}
             </a>
           </nav>
