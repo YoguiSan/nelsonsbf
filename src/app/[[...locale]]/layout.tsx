@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { EthylUiRegistry } from "@/app/ethyl-ui-registry";
 import { LanguageProvider } from "@/app/language-context";
 import StyledComponentsRegistry from "@/app/styled-components-registry";
 import {
@@ -74,6 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
         />
       </head>
       <body>
+        <EthylUiRegistry />
         <StyledComponentsRegistry>
           <LanguageProvider initialLanguage={language}>
             {children}
