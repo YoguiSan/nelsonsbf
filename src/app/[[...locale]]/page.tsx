@@ -1,5 +1,4 @@
-import { PortfolioPage } from "@/components/portfolio-page";
-import "../portfolio-layouts.scss";
+import { PortfolioPage } from "@/app/pages/portfolio-page";
 
 export default function Home() {
   return <PortfolioPage />;

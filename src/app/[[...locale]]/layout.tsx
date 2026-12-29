@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { LanguageProvider } from "@/app/language-context";
+import StyledComponentsRegistry from "@/app/styled-components-registry";
 import {
   getLanguage,
   getLanguagePath,
@@ -8,7 +9,6 @@ import {
   supportedLanguages,
 } from "@/content/locales";
 import { portfolioCopies } from "@/content/portfolio-copy";
-import "../globals.css";
 
 type LayoutProps = Readonly<{
   children: ReactNode;
@@ -61,10 +61,24 @@ export default async function RootLayout({ children, params }: LayoutProps) {
 
   return (
     <html lang={language}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@100..900&family=Montserrat:wght@100..900&family=Nunito:wght@200..1000&family=Roboto:wght@100..900&display=swap"
+        />
+      </head>
       <body>
-        <LanguageProvider initialLanguage={language}>
-          {children}
-        </LanguageProvider>
+        <StyledComponentsRegistry>
+          <LanguageProvider initialLanguage={language}>
+            {children}
+          </LanguageProvider>
+        </StyledComponentsRegistry>
       </body>
     </html>
   );

@@ -6,14 +6,15 @@
     "ethyl-ui": "1.0.1",
     "next": "^16.5.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "styled-components": "^6.1.19"
   },
   "scripts": {
     "start": "next dev",
     "build": "next build",
     "test": "npm run build && node --test tests/static-export.test.mjs && npm run test:ui",
     "test:ui": "jest --config jest.ui.config.mjs --runInBand",
-    "lint": "eslint src/app src/components/portfolio-page.tsx src/components/__tests__ jest.ui.config.mjs jest.ui.setup.ts src/content tests scripts next.config.ts eslint.config.mjs ethyl-ui.d.ts ethyl-ui-module.d.ts",
+    "lint": "eslint src/app src/components/__tests__ src/components/about src/components/capabilities src/components/contact-links src/components/contact-section src/components/experience src/components/identity src/components/language-switch src/components/section-heading src/components/section-navigation src/components/selected-work src/components/tag-list src/components/variant-selector jest.ui.config.mjs jest.ui.setup.ts src/content tests scripts next.config.ts eslint.config.mjs ethyl-ui.d.ts ethyl-ui-module.d.ts",
     "typecheck": "tsc --noEmit",
     "cv:pdf": "node scripts/generate-cv-pdfs.mjs"
   },

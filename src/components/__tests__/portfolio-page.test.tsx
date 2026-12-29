@@ -8,7 +8,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, jest } from "@jest/globals";
 import { LanguageProvider } from "@/app/language-context";
-import { PortfolioPage } from "@/components/portfolio-page";
+import { PortfolioPage } from "@/app/pages/portfolio-page";
 import { getLanguagePath, supportedLanguages } from "@/content/locales";
 import { portfolioCopies } from "@/content/portfolio-copy";
 import type { Language } from "@/content/locales";
@@ -36,14 +36,14 @@ describe("PortfolioPage", () => {
 
     try {
       const { container } = renderPortfolio("en");
-      expect(container.querySelector(".portfolio-layout")).toHaveAttribute(
+      expect(container.querySelector("[data-portfolio-page]")).toHaveAttribute(
         "data-variant",
         "a",
       );
 
       act(() => runAnimationFrame?.(0));
 
-      expect(container.querySelector(".portfolio-layout")).toHaveAttribute(
+      expect(container.querySelector("[data-portfolio-page]")).toHaveAttribute(
         "data-variant",
         "c",
       );
@@ -60,7 +60,7 @@ describe("PortfolioPage", () => {
     for (const variant of ["a", "b", "c"] as const) {
       fireEvent.change(selector, { target: { value: variant } });
 
-      expect(container.querySelector(".portfolio-layout")).toHaveAttribute(
+      expect(container.querySelector("[data-portfolio-page]")).toHaveAttribute(
         "data-variant",
         variant,
       );
@@ -68,7 +68,7 @@ describe("PortfolioPage", () => {
         "columns",
         variant === "a" ? "1" : "2",
       );
-      expect(container.querySelectorAll(".portfolio-layout__case")).toHaveLength(
+      expect(container.querySelectorAll("[data-portfolio-case]")).toHaveLength(
         4,
       );
     }

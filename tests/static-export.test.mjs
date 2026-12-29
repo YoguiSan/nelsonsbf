@@ -73,8 +73,8 @@ test("both static routes include selected work and the personal project", () => 
 });
 
 test("language selector links both static routes without JavaScript", () => {
-  assert.match(englishHtml, /href="\/" lang="pt-BR">PT<\/a>/);
-  assert.match(portugueseHtml, /href="\/en\/" lang="en">EN<\/a>/);
+  assert.match(englishHtml, /<a[^>]*href="\/"[^>]*lang="pt-BR"[^>]*>PT<\/a>/);
+  assert.match(portugueseHtml, /<a[^>]*href="\/en\/"[^>]*lang="en"[^>]*>EN<\/a>/);
 });
 
 test("both static routes include downloadable CV links", () => {
@@ -97,17 +97,10 @@ test("the main portfolio includes the layout selector and all three variants", (
         : ["B · Técnico escuro", "C · Identidade fixa"];
 
     assert.match(html, /data-variant="a"/);
-    assert.ok(
-      html.includes(
-        `<label class="portfolio-layout__variant-selector">${selectorLabel}<select`,
-      ),
-    );
+    assert.ok(html.includes(`>${selectorLabel}<select`));
     assert.ok(html.includes(`<option value="b">${variantLabels[0]}</option>`));
     assert.ok(html.includes(`<option value="c">${variantLabels[1]}</option>`));
-    assert.equal(
-      (html.match(/class="portfolio-layout__case"/g) ?? []).length,
-      4,
-    );
+    assert.equal((html.match(/data-portfolio-case/g) ?? []).length, 4);
     assert.doesNotMatch(html, /noindex/);
   }
 });
