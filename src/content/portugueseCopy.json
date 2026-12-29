@@ -1,0 +1,282 @@
+{
+  "language": {
+    "navLabel": "Idioma",
+    "current": "PT"
+  },
+  "hero": {
+    "eyebrow": "Portfólio",
+    "role": "Engenheiro de Software Sênior Full-Stack",
+    "focus": "(foco em front-end)",
+    "positioning": "Engenharia full-stack com foco em front-end para produtos complexos e plataformas de terceiros.",
+    "details": "São Paulo, Brasil · UTC-3 · sobreposição Américas/Europa · Inglês fluente · Espanhol profissional",
+    "availability": "Aberto a vagas internacionais remotas e relocação · disponível como PJ/contractor",
+    "photoPlaceholder": "Foto profissional a ser fornecida",
+    "professionalLinks": "Links profissionais",
+    "downloadEn": "Baixar CV (EN)",
+    "downloadPt": "Baixar CV (PT)",
+    "contact": "Contato"
+  },
+  "navigation": {
+    "label": "Navegação principal",
+    "links": [
+      {
+        "href": "#selected-work",
+        "label": "Trabalhos selecionados"
+      },
+      {
+        "href": "#experience",
+        "label": "Experiência"
+      },
+      {
+        "href": "#capabilities",
+        "label": "Capacidades"
+      },
+      {
+        "href": "#about",
+        "label": "Sobre"
+      },
+      {
+        "href": "#contact",
+        "label": "Contato"
+      }
+    ]
+  },
+  "selectedWork": {
+    "eyebrow": "Trabalhos selecionados",
+    "heading": "Trabalhos selecionados",
+    "challenge": "Desafio",
+    "role": "Meu papel",
+    "delivered": "Entrega",
+    "stack": "Tecnologias"
+  },
+  "cases": [
+    {
+      "id": "case-ibm",
+      "client": "Decision · Cliente: IBM",
+      "title": "IBM TechXchange e IBM Community",
+      "challenge": "UI duplicada e restrições de plataformas de terceiros; algumas fontes de dados não tinham APIs disponíveis.",
+      "role": "Desenvolvedor Full-Stack.",
+      "delivered": "Construí mais de 20 páginas e web components; refatorei UI duplicada em componentes reutilizáveis; desenvolvi de forma independente um serviço Node.js para recuperar e formatar dados do Airtable; implementei web scraping, busca e filtros com múltiplos parâmetros; e corrigi defeitos de UI do Higher Logic sem acesso ao código-fonte da plataforma.",
+      "stack": [
+        "Node.js",
+        "Airtable",
+        "WordPress",
+        "Higher Logic",
+        "Web Components",
+        "Web scraping"
+      ]
+    },
+    {
+      "id": "case-brasilseg",
+      "client": "Nova Tendência · Cliente: Brasilseg",
+      "title": "Biblioteca de componentes e starter reutilizável",
+      "challenge": "Código duplicado, dependências inconsistentes e comportamento divergente de UI entre equipes.",
+      "role": "Desenvolvedor Front-End Pleno.",
+      "delivered": "Construí uma biblioteca React reutilizável e um starter adotados por outras equipes; também entreguei telas internas de produção para seguros e APIs REST Java/Spring para dados de usuários e apólices.",
+      "stack": [
+        "React",
+        "Redux",
+        "Java",
+        "Spring",
+        "APIs REST"
+      ]
+    },
+    {
+      "id": "case-object-edge",
+      "client": "Object Edge · Zenni Optical",
+      "title": "Loja headless e transição para commercetools",
+      "challenge": "Desenvolvimento da loja durante a transição do back-end Oracle para commercetools, com correções de inconsistências de formato de dados, além de uma prova de conceito headless para a equipe de vendas.",
+      "role": "Desenvolvedor Full-Stack.",
+      "delivered": "Implementei funcionalidades para a loja e corrigi dados; também codesenvolvi a prova de conceito de e-commerce headless.",
+      "stack": [
+        "Oracle",
+        "commercetools",
+        "Frontastic Studio",
+        "Contentful"
+      ]
+    },
+    {
+      "id": "case-metlife",
+      "client": "TCS · Cliente: MetLife",
+      "title": "Portal de parceiros e resumo de cotação odontológica",
+      "challenge": "Trabalho em APIs do portal de parceiros e criação de um novo fluxo de resumo de cotação de seguro odontológico.",
+      "role": "Desenvolvedor Full-Stack.",
+      "delivered": "Desenvolvi endpoints Groovy, incluindo download de PDFs de propostas; corrigi um erro de servidor em um fluxo de atualização de dados de usuário; e construí uma tela React de resumo da cotação, integrada a dados do back-end. A tela chegou a QA antes da transição da alocação.",
+      "stack": [
+        "Groovy",
+        "React",
+        "Remix",
+        "TypeScript",
+        "Material UI",
+        "Azure"
+      ]
+    }
+  ],
+  "personalProject": {
+    "eyebrow": "Projeto pessoal",
+    "title": "Chatbot com validação cruzada de LLMs",
+    "description": "Construí um chatbot usando as APIs do Gemini e do Grok, com escopo de prompt definido e validação cruzada entre as respostas dos modelos.",
+    "tools": "Ferramentas",
+    "stack": [
+      "API Gemini",
+      "API Grok"
+    ]
+  },
+  "experience": {
+    "eyebrow": "Experiência",
+    "heading": "Experiência profissional",
+    "entries": [
+      {
+        "company": "Tata Consultancy Services",
+        "meta": "Desenvolvedor Web (Full-Stack) · nov. 2025–atual",
+        "blocks": [
+          {
+            "heading": "Provedora de benefícios corporativos · nov. 2026–atual",
+            "bullets": [
+              "Adapto consultas SQL definidas diretamente no back-end Node.js para apoiar uma migração de MySQL para SQL Server.",
+              "Executo consultas nos dois bancos e comparo os resultados para validar a equivalência do comportamento.",
+              "Executo os serviços da aplicação localmente com Docker para apoiar o desenvolvimento e os testes da migração."
+            ]
+          },
+          {
+            "heading": "MetLife · nov. 2025–mai. 2026",
+            "bullets": [
+              "Desenvolvi endpoints Groovy para o Partner Web Portal, incluindo downloads de PDFs de propostas de seguro, e corrigi um erro de servidor que afetava um fluxo de atualização de dados de usuário.",
+              "Construí uma tela de resumo de cotação odontológica com React, Remix, TypeScript e Material UI, integrada a dados do back-end; a funcionalidade chegou a QA antes da transição da alocação.",
+              "Contribuí com testes unitários, correções de defeitos e deploys no Azure em desenvolvimento, QA e produção por fluxos compartilhados de chamados e aprovações."
+            ]
+          }
+        ]
+      },
+      {
+        "company": "Decision",
+        "meta": "Desenvolvedor Full-Stack · mai. 2023–ago. 2025 · Cliente: IBM",
+        "summary": "Entreguei páginas e web components para IBM Community e TechXchange, UI reutilizável e integrações Node.js/Airtable."
+      },
+      {
+        "company": "Object Edge",
+        "meta": "Desenvolvedor Full-Stack · jul. 2022–jan. 2023",
+        "summary": "Trabalhei na transição da loja Zenni Optical e em uma prova de conceito de e-commerce headless."
+      },
+      {
+        "company": "Editora Globo",
+        "meta": "Desenvolvedor Front-End · abr. 2022–jul. 2022",
+        "summary": "Integrei cotações da Nasdaq ao Valor Econômico e construí interface de assinatura de newsletter em JavaScript para o Backstage, usando templates Jinja; propus e introduzi React e Jest em projetos selecionados."
+      },
+      {
+        "company": "Stefanini Brasil",
+        "meta": "Desenvolvedor Full-Stack · mai. 2021–abr. 2022 · Cliente: IBM",
+        "summary": "Mantive propriedades públicas do IBM.com e desenvolvi uma ferramenta React/Node.js para solicitação de permissão de uso de logotipos, que não chegou ao lançamento."
+      },
+      {
+        "company": "Nova Tendência Informática",
+        "meta": "Desenvolvedor Front-End Pleno · abr. 2019–mai. 2021 · Cliente: Brasilseg",
+        "summary": "Entreguei telas de produção para seguros, uma biblioteca de componentes e starter adotados por outras equipes e APIs REST Java/Spring."
+      }
+    ],
+    "earlierLabel": "Experiência anterior:",
+    "earlier": "TV Cultura — Assistente de Suporte de TI, jul. 2014–abr. 2019; Wizard — Professor de Inglês, fev.–jul. 2014; Rede Globo — Estagiário de Pesquisa e Desenvolvimento, abr.–dez. 2013."
+  },
+  "capabilities": {
+    "eyebrow": "Capacidades",
+    "heading": "Áreas de atuação",
+    "relatedWorkLabel": "Trabalhos relacionados",
+    "groups": [
+      {
+        "title": "Front-end",
+        "description": "React, TypeScript, JavaScript, Next.js, Remix, Web Components, HTML, CSS, Sass, LESS, Material UI, IBM Carbon, Storybook, Styled Components, Tailwind CSS e Bootstrap.",
+        "relatedWork": [
+          {
+            "href": "#case-brasilseg",
+            "label": "Brasilseg"
+          },
+          {
+            "href": "#case-metlife",
+            "label": "MetLife"
+          },
+          {
+            "href": "#case-ibm",
+            "label": "IBM"
+          }
+        ]
+      },
+      {
+        "title": "Back-end e dados",
+        "description": "Node.js, Python (Flask em experiência profissional; Django e FastAPI em projetos pessoais), Java/Spring, Groovy, APIs REST, GraphQL, MySQL, SQL Server, MongoDB e Redis (configuração básica e CRUD via Node.js), Airtable e web scraping.",
+        "relatedWork": [
+          {
+            "href": "#case-ibm",
+            "label": "IBM"
+          },
+          {
+            "href": "#case-brasilseg",
+            "label": "Brasilseg"
+          },
+          {
+            "href": "#experience",
+            "label": "alocação atual na TCS"
+          }
+        ]
+      },
+      {
+        "title": "Cloud e entrega",
+        "description": "Deploys no Azure; uso profissional de Google Cloud Platform e IBM Cloud/Bluemix; Docker, Docker Compose e Podman; configuração profissional de CI/CD com CircleCI, Travis CI e Jenkins; Sonar, Jest e JUnit.",
+        "relatedWork": [
+          {
+            "href": "#case-metlife",
+            "label": "MetLife"
+          },
+          {
+            "href": "#case-object-edge",
+            "label": "Object Edge"
+          }
+        ]
+      },
+      {
+        "title": "Plataformas",
+        "description": "WordPress, Higher Logic, commercetools, Frontastic Studio e Contentful.",
+        "relatedWork": [
+          {
+            "href": "#case-ibm",
+            "label": "IBM"
+          },
+          {
+            "href": "#case-object-edge",
+            "label": "Object Edge"
+          }
+        ]
+      },
+      {
+        "title": "IA aplicada",
+        "description": "APIs do Gemini e do Grok, definição de escopo para prompts, validação cruzada de respostas de modelos e agentes de codificação com Copilot.",
+        "relatedWork": [
+          {
+            "href": "#personal-chatbot",
+            "label": "chatbot pessoal"
+          }
+        ]
+      },
+      {
+        "title": "Laboratório",
+        "description": "Fundamentos de Kubernetes e Fedora Server em laboratório doméstico; experiência prática de laboratório, não uso de Kubernetes em produção."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Sobre",
+    "heading": "Um pouco sobre mim",
+    "description": "Engenheiro full-stack com foco em front-end, desenvolvendo aplicações web desde 2019. Experiência em seguros, benefícios corporativos, comunidades empresariais, e-commerce e publicação digital para clientes como IBM, MetLife e Brasilseg. Combina desenvolvimento com React e TypeScript a APIs em Node.js e Python, trabalho com SQL, componentes reutilizáveis e integração pragmática dentro das restrições de plataformas de terceiros. Inglês fluente, com espanhol em nível profissional.",
+    "education": "Bacharel em Ciência da Computação · Faculdades Metropolitanas Unidas (FMU) · 2015"
+  },
+  "contact": {
+    "eyebrow": "Contato",
+    "heading": "Vamos conversar"
+  },
+  "footer": "Voltar ao topo",
+  "metadata": {
+    "title": "Nelson Salles de Barros Filho | Engenheiro Full-Stack Sênior",
+    "description": "Engenheiro Full-Stack Sênior com foco em front-end, com experiência em seguros, comunidades empresariais e e-commerce.",
+    "openGraphDescription": "Engenheiro Full-Stack Sênior com foco em front-end, em São Paulo, Brasil.",
+    "openGraphLocale": "pt_BR"
+  }
+}
