@@ -12,6 +12,7 @@ declare module "react" {
         label?: string;
         padding?: string;
         text?: string;
+        type?: string;
         variant?: string;
         "font-color"?: string;
       };

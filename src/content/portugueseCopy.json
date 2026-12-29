@@ -8,8 +8,8 @@
     "role": "Engenheiro de Software Sênior Full-Stack",
     "focus": "(foco em front-end)",
     "positioning": "Engenharia full-stack com foco em front-end para produtos complexos e plataformas de terceiros.",
-    "details": "São Paulo, Brasil · UTC-3 · Inglês fluente · Espanhol profissional",
-    "availability": "Aberto a oportunidades remotas internacionais — como prestador de serviços ou em regime integral",
+    "details": "São Paulo, Brasil · UTC-3 · sobreposição Américas/Europa · Inglês fluente · Espanhol profissional",
+    "availability": "Aberto a vagas internacionais remotas e relocação · disponível como PJ/contractor",
     "photoPlaceholder": "Foto profissional a ser fornecida",
     "professionalLinks": "Links profissionais",
     "downloadEn": "Baixar CV (EN)",
@@ -265,7 +265,7 @@
   "about": {
     "eyebrow": "Sobre",
     "heading": "Um pouco sobre mim",
-    "description": "Engenheiro full-stack com foco em front-end, desenvolvendo aplicações web desde 2019 em seguros, benefícios corporativos, comunidades empresariais, e-commerce e publicação digital. Combino interfaces React e TypeScript com APIs Node.js e Python, SQL e componentes reutilizáveis dentro das restrições de plataformas de terceiros. Moro em São Paulo (UTC-3), sou fluente em inglês e tenho proficiência profissional em espanhol. Fora do trabalho, sou contrabaixista e metaleiro, jogo airsoft e já fui professor de inglês.",
+    "description": "Engenheiro full-stack com foco em front-end, desenvolvendo aplicações web desde 2019. Experiência em seguros, benefícios corporativos, comunidades empresariais, e-commerce e publicação digital para clientes como IBM, MetLife e Brasilseg. Combina desenvolvimento com React e TypeScript a APIs em Node.js e Python, trabalho com SQL, componentes reutilizáveis e integração pragmática dentro das restrições de plataformas de terceiros. Inglês fluente, com espanhol em nível profissional.",
     "education": "Bacharel em Ciência da Computação · Faculdades Metropolitanas Unidas (FMU) · 2015"
   },
   "contact": {

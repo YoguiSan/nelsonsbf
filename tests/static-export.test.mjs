@@ -84,6 +84,34 @@ test("both static routes include downloadable CV links", () => {
   }
 });
 
+test("the main portfolio includes the layout selector and all three variants", () => {
+  for (const [language, html] of [
+    ["en", englishHtml],
+    ["pt-BR", portugueseHtml],
+  ]) {
+    const selectorLabel =
+      language === "en" ? "Layout variants" : "Variações de layout";
+    const variantLabels =
+      language === "en"
+        ? ["B · Dark technical", "C · Sticky identity"]
+        : ["B · Técnico escuro", "C · Identidade fixa"];
+
+    assert.match(html, /data-variant="a"/);
+    assert.ok(
+      html.includes(
+        `<label class="portfolio-layout__variant-selector">${selectorLabel}<select`,
+      ),
+    );
+    assert.ok(html.includes(`<option value="b">${variantLabels[0]}</option>`));
+    assert.ok(html.includes(`<option value="c">${variantLabels[1]}</option>`));
+    assert.equal(
+      (html.match(/class="portfolio-layout__case"/g) ?? []).length,
+      4,
+    );
+    assert.doesNotMatch(html, /noindex/);
+  }
+});
+
 test("static export includes both valid PDF downloads", () => {
   for (const pdf of [englishCv, portugueseCv]) {
     assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");

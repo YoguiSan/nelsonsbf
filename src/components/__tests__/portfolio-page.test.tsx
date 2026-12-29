@@ -1,4 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, jest } from "@jest/globals";
 import { LanguageProvider } from "@/app/language-context";
@@ -18,6 +24,58 @@ function renderPortfolio(language: Language) {
 }
 
 describe("PortfolioPage", () => {
+  it("randomizes the client layout after rendering the default static layout", () => {
+    let runAnimationFrame: FrameRequestCallback | undefined;
+    const animationFrame = jest
+      .spyOn(window, "requestAnimationFrame")
+      .mockImplementation((callback) => {
+        runAnimationFrame = callback;
+        return 1;
+      });
+    const random = jest.spyOn(Math, "random").mockReturnValue(0.99);
+
+    try {
+      const { container } = renderPortfolio("en");
+      expect(container.querySelector(".portfolio-layout")).toHaveAttribute(
+        "data-variant",
+        "a",
+      );
+
+      act(() => runAnimationFrame?.(0));
+
+      expect(container.querySelector(".portfolio-layout")).toHaveAttribute(
+        "data-variant",
+        "c",
+      );
+    } finally {
+      animationFrame.mockRestore();
+      random.mockRestore();
+    }
+  });
+
+  it("switches between all layouts without changing the portfolio content", () => {
+    const { container } = renderPortfolio("en");
+    const selector = screen.getByRole("combobox", { name: "Layout variants" });
+
+    for (const variant of ["a", "b", "c"] as const) {
+      fireEvent.change(selector, { target: { value: variant } });
+
+      expect(container.querySelector(".portfolio-layout")).toHaveAttribute(
+        "data-variant",
+        variant,
+      );
+      expect(container.querySelector("eui-grid")).toHaveAttribute(
+        "columns",
+        variant === "a" ? "1" : "2",
+      );
+      expect(container.querySelectorAll(".portfolio-layout__case")).toHaveLength(
+        4,
+      );
+    }
+
+    expect(container.querySelector("#personal-chatbot")).not.toBeNull();
+  });
+
   it.each(supportedLanguages)(
     "renders the %s portfolio and its localized content",
     (language) => {
