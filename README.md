@@ -19,3 +19,13 @@ npm test --workspace=nelsonsbf
 
 `npm test` builds the static site, checks exported HTML and CV downloads, and
 runs the UI tests.
+
+## Deployment
+
+The CircleCI project should point to `YoguiSan/nelsonsbf`, not the monorepo.
+Pushes to `master` build and deploy the static export to `nelsonsbf.surge.sh`.
+After logging in to Surge locally, create a domain-scoped token with
+`surge tokens add --domain nelsonsbf.surge.sh -m "circleci"` and set the
+result as the `SURGE_TOKEN` project environment variable in CircleCI. Do not
+commit the token.
+
