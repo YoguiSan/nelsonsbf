@@ -9,13 +9,19 @@ import {
 } from "@/content/locales";
 
 const localeCases: [string[] | undefined, SupportedLanguage][] = [
-  [undefined, defaultLanguage],
-  [[], defaultLanguage],
-  [["en"], "en"],
+  [undefined, "en"],
+  [[], "en"],
+  [["pt-br"], "pt-BR"],
   [["unknown"], defaultLanguage],
 ];
 
 describe("getLanguage", () => {
+  it("uses English at the root and Brazilian Portuguese at /pt-br/", () => {
+    expect(defaultLanguage).toBe("en");
+    expect(getLanguagePath("en")).toBe("/");
+    expect(getLanguagePath("pt-BR")).toBe("/pt-br/");
+  });
+
   it.each(localeCases)("returns %s locale as %s", (locale, expected) => {
     expect(getLanguage(locale)).toBe(expected);
   });

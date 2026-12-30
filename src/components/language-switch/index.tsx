@@ -1,4 +1,5 @@
 import { portfolioCopies } from "@/content/portfolio-copy";
+import { getLanguagePath } from "@/content/locales";
 import type { PortfolioCopy } from "@/content/portfolio-copy";
 import type { SupportedLanguage } from "@/content/locales";
 import * as Styles from "./style";
@@ -23,7 +24,7 @@ export function LanguageSwitch({
           </Styles.Current>
         ) : (
           <Styles.Link
-            href={language === "en" ? "/en/" : "/"}
+            href={getLanguagePath(language)}
             key={language}
             lang={language}
             onClick={(event) => {

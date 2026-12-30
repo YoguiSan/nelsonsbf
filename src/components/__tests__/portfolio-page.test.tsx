@@ -259,9 +259,9 @@ describe("PortfolioPage", () => {
 
   it("switches the rendered copy when the language link is activated", async () => {
     const user = userEvent.setup();
-    renderPortfolio("pt-BR");
+    renderPortfolio("en");
     const languageLink = screen.getByRole("link", {
-      name: portfolioCopies.en.language.current,
+      name: portfolioCopies["pt-BR"].language.current,
     });
     languageLink.addEventListener("click", (event) => event.preventDefault(), {
       once: true,
@@ -272,19 +272,19 @@ describe("PortfolioPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: portfolioCopies.en.selectedWork.heading,
+        name: portfolioCopies["pt-BR"].selectedWork.heading,
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("navigation", {
-        name: portfolioCopies.en.language.navLabel,
+        name: portfolioCopies["pt-BR"].language.navLabel,
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
-        name: portfolioCopies["pt-BR"].language.current,
+        name: portfolioCopies.en.language.current,
       }),
-    ).toHaveAttribute("href", getLanguagePath("pt-BR"));
+    ).toHaveAttribute("href", getLanguagePath("en"));
   });
 
   it("keeps CV links downloadable in both hero and contact sections", () => {

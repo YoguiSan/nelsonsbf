@@ -7,12 +7,14 @@ export const Label = styled.label`
   font-weight: 600;
   gap: 0.2rem;
   opacity: 0;
+  pointer-events: hover;
   position: fixed;
   right: 1rem;
   transition: all 0.3s ease-in-out;
 
-  &:hover {
+  &:hover, &:focus-within {
     opacity: 1;
+    pointer-events: auto;
   }
 `;
 
