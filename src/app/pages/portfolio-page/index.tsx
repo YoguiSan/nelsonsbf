@@ -23,11 +23,20 @@ import * as Styles from "./style";
 export function PortfolioPage() {
   const { language, setLanguage } = useLanguage();
   const [variant, setVariant] = useState<PortfolioVariant>("a");
+  const [showRandomLayoutToast, setShowRandomLayoutToast] = useState(false);
 
   useEffect(() => {
+    const shouldRandomize =
+      new URLSearchParams(window.location.search).get("RANDOM_LAYOUT") ===
+      "true";
+    if (!shouldRandomize) {
+      return;
+    }
+
     const frameId = window.requestAnimationFrame(() => {
       const randomIndex = Math.floor(Math.random() * portfolioVariants.length);
       setVariant(portfolioVariants[randomIndex]);
+      setShowRandomLayoutToast(true);
     });
 
     return () => window.cancelAnimationFrame(frameId);
@@ -37,7 +46,7 @@ export function PortfolioPage() {
     language === "en" ? "en" : "pt-BR";
   const copy = portfolioCopies[currentLanguage];
   const variantLabel =
-    currentLanguage === "en" ? "Layout variants" : "Variações de layout";
+    currentLanguage === "en" ? "Try out other layout variations" : "Experimente outras variações de layout";
   const links = copy.navigation.links;
 
   return (
@@ -101,6 +110,17 @@ export function PortfolioPage() {
             <a href="#portfolio-main">
               {currentLanguage === "en" ? "Back to top" : "Voltar ao topo"}
             </a>
+            {showRandomLayoutToast && (
+              <eui-toast
+                type="info"
+                text={
+                  currentLanguage === "en"
+                    ? "Random layout variation applied! Enjoy!"
+                    : "Variação de layout aleatória aplicada! Aproveite!"
+                }
+                timeout="5000"
+              />
+            )}
           </Styles.Footer>
         </Styles.Content>
       </Styles.Page>

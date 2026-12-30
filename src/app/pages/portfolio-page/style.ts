@@ -15,6 +15,13 @@ export const GlobalStyles = createGlobalStyle`
     margin: 0;
   }
 
+  eui-toast {
+    position: fixed;
+    right: 1rem;
+    top: 1rem;
+    z-index: 1000;
+  }
+
   :focus-visible {
     outline: 3px solid #2a4fa3;
     outline-offset: 3px;

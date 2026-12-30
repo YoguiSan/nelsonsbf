@@ -5,6 +5,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, jest } from "@jest/globals";
 import { LanguageProvider } from "@/app/language-context";
@@ -24,7 +25,52 @@ function renderPortfolio(language: Language) {
 }
 
 describe("PortfolioPage", () => {
-  it("randomizes the client layout after rendering the default static layout", () => {
+  it("renders the default layout without a toast in the initial server markup", () => {
+    window.history.replaceState({}, "", "/?RANDOM_LAYOUT=true");
+
+    try {
+      const markup = renderToString(
+        <LanguageProvider initialLanguage="en">
+          <PortfolioPage />
+        </LanguageProvider>,
+      );
+
+      expect(markup).toContain('data-variant="a"');
+      expect(markup).not.toContain("<eui-toast");
+    } finally {
+      window.history.replaceState({}, "", "/");
+    }
+  });
+
+  it.each(["", "?RANDOM_LAYOUT=false", "?RANDOM_LAYOUT=1"])(
+    "keeps the default layout when RANDOM_LAYOUT is not true (%s)",
+    (search) => {
+      window.history.replaceState({}, "", `/${search}`);
+      const requestAnimationFrame = jest.spyOn(
+        window,
+        "requestAnimationFrame",
+      );
+      const random = jest.spyOn(Math, "random");
+
+      try {
+        const { container } = renderPortfolio("en");
+
+        expect(container.querySelector("[data-portfolio-page]")).toHaveAttribute(
+          "data-variant",
+          "a",
+        );
+        expect(requestAnimationFrame).not.toHaveBeenCalled();
+        expect(random).not.toHaveBeenCalled();
+      } finally {
+        requestAnimationFrame.mockRestore();
+        random.mockRestore();
+        window.history.replaceState({}, "", "/");
+      }
+    },
+  );
+
+  it("randomizes the client layout when RANDOM_LAYOUT=true", () => {
+    window.history.replaceState({}, "", "/?RANDOM_LAYOUT=true");
     let runAnimationFrame: FrameRequestCallback | undefined;
     const animationFrame = jest
       .spyOn(window, "requestAnimationFrame")
@@ -40,6 +86,7 @@ describe("PortfolioPage", () => {
         "data-variant",
         "a",
       );
+      expect(container.querySelector("eui-toast")).not.toBeInTheDocument();
 
       act(() => runAnimationFrame?.(0));
 
@@ -47,15 +94,19 @@ describe("PortfolioPage", () => {
         "data-variant",
         "c",
       );
+      expect(container.querySelector("eui-toast")).toBeInTheDocument();
     } finally {
       animationFrame.mockRestore();
       random.mockRestore();
+      window.history.replaceState({}, "", "/");
     }
   });
 
   it("switches between all layouts without changing the portfolio content", () => {
     const { container } = renderPortfolio("en");
-    const selector = screen.getByRole("combobox", { name: "Layout variants" });
+    const selector = screen.getByRole("combobox", {
+      name: "Try out other layout variations",
+    });
 
     for (const variant of ["a", "b", "c"] as const) {
       fireEvent.change(selector, { target: { value: variant } });

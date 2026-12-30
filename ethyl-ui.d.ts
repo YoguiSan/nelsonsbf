@@ -58,6 +58,16 @@ declare module "react" {
       "eui-modal": EuiElementAttributes & {
         open?: boolean;
       };
+      "eui-toast": EuiElementAttributes & {
+        text?: string;
+        type?: "success" | "warning" | "info" | "error" | "critical";
+        timeout?: number | string;
+        "success-color"?: string;
+        "warning-color"?: string;
+        "info-color"?: string;
+        "error-color"?: string;
+        "critical-color"?: string;
+      };
     }
   }
 }
