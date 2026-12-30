@@ -90,7 +90,10 @@ describe("PortfolioPage", () => {
         }),
       ).toBeInTheDocument();
       expect(screen.getByText(copy.hero.role)).toBeInTheDocument();
+      expect(screen.getByText(copy.hero.focus)).toBeInTheDocument();
       expect(screen.getByText(copy.hero.positioning)).toBeInTheDocument();
+      expect(screen.getByText(copy.hero.details)).toBeInTheDocument();
+      expect(screen.getByText(copy.hero.availability)).toBeInTheDocument();
       const languageNavigation = screen.getByRole("navigation", {
         name: copy.language.navLabel,
       });
@@ -157,12 +160,48 @@ describe("PortfolioPage", () => {
         expect(
           screen.getByRole("heading", { level: 3, name: entry.company }),
         ).toBeInTheDocument();
+        expect(screen.getByText(entry.meta)).toBeInTheDocument();
+        if (entry.summary) {
+          expect(screen.getByText(entry.summary)).toBeInTheDocument();
+        }
+        for (const block of entry.blocks ?? []) {
+          expect(
+            screen.getByRole("heading", { level: 4, name: block.heading }),
+          ).toBeInTheDocument();
+          for (const bullet of block.bullets) {
+            expect(screen.getByText(bullet)).toBeInTheDocument();
+          }
+        }
       }
 
       for (const group of copy.capabilities.groups) {
         expect(
           screen.getByRole("heading", { level: 3, name: group.title }),
         ).toBeInTheDocument();
+        expect(screen.getByText(group.description)).toBeInTheDocument();
+        for (const link of group.relatedWork ?? []) {
+          expect(
+            screen
+              .getAllByRole("link", { name: link.label })
+              .some((element) => element.getAttribute("href") === link.href),
+          ).toBe(true);
+        }
+      }
+
+      expect(
+        screen.getByText(copy.experience.earlier, { exact: false }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(copy.about.description)).toBeInTheDocument();
+      expect(screen.getByText(copy.about.education)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          level: 3,
+          name: copy.personalProject.title,
+        }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(copy.personalProject.description)).toBeInTheDocument();
+      for (const tool of copy.personalProject.stack) {
+        expect(screen.getByText(tool)).toBeInTheDocument();
       }
     },
   );

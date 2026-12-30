@@ -8,6 +8,13 @@ const customJestConfig = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
+  collectCoverage: true,
+  collectCoverageFrom: [
+    "src/**/*.{js,jsx,ts,tsx}",
+    "!src/**/*.d.ts",
+    "!src/**/__tests__/**",
+  ],
+  coverageDirectory: "<rootDir>/coverage",
   setupFilesAfterEnv: ["<rootDir>/jest.ui.setup.ts"],
   testEnvironment: "jsdom",
   testMatch: [
