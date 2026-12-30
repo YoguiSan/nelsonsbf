@@ -14,7 +14,7 @@ jobs:
             git clone --depth 1 --branch development https://github.com/YoguiSan/ethyl-ui.git ../packages/ethyl-ui
       - run:
           name: Install dependencies
-          command: npm install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund ethyl-ui@file:../packages/ethyl-ui
+          command: npm install --no-save --package-lock=false --install-links=true --legacy-peer-deps --no-audit --no-fund ethyl-ui@file:../packages/ethyl-ui
       - run:
           name: Build static site
           command: npm run build
