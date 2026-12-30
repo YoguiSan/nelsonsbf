@@ -1,10 +1,4 @@
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, jest } from "@jest/globals";
@@ -46,19 +40,15 @@ describe("PortfolioPage", () => {
     "keeps the default layout when RANDOM_LAYOUT is not true (%s)",
     (search) => {
       window.history.replaceState({}, "", `/${search}`);
-      const requestAnimationFrame = jest.spyOn(
-        window,
-        "requestAnimationFrame",
-      );
+      const requestAnimationFrame = jest.spyOn(window, "requestAnimationFrame");
       const random = jest.spyOn(Math, "random");
 
       try {
         const { container } = renderPortfolio("en");
 
-        expect(container.querySelector("[data-portfolio-page]")).toHaveAttribute(
-          "data-variant",
-          "a",
-        );
+        expect(
+          container.querySelector("[data-portfolio-page]"),
+        ).toHaveAttribute("data-variant", "a");
         expect(requestAnimationFrame).not.toHaveBeenCalled();
         expect(random).not.toHaveBeenCalled();
       } finally {
@@ -151,9 +141,10 @@ describe("PortfolioPage", () => {
       for (const supportedLanguage of supportedLanguages) {
         const label = portfolioCopies[supportedLanguage].language.current;
         if (supportedLanguage === language) {
-          expect(
-            within(languageNavigation).getByText(label),
-          ).toHaveAttribute("aria-current", "page");
+          expect(within(languageNavigation).getByText(label)).toHaveAttribute(
+            "aria-current",
+            "page",
+          );
           continue;
         }
 
@@ -250,7 +241,9 @@ describe("PortfolioPage", () => {
           name: copy.personalProject.title,
         }),
       ).toBeInTheDocument();
-      expect(screen.getByText(copy.personalProject.description)).toBeInTheDocument();
+      expect(
+        screen.getByText(copy.personalProject.description),
+      ).toBeInTheDocument();
       for (const tool of copy.personalProject.stack) {
         expect(screen.getByText(tool)).toBeInTheDocument();
       }

@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "private": true,
   "dependencies": {
-    "ethyl-ui": "1.0.1",
+    "ethyl-ui": "file:../packages/ethyl-ui",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -13,7 +13,9 @@
     "start": "next dev",
     "build": "next build",
     "test": "npm run build && node --test tests/static-export.test.mjs && npm run test:ui",
+    "test:ci": "jest --config jest.ui.config.mjs --ci --runInBand && node --test tests/static-export.test.mjs",
     "test:ui": "jest --config jest.ui.config.mjs --runInBand",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,scss}\" \"tests/**/*.{js,mjs,ts,tsx,json}\" \"scripts/**/*.{js,mjs,ts}\" \"*.json\" \"*.mjs\" \"*.ts\" \"*.md\" \".circleci/**/*.{yml,yaml}\"",
     "lint": "eslint src/app src/components/__tests__ src/components/about src/components/capabilities src/components/contact-links src/components/contact-section src/components/experience src/components/identity src/components/language-switch src/components/section-heading src/components/section-navigation src/components/selected-work src/components/tag-list src/components/variant-selector jest.ui.config.mjs jest.ui.setup.ts src/content tests scripts next.config.ts eslint.config.mjs ethyl-ui.d.ts ethyl-ui-module.d.ts",
     "typecheck": "tsc --noEmit",
     "cv:pdf": "node scripts/generate-cv-pdfs.mjs"
@@ -31,6 +33,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "msw": "^3.0.13",
+    "prettier": "^3.10.3",
     "sass": "^2.3.0",
     "surge": "^0.59.0",
     "typescript": "^6.0.3"

@@ -3,7 +3,10 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const portfolioDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const portfolioDirectory = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 const repositoryDirectory = resolve(portfolioDirectory, "..");
 const outputDirectory = join(portfolioDirectory, "public", "cv");
 
@@ -19,7 +22,10 @@ const documents = [
 ];
 
 function run(command, args, input) {
-  const result = spawnSync(command, args, { input, maxBuffer: 8 * 1024 * 1024 });
+  const result = spawnSync(command, args, {
+    input,
+    maxBuffer: 8 * 1024 * 1024,
+  });
 
   if (result.error) {
     throw result.error;
@@ -80,7 +86,15 @@ function markdownToTroff(markdown) {
       const title = inlineMarkdown(heading[2]);
 
       if (level === 1) {
-        output.push(".sp 0.18i", ".ce 1", ".ps 18", ".ft B", title, ".br", ".ce 0");
+        output.push(
+          ".sp 0.18i",
+          ".ce 1",
+          ".ps 18",
+          ".ft B",
+          title,
+          ".br",
+          ".ce 0",
+        );
       } else {
         output.push(
           ".sp 0.14i",
@@ -132,7 +146,11 @@ for (const document of documents) {
     throw new Error(`Public CV still contains the phone number: ${sourcePath}`);
   }
 
-  const postScript = run("groff", ["-Kutf8", "-Tps", "-P-pa4"], markdownToTroff(markdown));
+  const postScript = run(
+    "groff",
+    ["-Kutf8", "-Tps", "-P-pa4"],
+    markdownToTroff(markdown),
+  );
   const outputPath = join(outputDirectory, document.output);
   run(
     "gs",

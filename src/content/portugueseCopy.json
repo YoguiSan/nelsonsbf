@@ -73,13 +73,7 @@
       "challenge": "Código duplicado, dependências inconsistentes e comportamento divergente de UI entre equipes.",
       "role": "Desenvolvedor Front-End Pleno.",
       "delivered": "Construí uma biblioteca React reutilizável e um starter adotados por outras equipes; também entreguei telas internas de produção para seguros e APIs REST Java/Spring para dados de usuários e apólices.",
-      "stack": [
-        "React",
-        "Redux",
-        "Java",
-        "Spring",
-        "APIs REST"
-      ]
+      "stack": ["React", "Redux", "Java", "Spring", "APIs REST"]
     },
     {
       "id": "case-object-edge",
@@ -88,12 +82,7 @@
       "challenge": "Desenvolvimento da loja durante a transição do back-end Oracle para commercetools, com correções de inconsistências de formato de dados, além de uma prova de conceito headless para a equipe de vendas.",
       "role": "Desenvolvedor Full-Stack.",
       "delivered": "Implementei funcionalidades para a loja e corrigi dados; também codesenvolvi a prova de conceito de e-commerce headless.",
-      "stack": [
-        "Oracle",
-        "commercetools",
-        "Frontastic Studio",
-        "Contentful"
-      ]
+      "stack": ["Oracle", "commercetools", "Frontastic Studio", "Contentful"]
     },
     {
       "id": "case-metlife",
@@ -117,10 +106,7 @@
     "title": "Chatbot com validação cruzada de LLMs",
     "description": "Construí um chatbot usando as APIs do Gemini e do Grok, com escopo de prompt definido e validação cruzada entre as respostas dos modelos.",
     "tools": "Ferramentas",
-    "stack": [
-      "API Gemini",
-      "API Grok"
-    ]
+    "stack": ["API Gemini", "API Grok"]
   },
   "experience": {
     "eyebrow": "Experiência",

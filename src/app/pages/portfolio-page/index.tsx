@@ -42,11 +42,12 @@ export function PortfolioPage() {
     return () => window.cancelAnimationFrame(frameId);
   }, []);
 
-  const currentLanguage: SupportedLanguage =
-    language === "en" ? "en" : "pt-BR";
+  const currentLanguage: SupportedLanguage = language === "en" ? "en" : "pt-BR";
   const copy = portfolioCopies[currentLanguage];
   const variantLabel =
-    currentLanguage === "en" ? "Try out other layout variations" : "Experimente outras variações de layout";
+    currentLanguage === "en"
+      ? "Try out other layout variations"
+      : "Experimente outras variações de layout";
   const links = copy.navigation.links;
 
   return (
@@ -54,7 +55,9 @@ export function PortfolioPage() {
       <Styles.GlobalStyles />
       <Styles.Page data-portfolio-page data-variant={variant}>
         <Styles.SkipLink href="#portfolio-main">
-          {currentLanguage === "en" ? "Skip to content" : "Pular para o conteúdo"}
+          {currentLanguage === "en"
+            ? "Skip to content"
+            : "Pular para o conteúdo"}
         </Styles.SkipLink>
 
         <Styles.IdentityColumn>

@@ -27,12 +27,7 @@ type Props = Readonly<{
   onChange: (variant: PortfolioVariant) => void;
 }>;
 
-export function VariantSelector({
-  label,
-  language,
-  value,
-  onChange,
-}: Props) {
+export function VariantSelector({ label, language, value, onChange }: Props) {
   return (
     <Styles.Label>
       {label}

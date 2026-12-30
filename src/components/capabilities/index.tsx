@@ -33,7 +33,9 @@ export function Capabilities({ copy }: Props) {
         ))}
       </Styles.List>
       <Styles.Project id="personal-chatbot">
-        <Styles.ProjectEyebrow>{copy.personalProject.eyebrow}</Styles.ProjectEyebrow>
+        <Styles.ProjectEyebrow>
+          {copy.personalProject.eyebrow}
+        </Styles.ProjectEyebrow>
         <Styles.ProjectTitle>{copy.personalProject.title}</Styles.ProjectTitle>
         <p>{copy.personalProject.description}</p>
         <TagList

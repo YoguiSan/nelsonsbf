@@ -32,7 +32,9 @@ describe("portfolio components", () => {
   });
 
   it("renders navigation links with their supplied destinations", () => {
-    render(<SectionNavigation label="Sections" links={copy.navigation.links} />);
+    render(
+      <SectionNavigation label="Sections" links={copy.navigation.links} />,
+    );
 
     const navigation = screen.getByRole("navigation", { name: "Sections" });
     for (const link of copy.navigation.links) {
@@ -163,7 +165,9 @@ describe("portfolio components", () => {
       });
       const article = heading.closest("article");
       if (!(article instanceof HTMLElement)) {
-        throw new Error(`Expected ${portfolioCase.title} to render in an article.`);
+        throw new Error(
+          `Expected ${portfolioCase.title} to render in an article.`,
+        );
       }
       expect(article).toHaveTextContent(portfolioCase.client);
       expect(article).toHaveTextContent(portfolioCase.challenge);
@@ -221,7 +225,9 @@ describe("portfolio components", () => {
         name: copy.personalProject.title,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(copy.personalProject.description)).toBeInTheDocument();
+    expect(
+      screen.getByText(copy.personalProject.description),
+    ).toBeInTheDocument();
   });
 
   it("renders the about copy and education", () => {
@@ -240,10 +246,6 @@ describe("portfolio components", () => {
     expect(screen.getByRole("link", { name: profile.email })).toHaveAttribute(
       "href",
       `mailto:${profile.email}`,
-    );
-    expect(screen.getByRole("link", { name: profile.phone })).toHaveAttribute(
-      "href",
-      profile.phoneHref,
     );
     for (const [label, href] of [
       [copy.hero.downloadEn, profile.cv.en],

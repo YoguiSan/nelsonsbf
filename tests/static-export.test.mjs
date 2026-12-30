@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const englishHtml = await readFile(
@@ -11,17 +13,31 @@ const portugueseHtml = await readFile(
   "utf8",
 );
 const englishCv = await readFile(
-  new URL(
-    "../out/cv/Nelson-Salles-de-Barros-Filho-CV-EN.pdf",
-    import.meta.url,
-  ),
+  new URL("../out/cv/Nelson-Salles-de-Barros-Filho-CV-EN.pdf", import.meta.url),
 );
 const portugueseCv = await readFile(
-  new URL(
-    "../out/cv/Nelson-Salles-de-Barros-Filho-CV-PT.pdf",
-    import.meta.url,
-  ),
+  new URL("../out/cv/Nelson-Salles-de-Barros-Filho-CV-PT.pdf", import.meta.url),
 );
+
+async function readExportedHtml(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const directoryPath =
+    directory instanceof URL ? fileURLToPath(directory) : directory;
+  const contents = await Promise.all(
+    entries.map(async (entry) => {
+      const path = join(directoryPath, entry.name);
+      if (entry.isDirectory()) {
+        return readExportedHtml(path);
+      }
+      if (entry.isFile() && entry.name.endsWith(".html")) {
+        return [await readFile(path, "utf8")];
+      }
+      return [];
+    }),
+  );
+
+  return contents.flat();
+}
 
 test("static HTML contains the portfolio identity and role", () => {
   assert.match(englishHtml, /<html lang="en">/);
@@ -77,7 +93,10 @@ test("both static routes include selected work and the personal project", () => 
 });
 
 test("language selector links both static routes without JavaScript", () => {
-  assert.match(englishHtml, /<a[^>]*href="\/pt-br\/"[^>]*lang="pt-BR"[^>]*>PT<\/a>/);
+  assert.match(
+    englishHtml,
+    /<a[^>]*href="\/pt-br\/"[^>]*lang="pt-BR"[^>]*>PT<\/a>/,
+  );
   assert.match(portugueseHtml, /<a[^>]*href="\/"[^>]*lang="en"[^>]*>EN<\/a>/);
 });
 
@@ -94,7 +113,9 @@ test("the main portfolio includes the layout selector and all three variants", (
     ["pt-BR", portugueseHtml],
   ]) {
     const selectorLabel =
-      language === "en" ? "Layout variants" : "Variações de layout";
+      language === "en"
+        ? "Try out other layout variations"
+        : "Experimente outras variações de layout";
     const variantLabels =
       language === "en"
         ? ["B · Dark technical", "C · Sticky identity"]
@@ -114,4 +135,25 @@ test("static export includes both valid PDF downloads", () => {
     assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
     assert.ok(pdf.length > 10_000);
   }
+});
+
+test("the exported pages contain no placeholder copy", async () => {
+  const exportedHtml = await readExportedHtml(
+    new URL("../out", import.meta.url),
+  );
+
+  assert.doesNotMatch(
+    exportedHtml.join("\n"),
+    /to be provided|a ser fornecida|lorem/i,
+  );
+});
+
+test("the exported hero photo exists", async () => {
+  const heroPhoto = englishHtml.match(/<eui-figure\b[^>]*\bsrc="([^"]+)"/)?.[1];
+  assert.ok(heroPhoto, "Expected the English export to reference a hero photo");
+
+  const heroPhotoContents = await readFile(
+    new URL(`../out${heroPhoto}`, import.meta.url),
+  );
+  assert.ok(heroPhotoContents.length > 0);
 });

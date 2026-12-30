@@ -73,13 +73,7 @@
       "challenge": "Duplicated code, inconsistent dependencies and divergent UI behavior across teams.",
       "role": "Mid-Level Front-End Developer.",
       "delivered": "Built a reusable React component library and starter adopted by other teams; also delivered insurance production screens and Java/Spring REST APIs for user and policy data.",
-      "stack": [
-        "React",
-        "Redux",
-        "Java",
-        "Spring",
-        "REST APIs"
-      ]
+      "stack": ["React", "Redux", "Java", "Spring", "REST APIs"]
     },
     {
       "id": "case-object-edge",
@@ -88,12 +82,7 @@
       "challenge": "Storefront work during the Oracle-to-commercetools transition, including data-format inconsistencies, plus a headless commerce proof of concept for sales.",
       "role": "Full-Stack Developer.",
       "delivered": "Implemented storefront features and data fixes, and co-developed the headless commerce proof of concept.",
-      "stack": [
-        "Oracle",
-        "commercetools",
-        "Frontastic Studio",
-        "Contentful"
-      ]
+      "stack": ["Oracle", "commercetools", "Frontastic Studio", "Contentful"]
     },
     {
       "id": "case-metlife",
@@ -117,10 +106,7 @@
     "title": "LLM chatbot with cross-validation",
     "description": "Built a chatbot using the Gemini and Grok APIs, with a defined prompt scope and cross-validation between model responses.",
     "tools": "Tools",
-    "stack": [
-      "Gemini API",
-      "Grok API"
-    ]
+    "stack": ["Gemini API", "Grok API"]
   },
   "experience": {
     "eyebrow": "Experience",

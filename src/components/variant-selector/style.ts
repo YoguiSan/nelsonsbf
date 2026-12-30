@@ -12,7 +12,8 @@ export const Label = styled.label`
   right: 1rem;
   transition: all 0.3s ease-in-out;
 
-  &:hover, &:focus-within {
+  &:hover,
+  &:focus-within {
     opacity: 1;
     pointer-events: auto;
   }

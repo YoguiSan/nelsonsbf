@@ -11,10 +11,7 @@ type Props = Readonly<{
 
 export function SelectedWork({ copy, variant }: Props) {
   return (
-    <Styles.Section
-      aria-labelledby="selected-work-heading"
-      id="selected-work"
-    >
+    <Styles.Section aria-labelledby="selected-work-heading" id="selected-work">
       <SectionHeading
         eyebrow={copy.selectedWork.eyebrow}
         heading={copy.selectedWork.heading}

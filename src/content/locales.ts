@@ -4,9 +4,7 @@ export const supportedLanguages = [defaultLanguage, "pt-BR"] as const;
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 export type Language = SupportedLanguage | null;
 
-export function getLanguage(
-  locale?: readonly string[],
-): SupportedLanguage {
+export function getLanguage(locale?: readonly string[]): SupportedLanguage {
   return locale?.[0]?.toLowerCase() === "pt-br" ? "pt-BR" : defaultLanguage;
 }
 
