@@ -31,7 +31,7 @@ export function Identity({ copy }: Props) {
         </Styles.Actions>
       </Styles.Text>
       <Styles.Photo>
-        <eui-figure src="/portfolio-photo-placeholder.svg" alt="" />
+        <eui-figure src="/profile-pic.jpg" alt="" />
         <Styles.PhotoCaption>{copy.hero.photoPlaceholder}</Styles.PhotoCaption>
       </Styles.Photo>
     </Styles.Header>
