@@ -5,6 +5,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, jest } from "@jest/globals";
 import { LanguageProvider } from "@/app/language-context";
@@ -24,6 +25,23 @@ function renderPortfolio(language: Language) {
 }
 
 describe("PortfolioPage", () => {
+  it("renders the default layout without a toast in the initial server markup", () => {
+    window.history.replaceState({}, "", "/?RANDOM_LAYOUT=true");
+
+    try {
+      const markup = renderToString(
+        <LanguageProvider initialLanguage="en">
+          <PortfolioPage />
+        </LanguageProvider>,
+      );
+
+      expect(markup).toContain('data-variant="a"');
+      expect(markup).not.toContain("<eui-toast");
+    } finally {
+      window.history.replaceState({}, "", "/");
+    }
+  });
+
   it.each(["", "?RANDOM_LAYOUT=false", "?RANDOM_LAYOUT=1"])(
     "keeps the default layout when RANDOM_LAYOUT is not true (%s)",
     (search) => {
@@ -68,6 +86,7 @@ describe("PortfolioPage", () => {
         "data-variant",
         "a",
       );
+      expect(container.querySelector("eui-toast")).not.toBeInTheDocument();
 
       act(() => runAnimationFrame?.(0));
 
@@ -75,6 +94,7 @@ describe("PortfolioPage", () => {
         "data-variant",
         "c",
       );
+      expect(container.querySelector("eui-toast")).toBeInTheDocument();
     } finally {
       animationFrame.mockRestore();
       random.mockRestore();
@@ -84,7 +104,9 @@ describe("PortfolioPage", () => {
 
   it("switches between all layouts without changing the portfolio content", () => {
     const { container } = renderPortfolio("en");
-    const selector = screen.getByRole("combobox", { name: "Layout variants" });
+    const selector = screen.getByRole("combobox", {
+      name: "Try out other layout variations",
+    });
 
     for (const variant of ["a", "b", "c"] as const) {
       fireEvent.change(selector, { target: { value: variant } });
