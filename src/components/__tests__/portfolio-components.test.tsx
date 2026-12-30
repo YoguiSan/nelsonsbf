@@ -117,7 +117,7 @@ describe("portfolio components", () => {
     );
 
     const englishLink = screen.getByRole("link", { name: "EN" });
-    expect(englishLink).toHaveAttribute("href", "/en/");
+    expect(englishLink).toHaveAttribute("href", "/");
     expect(englishLink).toHaveAttribute("lang", "en");
     fireEvent.click(englishLink, { ctrlKey: true });
     expect(onLanguageChange).not.toHaveBeenCalled();

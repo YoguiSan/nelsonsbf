@@ -30,16 +30,10 @@ export function ContactSection({ copy }: Props) {
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </li>
         <li>
-          <a href={profile.phoneHref}>{profile.phone}</a>
-        </li>
-        <li>
           <a href={profile.linkedIn}>LinkedIn</a>
         </li>
         <li>
           <a href={profile.github}>GitHub</a>
-        </li>
-        <li>
-          <a href={profile.website}>{profile.websiteLabel}</a>
         </li>
         <li>
           <a download href={profile.cv.en}>

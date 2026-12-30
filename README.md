@@ -1,7 +1,7 @@
 # Nelson SBF Portfolio
 
 The portfolio is a Next.js App Router application that exports static pages.
-The root route is Brazilian Portuguese; `/en/` serves the English version.
+The root route serves English; `/pt-br/` serves the Brazilian Portuguese version.
 
 ## Development
 
