@@ -1,10 +1,19 @@
 import styled from "styled-components";
 
 export const Label = styled.label`
+  bottom: 1rem;
   display: flex;
   flex-direction: column;
   font-weight: 600;
   gap: 0.2rem;
+  opacity: 0;
+  position: fixed;
+  right: 1rem;
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    opacity: 1;
+  }
 `;
 
 export const Select = styled.select`

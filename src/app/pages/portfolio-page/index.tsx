@@ -25,6 +25,13 @@ export function PortfolioPage() {
   const [variant, setVariant] = useState<PortfolioVariant>("a");
 
   useEffect(() => {
+    const shouldRandomize =
+      new URLSearchParams(window.location.search).get("RANDOM_LAYOUT") ===
+      "true";
+    if (!shouldRandomize) {
+      return;
+    }
+
     const frameId = window.requestAnimationFrame(() => {
       const randomIndex = Math.floor(Math.random() * portfolioVariants.length);
       setVariant(portfolioVariants[randomIndex]);
@@ -37,7 +44,7 @@ export function PortfolioPage() {
     language === "en" ? "en" : "pt-BR";
   const copy = portfolioCopies[currentLanguage];
   const variantLabel =
-    currentLanguage === "en" ? "Layout variants" : "Variações de layout";
+    currentLanguage === "en" ? "Try out other layout variations" : "Experimente outras variações de layout";
   const links = copy.navigation.links;
 
   return (

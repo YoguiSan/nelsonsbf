@@ -24,7 +24,35 @@ function renderPortfolio(language: Language) {
 }
 
 describe("PortfolioPage", () => {
-  it("randomizes the client layout after rendering the default static layout", () => {
+  it.each(["", "?RANDOM_LAYOUT=false", "?RANDOM_LAYOUT=1"])(
+    "keeps the default layout when RANDOM_LAYOUT is not true (%s)",
+    (search) => {
+      window.history.replaceState({}, "", `/${search}`);
+      const requestAnimationFrame = jest.spyOn(
+        window,
+        "requestAnimationFrame",
+      );
+      const random = jest.spyOn(Math, "random");
+
+      try {
+        const { container } = renderPortfolio("en");
+
+        expect(container.querySelector("[data-portfolio-page]")).toHaveAttribute(
+          "data-variant",
+          "a",
+        );
+        expect(requestAnimationFrame).not.toHaveBeenCalled();
+        expect(random).not.toHaveBeenCalled();
+      } finally {
+        requestAnimationFrame.mockRestore();
+        random.mockRestore();
+        window.history.replaceState({}, "", "/");
+      }
+    },
+  );
+
+  it("randomizes the client layout when RANDOM_LAYOUT=true", () => {
+    window.history.replaceState({}, "", "/?RANDOM_LAYOUT=true");
     let runAnimationFrame: FrameRequestCallback | undefined;
     const animationFrame = jest
       .spyOn(window, "requestAnimationFrame")
@@ -50,6 +78,7 @@ describe("PortfolioPage", () => {
     } finally {
       animationFrame.mockRestore();
       random.mockRestore();
+      window.history.replaceState({}, "", "/");
     }
   });
 
